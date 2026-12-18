@@ -1,0 +1,224 @@
+'''
+A single discovery run (run_discovery), and the results CSV / model checkpoint it produces.
+'''
+import random
+import sys
+from typing import TextIO
+
+import numpy as np
+import torch
+from sklearn.neighbors import KNeighborsClassifier
+from torch.distributions.multivariate_normal import MultivariateNormal
+from torch.utils.data import DataLoader
+
+from .common import DEVICE
+from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
+from .knockoffs import calc_discovery_rates, perform_knockoffs
+from .models import LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
+from .training import get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
+from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get_VAE_codes_for_samples, get_vae_stats
+
+
+def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, use_generative=True, knn_neighbors=50, data_config=None):
+    '''
+    Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
+    Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
+
+    IMPORTANT: The order of the steps below determines which random numbers each step gets. Reordering them changes the results.
+
+    Parameters:
+        data_config: kwargs for get_datasets_for_discovery (real data only, i.e. use_generative=False).
+    '''
+
+    # Reproducability :-)
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+
+    # Create an image generating VAE based on MNIST data, and respective multivariate normals for VAE codes.
+    if use_generative:
+        generator_vae, generator_vae_optimizer, generator_vae_num_epochs, null_mean, positive_mean, vcov = get_trained_vae_and_stats(F"{experiment_id}-generator-vae")
+        generator_null_mv, generator_positive_mv = MultivariateNormal(null_mean, vcov), MultivariateNormal(positive_mean, vcov)
+    else:
+        generator_vae, generator_vae_optimizer, generator_vae_num_epochs = None, None, -1
+
+    # Get the data (notice this generates/loads in a different random order each time, given the seed)
+    if use_generative:
+        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_generated_datasets_from_vae(generator_vae, generator_null_mv, generator_positive_mv)
+        # Reproducability :-)
+        np.savetxt(F"{experiment_id}-training-codes.csv", training_codes.numpy(), delimiter=',', fmt="%f")
+        np.savetxt(F"{experiment_id}-test-codes.csv", test_codes.numpy(), delimiter=',', fmt="%f")
+        np.savetxt(F"{experiment_id}-supervised-codes.csv", supervised_training_codes.numpy(), delimiter=',', fmt="%f")
+    else:
+        # Even though codes are not generated, we keep the variables, as they're tested for "None" later.
+        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_datasets_for_discovery(experiment_type, **(data_config or {}))
+
+    # Some images for sample
+    filename_prefix = F"{experiment_id}-generated" if use_generative else F"{experiment_id}"
+    display_and_save_images(training_set, label=F"{filename_prefix}-training-set-sample")
+    display_and_save_images(test_set, label=F"{filename_prefix}-test-set-sample")
+    display_and_save_images(supervised_training_set, label=F"{filename_prefix}-supervised-training-set-sample")
+
+    # Re-divide train and test data for AdaDetect
+    h0_set, h1_set, h1_set_with_true_targets, k, generator_h0_codes, generator_h1_codes = get_synthetic_h0_h1(training_set, test_set, training_codes, test_codes)
+    h0h1_set = ConcatDataset(h0_set,h1_set)
+
+    if use_generative:
+        # Reproducability :-)
+        np.savetxt(F"{experiment_id}-generator-h1-codes.csv", generator_h1_codes.numpy(), delimiter=',', fmt="%f")
+
+    # Wrap datasets in loaders for training/test.
+    h0h1_loader = DataLoader(h0h1_set, batch_size=batch_size, shuffle=True)
+    supervised_training_loader = DataLoader(supervised_training_set, shuffle=True) # NOTE: batch size 1 (DataLoader default)
+
+    ## Use BoNuS and Knockoff counting for stating discoveries while keeping FDR
+    l = len(training_set)-k # This is the length of the "2nd part" of the null samples, which is concatenated to the test sample
+    m = len(test_set)
+
+    # Training
+    # AdaDetect uses the original AdaDetect CNN and training procedure (see get_trained_adadetect_model)
+    adadetect_model, ad_optimizer, ad_num_epochs, (ad_train_losses, ad_validation_losses) = get_trained_adadetect_model(h0h1_loader, num_epochs=10)
+    supervised_cnn_model, sc_optimizer, sc_num_epochs, (sc_train_losses, sc_validation_losses) = get_trained_model(supervised_training_loader, None, num_epochs=20)
+
+    # VAE based classification
+    vae_detect_model = VAEFC().to(DEVICE)
+    # Create udpated "detached" sets (previous ones' gradients were affected by the previously trained models).
+    vae_h0_set, vae_h1_set, vae_h1_set_with_true_targets, k, generator_h0_codes, generator_h1_codes = get_synthetic_h0_h1(training_set, test_set, training_codes, test_codes)
+    vae_h0h1_set = ConcatDataset(vae_h0_set,vae_h1_set)
+    vae_h0h1_loader = DataLoader(vae_h0h1_set, batch_size=batch_size, shuffle=True)
+    h1_loader = DataLoader(h1_set, batch_size=len(h1_set),shuffle=False)
+    vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_VAE(vae_detect_model, vae_h0h1_loader, standard_vae_loss)
+    # Get VAE stats for the positive class
+    vae_detect_h1_stats = get_vae_stats(vae_detect_model, None, h1_loader, description=F"{experiment_id}-vae-adadetect")
+    vae_detect_h1_mean = vae_detect_h1_stats['positive_mean']
+    h1_codes = vae_detect_h1_stats['positive_centered_means'] + vae_detect_h1_mean
+    h0_codes = get_VAE_codes_for_samples(vae_detect_model, DataLoader(h0_set, batch_size=len(h0_set), shuffle=False))['mu']
+    # Classify H0 (label 0) vs H1 (label 1) codes with kNN. Calibration and test samples are both in H1 and are treated exactly the same,
+    # so their scores stay exchangeable (same as in AdaDetect). P(H1|z) ranks samples like f1(z)/f0(z), so no clustering is needed, and
+    # a high score always means "positive", so we don't need to choose between two orientations of the score.
+    vae_detect_knn = KNeighborsClassifier(n_neighbors=knn_neighbors).fit(torch.cat((h0_codes, h1_codes)).numpy(),
+                                                                         np.r_[np.zeros(len(h0_codes)), np.ones(len(h1_codes))])
+    vae_detect_knn_model = LatentKNNScoreModel(vae_detect_model, vae_detect_knn)
+
+    # Knockoff Process
+    adadetect_knockoff_results = perform_knockoffs(adadetect_model, h1_set, h1_set_with_true_targets, l, m, alpha)
+    adadetect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-adadetect-scores.csv", encoding='utf-8')
+
+    supervised_cnn_knockoff_results = perform_knockoffs(supervised_cnn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
+    supervised_cnn_knockoff_results['scores_df'].to_csv(F"{experiment_id}-supervised-cnn-scores.csv", encoding='utf-8')
+
+    if use_generative:
+        benchmark_lr_model = LikelihoodRatioModel(generator_null_mv, generator_positive_mv)
+        benchmark_lr_knockoff_results = perform_knockoffs(benchmark_lr_model, generator_h1_codes, h1_set_with_true_targets, l, m, alpha)
+        benchmark_lr_knockoff_results['scores_df'].to_csv(F"{experiment_id}-benchmark-lr-scores.csv", encoding='utf-8')
+    else:
+        # Using original data, not generated simulation, so the benchmark likelihood oracle is not available
+        benchmark_lr_model = None
+        benchmark_lr_knockoff_results = dict(total_elements=0, total_discoveries=0,false_discoveries=0,v=0,fdp=99999, scores_df=None, lower_bound=99999)
+
+    vae_detect_knockoff_results = perform_knockoffs(vae_detect_knn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
+    vae_detect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-knn-scores.csv", encoding='utf-8')
+
+    return dict(model=dict(adadetect=adadetect_model, supervised_cnn=supervised_cnn_model, generator_vae=generator_vae, benchmark_lr=benchmark_lr_model, vae_detect=vae_detect_knn_model, vae_detect_vae=vae_detect_model),
+                optimizer=dict(adadetect=ad_optimizer,supervised_cnn=sc_optimizer, generator_vae=generator_vae_optimizer,vae_detect=vae_detect_optimizer),
+                alpha=alpha,
+                training_set_size=len(training_set),
+                test_set_size=len(test_set),
+                m=m,
+                l=l,
+                positive_sample_size=test_positive_size,
+                num_epochs=dict(adadetect=ad_num_epochs, supervised_cnn=sc_num_epochs, generator_vae=generator_vae_num_epochs, vae_detect=vae_detect_num_epochs),
+                final_CELoss=dict(adadetect=ad_train_losses[-1], supervised_cnn=sc_train_losses[-1]),
+                total_elements=dict(adadetect=adadetect_knockoff_results["total_elements"], supervised_cnn=supervised_cnn_knockoff_results["total_elements"], benchmark_lr=benchmark_lr_knockoff_results["total_elements"], vae_detect=vae_detect_knockoff_results["total_elements"]),
+                total_discoveries=dict(adadetect=adadetect_knockoff_results["total_discoveries"], supervised_cnn=supervised_cnn_knockoff_results["total_discoveries"], benchmark_lr=benchmark_lr_knockoff_results["total_discoveries"], vae_detect=vae_detect_knockoff_results["total_discoveries"]),
+                false_discoveries=dict(adadetect=adadetect_knockoff_results["false_discoveries"], supervised_cnn=supervised_cnn_knockoff_results["false_discoveries"], benchmark_lr=benchmark_lr_knockoff_results["false_discoveries"], vae_detect=vae_detect_knockoff_results["false_discoveries"]),
+                v=dict(adadetect=adadetect_knockoff_results["v"], supervised_cnn=supervised_cnn_knockoff_results["v"], benchmark_lr=benchmark_lr_knockoff_results["v"], vae_detect=vae_detect_knockoff_results["v"]),
+                fdp=dict(adadetect=adadetect_knockoff_results["fdp"], supervised_cnn=supervised_cnn_knockoff_results["fdp"], benchmark_lr=benchmark_lr_knockoff_results["fdp"], vae_detect=vae_detect_knockoff_results["fdp"]),
+                scores_lower_bound_index=dict(adadetect=adadetect_knockoff_results["lower_bound"], supervised_cnn=supervised_cnn_knockoff_results["lower_bound"], benchmark_lr=benchmark_lr_knockoff_results["lower_bound"], vae_detect=vae_detect_knockoff_results["lower_bound"]),
+                discovery_ratios=dict(adadetect=calc_discovery_rates(adadetect_knockoff_results["total_discoveries"], adadetect_knockoff_results["false_discoveries"], test_positive_size),
+                                      supervised_cnn=calc_discovery_rates(supervised_cnn_knockoff_results["total_discoveries"], supervised_cnn_knockoff_results["false_discoveries"], test_positive_size),
+                                      benchmark_lr=calc_discovery_rates(benchmark_lr_knockoff_results["total_discoveries"], benchmark_lr_knockoff_results["false_discoveries"], test_positive_size),
+                                      vae_detect=calc_discovery_rates(vae_detect_knockoff_results["total_discoveries"], vae_detect_knockoff_results["false_discoveries"], test_positive_size))
+               )
+
+
+## Results CSV
+# The format is ",\t"-separated, with a trailing ",\t" (or ",") on each line. Keep it as is - existing results files use it.
+
+RESULTS_HEADER = ("experiment_id,\texperiment_type,\tseed,\tbatch_size,\talpha,\ttraining set size,\ttest set size,\tm,\tl,\tPositive Sample Size,"
+                  "\tAdaDetect num epochs,\tAdaDetect final CELoss,\tAdaDetect total elements,\tAdaDetect total discoveries (ktest),\tAdaDetect v,\tAdaDetect False Discoveries,\tAdaDetect False Discoveries %,\tAdaDetect True Discoveries %,\tAdaDetect fdp,\tAdaDetect scores lower bound index,"
+                  "\tGenerator VAE num epochs,\tBenchmark LR total elements,\tBenchmark LR total discoveries (ktest),\tBenchmark LR v,\tBenchmark LR false discoveries,\tBenchmark LR False Discoveries %,\tBenchmark LR True Discoveries %,\tBenchmark LR fdp,\tBenchmark LR scores lower bound index,"
+                  "\tSupervised CNN num epochs,\tSupervised CNN final CELoss,\tSupervised CNN total elements,\tSupervised CNN total discoveries (ktest),\tSupervised CNN v,\tSupervised CNN false discoveries,\tSupervised CNN False Discoveries %,\tSupervised CNN True Discoveries %,\tSupervised CNN fdp,\tSupervised CNN scores lower bound index,"
+                  "\tVAE Detect num epochs,\tVAE Detect total elements,\tVAE Detect total discoveries (ktest),\tVAE Detect v,\tVAE Detect false discoveries,\tVAE Detect False Discoveries %,\tVAE Detect True Discoveries %,\tVAE Detect fdp,\tVAE Detect scores lower bound index,\n")
+
+
+def format_results_row_start(experiment_id, experiment_type, seed, batch_size):
+    '''The first columns of a results row. Written before the run starts, so a crashed run leaves a partial row.'''
+    return (F"{experiment_id},"
+            F"\t{experiment_type},"
+            F"\t{seed},"
+            F"\t{batch_size},")
+
+
+def format_results_row_end(discovery_results):
+    '''The rest of the results row, out of run_discovery's results.'''
+    columns = [discovery_results['alpha'],
+               discovery_results['training_set_size'],
+               discovery_results['test_set_size'],
+               discovery_results['m'],
+               discovery_results['l'],
+               discovery_results['positive_sample_size']]
+    for method in ('adadetect', 'benchmark_lr', 'supervised_cnn', 'vae_detect'):
+        rates = discovery_results['discovery_ratios'][method]
+        if method == 'benchmark_lr':
+            columns.append(discovery_results['num_epochs']['generator_vae']) # The generator VAE epochs are reported with the LR benchmark
+        else:
+            columns.append(discovery_results['num_epochs'][method])
+        if method in discovery_results['final_CELoss']:
+            columns.append(discovery_results['final_CELoss'][method])
+        columns += [discovery_results['total_elements'][method],
+                    discovery_results['total_discoveries'][method],
+                    discovery_results['v'][method],
+                    discovery_results['false_discoveries'][method],
+                    F"{rates['fdr']:.2f}",
+                    F"{rates['tdr']:.2f}",
+                    discovery_results['fdp'][method],
+                    discovery_results['scores_lower_bound_index'][method]]
+    return ''.join(F"\t{column}," for column in columns) + "\n"
+
+
+class NullStream:
+    @staticmethod
+    def write(*_): pass
+    @staticmethod
+    def flush(*_): pass
+
+
+def print_to_stdout_and_stream(text, stream:TextIO = NullStream):
+    sys.stdout.write(text)
+    sys.stdout.flush()
+    stream.write(text)
+    stream.flush()
+
+
+## Model checkpoint
+
+def save_discovery_models(discovery_results, path):
+    '''
+    Reproduceability - save the models used for a discovery process.
+    Load with torch.load(path, weights_only=False), as the checkpoint includes the (pickled) sklearn kNN classifier.
+    '''
+    models, optimizers = discovery_results["model"], discovery_results["optimizer"]
+    torch.save({
+        'generator_vae_model_state_dict': models["generator_vae"].state_dict() if models["generator_vae"] is not None else None,
+        'generator_vae_optimizer_state_dict': optimizers["generator_vae"].state_dict() if optimizers["generator_vae"] is not None else None,
+        'adadetect_model_state_dict': models["adadetect"].state_dict(),
+        'adadetect_optimizer_state_dict': optimizers["adadetect"].state_dict(),
+        'supervised_cnn_model_state_dict': models["supervised_cnn"].state_dict(),
+        'supervised_cnn_optimizer_state_dict': optimizers["supervised_cnn"].state_dict(),
+        'benchmark_lr_null_mv': models["benchmark_lr"].null_mv if models["benchmark_lr"] is not None else None,
+        'benchmark_lr_positive_mv': models["benchmark_lr"].positive_mv if models["benchmark_lr"] is not None else None,
+        'vae_detect_model_state_dict': models["vae_detect_vae"].state_dict(),
+        'vae_detect_optimizer_state_dict': optimizers["vae_detect"].state_dict(),
+        'vae_detect_knn': models["vae_detect"].knn,
+    }, path)
