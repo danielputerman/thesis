@@ -205,8 +205,7 @@ class LatentKNNScoreModel():
         self.knn = knn
 
     def __call__(self, value):
-        mu_logvar = self.vae.encoder(value.view(-1, IMAGE_SIZE * IMAGE_SIZE)).view(-1, 2, LATENT_DIM)
-        mu = mu_logvar[:, 0, :]
+        _, mu, _ = self.vae(value) # The code (mean) - works for both VAEFC (in eval mode z=mu) and ConvAE
         p_h1 = torch.from_numpy(self.knn.predict_proba(mu.detach().cpu().numpy())[:, 1])
         # We need a 0s "column as the first col to represent the probability of the "null" class (same as LeNet result)
         return None, torch.stack((torch.zeros_like(p_h1), p_h1), dim=1)

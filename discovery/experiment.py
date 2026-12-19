@@ -14,12 +14,13 @@ from torch.utils.data import DataLoader
 from .common import DEVICE
 from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
 from .knockoffs import calc_discovery_rates, perform_knockoffs
-from .models import LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
-from .training import get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
+from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
+from .training import autoencoder_loss, get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
 from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get_VAE_codes_for_samples, get_vae_stats
 
 
-def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, use_generative=True, knn_neighbors=50, data_config=None):
+def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, use_generative=True, knn_neighbors=50, data_config=None,
+                  latent_model='conv_ae', latent_dim=32):
     '''
     Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
     Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
@@ -28,6 +29,8 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
 
     Parameters:
         data_config: kwargs for get_datasets_for_discovery (real data only, i.e. use_generative=False).
+        latent_model: VAE Detect's latent space - 'conv_ae' (convolutional autoencoder, latent_dim codes) or 'vae_fc'
+                      (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored).
     '''
 
     # Reproducability :-)
@@ -80,14 +83,19 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
     adadetect_model, ad_optimizer, ad_num_epochs, (ad_train_losses, ad_validation_losses) = get_trained_adadetect_model(h0h1_loader, num_epochs=10)
     supervised_cnn_model, sc_optimizer, sc_num_epochs, (sc_train_losses, sc_validation_losses) = get_trained_model(supervised_training_loader, None, num_epochs=20)
 
-    # VAE based classification
-    vae_detect_model = VAEFC().to(DEVICE)
+    # VAE Detect: kNN on the codes of an (unsupervised) latent model, trained on H0 + H1
+    if latent_model == 'conv_ae':
+        vae_detect_model, vae_detect_loss = ConvAE(latent_dim).to(DEVICE), autoencoder_loss
+    elif latent_model == 'vae_fc':
+        vae_detect_model, vae_detect_loss = VAEFC().to(DEVICE), standard_vae_loss
+    else:
+        raise ValueError(F"Unknown latent model: {latent_model}")
     # Create udpated "detached" sets (previous ones' gradients were affected by the previously trained models).
     vae_h0_set, vae_h1_set, vae_h1_set_with_true_targets, k, generator_h0_codes, generator_h1_codes = get_synthetic_h0_h1(training_set, test_set, training_codes, test_codes)
     vae_h0h1_set = ConcatDataset(vae_h0_set,vae_h1_set)
     vae_h0h1_loader = DataLoader(vae_h0h1_set, batch_size=batch_size, shuffle=True)
     h1_loader = DataLoader(h1_set, batch_size=len(h1_set),shuffle=False)
-    vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_VAE(vae_detect_model, vae_h0h1_loader, standard_vae_loss)
+    vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_VAE(vae_detect_model, vae_h0h1_loader, vae_detect_loss)
     # Get VAE stats for the positive class
     vae_detect_h1_stats = get_vae_stats(vae_detect_model, None, h1_loader, description=F"{experiment_id}-vae-adadetect")
     vae_detect_h1_mean = vae_detect_h1_stats['positive_mean']
