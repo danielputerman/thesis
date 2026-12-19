@@ -158,6 +158,40 @@ class VAEFC(nn.Module):
         return self.decoder(z), mu, logvar
 
 
+class ConvAE(nn.Module):
+    '''
+    A convolutional (deterministic) autoencoder, as an alternative latent space for VAE Detect. Convolutions see local structure
+    (edges, collars, buttons), which a fully-connected encoder ignores. No KL term, so all latent dimensions are used.
+    forward() has the same outputs as VAEFC (x_hat, code, logvar), with logvar=0, so train_VAE / get_VAE_codes_for_samples work unchanged.
+    '''
+
+    def __init__(self, latent_dim=None):
+        super().__init__()
+        latent_dim = latent_dim or LATENT_DIM
+        self.encoder = nn.Sequential(
+            nn.Conv2d(1, 32, kernel_size=3, stride=2, padding=1),  # 28x28 -> 14x14
+            nn.ReLU(),
+            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1), # 14x14 -> 7x7
+            nn.ReLU(),
+            nn.Flatten(),
+            nn.Linear(64 * 7 * 7, latent_dim),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(latent_dim, 64 * 7 * 7),
+            nn.ReLU(),
+            nn.Unflatten(1, (64, 7, 7)),
+            nn.ConvTranspose2d(64, 32, kernel_size=3, stride=2, padding=1, output_padding=1), # 7x7 -> 14x14
+            nn.ReLU(),
+            nn.ConvTranspose2d(32, 1, kernel_size=3, stride=2, padding=1, output_padding=1),  # 14x14 -> 28x28
+            nn.Sigmoid(),
+        )
+
+    def forward(self, x):
+        z = self.encoder(x.view(-1, 1, IMAGE_SIZE, IMAGE_SIZE))
+        x_hat = self.decoder(z).view(-1, IMAGE_SIZE * IMAGE_SIZE) # Flattened, same as VAEFC
+        return x_hat, z, torch.zeros_like(z)
+
+
 ## Score models which are not trained classifiers
 
 class LatentKNNScoreModel():

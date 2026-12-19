@@ -151,6 +151,14 @@ def standard_vae_loss(x_hat, x, mu, logvar, y=None, β=1):
     return base_loss + β * KLD
 
 
+def autoencoder_loss(x_hat, x, mu=None, logvar=None, y=None):
+    '''
+    Reconstruction-only (binary cross-entropy) loss, summed over the mini-batch, for a deterministic autoencoder (ConvAE).
+    Same signature as the VAE losses, so it works with train_VAE.
+    '''
+    return nn.functional.binary_cross_entropy(x_hat, x.view(-1, IMAGE_SIZE * IMAGE_SIZE), reduction='sum')
+
+
 def train_VAE(vae, train_loader, vae_criterion, epochs=10):
 
     learning_rate = 1e-3
