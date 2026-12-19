@@ -43,6 +43,13 @@ def perform_knockoffs(score_model, h1_set, h1_set_with_true_targets, l, m, alpha
         if fdp<=alpha:
             break
 
+    if fdp > alpha:
+        # No threshold reached fdp <= alpha, so there are no discoveries. Without this, the last (highest-score) window tried
+        # would be reported as discoveries. fdp and v are kept as diagnostics of that last window.
+        lower_bound = len(scores_df)
+        scores_window_df = scores_df[lower_bound:]
+        ktest = 0
+
     total_elements = len(scores_window_df)
     total_discoveries = ktest
     false_discoveries = len(scores_window_df[(scores_window_df['is_test']==1) & (scores_window_df['truth']==0)])
