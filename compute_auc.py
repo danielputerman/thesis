@@ -1,16 +1,22 @@
 '''
-Computes the test-set AUC and partial AUC (FPR <= --max-fpr) of every finished run out of its saved score CSVs, and plots the ROC curves and per-seed (partial) AUCs.
+Computes the test-set AUC and two partial AUCs of every finished run out of its saved score CSVs, and plots them.
+- partial_auc: the fixed range FPR <= --max-fpr.
+- partial_auc_fdr: a range per setting, FPR <= alpha / (1 - alpha) * test positives / test nulls - the most test nulls knockoff
+  counting may discover at FDR level alpha, even with every positive discovered.
 
-For each results directory, writes {dir}/auc.csv (one row per run and method). Also writes one figure for all directories.
+For each results directory, writes {dir}/auc.csv (one row per run and method). Also writes two figures for all directories:
+--figure (ROC, AUC and the fixed-range partial AUC) and --partial-figure (the per-setting partial AUC).
 AUC uses the true labels, so it is a diagnostic only.
 
 Example:
-    python compute_auc.py results/convae-sparse results/convae-medium results/convae-full --figure results/auc-roc.png
+    python compute_auc.py results/convae-sparse results/convae-medium results/convae-full \\
+        --figure results/auc-roc.png --partial-figure results/partial-auc-fdr.png
 '''
 import argparse
 import os
 
 import matplotlib
+import numpy as np
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 
@@ -85,23 +91,71 @@ def plot_auc_figure(runs_by_setting, path, max_fpr):
     plt.close(fig)
 
 
+def plot_partial_auc_figure(runs_by_setting, path, alpha):
+    '''
+    One column per setting, each over that setting's own FPR range. Row 1: mean test ROC inside the range, with the x axis in test
+    nulls above the threshold (band = min-max over seeds). Row 2: partial AUC per seed.
+    '''
+    fig, axes = plt.subplots(2, len(runs_by_setting), figsize=(5 * len(runs_by_setting), 9), facecolor=SURFACE,
+                             gridspec_kw=dict(height_ratios=[3, 2]), squeeze=False)
+    for column, (setting, runs) in enumerate(runs_by_setting.items()):
+        roc_ax, partial_ax = axes[:, column]
+        for ax in (roc_ax, partial_ax):
+            style_axes(ax)
+        max_fpr, max_nulls = runs['fdr_max_fpr'].iloc[0], runs['fdr_max_test_nulls'].iloc[0]
+        test_nulls, test_positives = runs['test_nulls'].mean(), runs['test_positives'].mean()
+        grid = np.linspace(0, max_fpr, 201)
+        roc_ax.plot(grid * test_nulls, grid, color=MUTED, linewidth=1, linestyle=(0, (2, 3)), label='Chance')
+        for method, style in METHOD_STYLES.items():
+            method_runs = runs[runs['method'] == method]
+            if method_runs.empty:
+                continue
+            _, mean_tpr, min_tpr, max_tpr = get_mean_roc(method_runs['fpr'], method_runs['tpr'], grid)
+            roc_ax.fill_between(grid * test_nulls, min_tpr, max_tpr, color=style['color'], alpha=0.12, linewidth=0)
+            roc_ax.plot(grid * test_nulls, mean_tpr, color=style['color'], linestyle=style['linestyle'], linewidth=2,
+                        label=F"{style['label']}: partial AUC {method_runs['partial_auc_fdr'].mean():.3f}")
+        name = SETTING_NAMES.get(setting, setting).split(':')[0]
+        roc_ax.set_title(F"{name}: partial AUC over FPR ≤ {max_fpr:.3f}\n= at most {max_nulls:.1f} of {test_nulls:.0f} test nulls\n"
+                         F"   ({alpha:g}/{1 - alpha:g} × {test_positives:.0f} test positives)", color=TEXT, fontsize=10.5, loc='left')
+        roc_ax.set_xlabel(F"Test nulls above threshold (of {test_nulls:.0f})", color=TEXT_SECONDARY, fontsize=9)
+        roc_ax.set_ylabel('True positive rate (test positives above threshold)', color=TEXT_SECONDARY, fontsize=9)
+        roc_ax.set_xlim(0, max_fpr * test_nulls); roc_ax.set_ylim(0, 1.01)
+        roc_ax.legend(loc='upper left', fontsize=8.5, frameon=False, labelcolor=TEXT)
+        plot_per_seed(partial_ax, runs, 'partial_auc_fdr', F"Partial AUC, FPR ≤ {max_fpr:.3f} (n={runs['seed'].nunique()})")
+    fig.suptitle(F"Partial AUC per setting - the ranking region knockoff counting can use at α = {alpha:g}",
+                 color=TEXT, fontsize=13, x=0.01, y=0.99, ha='left')
+    fig.text(0.01, 0.945, F"Range: at FDR ≤ α, false ≤ α/(1−α) × true discoveries, so at most α/(1−α) × (test positives) test nulls can "
+             'be discovered. Partial AUC is standardized (0.5 = chance, 1 = perfect).\nRow 1: mean ROC over seeds inside the range, '
+             'band = min-max. Row 2: one dot per seed, bar = mean. Test samples only; calibration nulls excluded.',
+             color=TEXT_SECONDARY, fontsize=9.5, va='top')
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(path, dpi=150, facecolor=SURFACE)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('results_dirs', nargs='+', help='Results directories with *-scores.csv files')
     parser.add_argument('--figure', default='auc-roc.png', help='Where to save the ROC/AUC figure')
-    parser.add_argument('--max-fpr', type=float, default=0.05, help='FPR range of the partial AUC (default: 0.05)')
+    parser.add_argument('--partial-figure', default='partial-auc-fdr.png', help='Where to save the per-setting partial AUC figure')
+    parser.add_argument('--max-fpr', type=float, default=0.05, help='Fixed FPR range of partial_auc (default: 0.05)')
+    parser.add_argument('--alpha', type=float, default=0.1, help='FDR level that sets the range of partial_auc_fdr (default: 0.1)')
     args = parser.parse_args()
 
     runs_by_setting = {}
     for results_dir in args.results_dirs:
-        runs = get_runs_auc(results_dir, args.max_fpr)
-        runs[['experiment_id', 'seed', 'method', 'auc', 'partial_auc']].to_csv(os.path.join(results_dir, 'auc.csv'), index=False)
+        runs = get_runs_auc(results_dir, args.max_fpr, args.alpha)
+        runs[['experiment_id', 'seed', 'method', 'auc', 'partial_auc', 'test_positives', 'test_nulls', 'fdr_max_fpr', 'fdr_max_test_nulls',
+              'partial_auc_fdr']].to_csv(os.path.join(results_dir, 'auc.csv'), index=False)
         setting = os.path.basename(os.path.normpath(results_dir))
         runs_by_setting[setting] = runs
         print(F"{setting}: " + ', '.join(F"{method} AUC {group['auc'].mean():.3f} ± {group['auc'].std():.3f}, partial {group['partial_auc'].mean():.3f} ± {group['partial_auc'].std():.3f} (n={len(group)})"
                                          for method, group in runs.groupby('method')))
+        print(F"    FDR range FPR <= {runs['fdr_max_fpr'].iloc[0]:.4f} ({runs['fdr_max_test_nulls'].iloc[0]:.1f} of {runs['test_nulls'].mean():.0f} test nulls): "
+              + ', '.join(F"{method} {group['partial_auc_fdr'].mean():.3f} ± {group['partial_auc_fdr'].std():.3f}" for method, group in runs.groupby('method')))
     plot_auc_figure(runs_by_setting, args.figure, args.max_fpr)
-    print(F"Saved {args.figure}")
+    plot_partial_auc_figure(runs_by_setting, args.partial_figure, args.alpha)
+    print(F"Saved {args.figure} and {args.partial_figure}")
 
 
 if __name__ == '__main__':

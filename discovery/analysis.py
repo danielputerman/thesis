@@ -15,6 +15,16 @@ from sklearn.metrics import roc_auc_score, roc_curve
 SCORE_FILES = {'adadetect': 'AdaDetect', 'supervised-cnn': 'Supervised CNN', 'vae-detect-knn': 'VAE Detect'}
 
 
+def get_fdr_max_fpr(test_positives, test_nulls, alpha):
+    '''
+    The widest FPR range knockoff counting can reach at FDR level alpha. With false / (false + true) <= alpha, even when every
+    test positive is discovered at most alpha / (1 - alpha) * test_positives test nulls may be among the discoveries.
+    Returns: (max_fpr, max_test_nulls)
+    '''
+    max_test_nulls = alpha / (1 - alpha) * test_positives
+    return min(max_test_nulls / test_nulls, 1.0), max_test_nulls
+
+
 def get_test_roc(scores_df, max_fpr=0.05):
     '''
     ROC of one run's scores, on the test samples only (calibration nulls are excluded): positives (truth 1) vs nulls (truth 0).
@@ -28,19 +38,30 @@ def get_test_roc(scores_df, max_fpr=0.05):
     return roc_auc_score(truth, score), roc_auc_score(truth, score, max_fpr=max_fpr), fpr, tpr
 
 
-def get_runs_auc(results_dir, max_fpr=0.05):
+def get_runs_auc(results_dir, max_fpr=0.05, alpha=0.1):
     '''
     AUC (and ROC) for every run and method in results_dir, out of the {experiment_id}-{method}-scores.csv files.
-    Returns: DataFrame with columns experiment_id, seed, method, auc, partial_auc, fpr, tpr (fpr/tpr are arrays)
+    partial_auc covers the fixed FPR <= max_fpr. partial_auc_fdr covers the setting's own range from get_fdr_max_fpr, with the
+    test positive and null counts averaged over the setting's runs, so all runs of a setting share one range.
+    Returns: DataFrame with columns experiment_id, seed, method, auc, partial_auc, test_positives, test_nulls, fdr_max_fpr,
+             fdr_max_test_nulls, partial_auc_fdr, fpr, tpr (fpr/tpr are arrays)
     '''
-    rows = []
+    rows, labels = [], []
     for suffix, method in SCORE_FILES.items():
         for path in sorted(glob.glob(os.path.join(results_dir, F"*-{suffix}-scores.csv"))):
             experiment_id = os.path.basename(path)[:-len(F"-{suffix}-scores.csv")]
             seed = int(re.match(r'\d+-(\d+)-', experiment_id).group(1)) # experiment_id is {type}-{seed}-{timestamp}
-            auc, partial_auc, fpr, tpr = get_test_roc(pd.read_csv(path, index_col=0), max_fpr)
-            rows.append(dict(experiment_id=experiment_id, seed=seed, method=method, auc=auc, partial_auc=partial_auc, fpr=fpr, tpr=tpr))
-    return pd.DataFrame(rows).sort_values(['method', 'seed']).reset_index(drop=True)
+            scores_df = pd.read_csv(path, index_col=0)
+            auc, partial_auc, fpr, tpr = get_test_roc(scores_df, max_fpr)
+            test_df = scores_df[scores_df['is_test'] == 1]
+            labels.append((test_df['truth'].values == 1, test_df['score'].values))
+            rows.append(dict(experiment_id=experiment_id, seed=seed, method=method, auc=auc, partial_auc=partial_auc,
+                             test_positives=int(labels[-1][0].sum()), test_nulls=int((~labels[-1][0]).sum()), fpr=fpr, tpr=tpr))
+    runs = pd.DataFrame(rows)
+    fdr_max_fpr, fdr_max_test_nulls = get_fdr_max_fpr(runs['test_positives'].mean(), runs['test_nulls'].mean(), alpha)
+    runs['fdr_max_fpr'], runs['fdr_max_test_nulls'] = fdr_max_fpr, fdr_max_test_nulls
+    runs['partial_auc_fdr'] = [roc_auc_score(truth, score, max_fpr=fdr_max_fpr) for truth, score in labels]
+    return runs.sort_values(['method', 'seed']).reset_index(drop=True)
 
 
 def get_mean_roc(fprs, tprs, grid=np.linspace(0, 1, 201)):
