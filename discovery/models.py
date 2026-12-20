@@ -4,11 +4,24 @@ Neural networks and score models.
 Score models are called on a batch of samples and return (logits, probabilities), where probabilities is a tensor of
 pairs (p(0), p(1)) - or (0, score) for the non-probabilistic ones. This is the interface perform_knockoffs expects.
 '''
+from typing import Any, Protocol
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from sklearn.neighbors import KNeighborsClassifier
+from torch.distributions.multivariate_normal import MultivariateNormal
 
 from .common import IMAGE_SIZE, LATENT_DIM
+
+# (logits, probabilities): probabilities is an (n, 2) tensor of (p(0), p(1)) pairs. logits is None for the non-trained score models.
+ScoreOutput = tuple[torch.Tensor | None, torch.Tensor]
+
+
+class ScoreModel(Protocol):
+    '''What perform_knockoffs expects: called on a batch of samples, returns ScoreOutput, and can be put in eval mode.'''
+    def __call__(self, x: torch.Tensor, /) -> ScoreOutput: ...
+    def eval(self) -> Any: ...
 
 
 ## Classifiers
@@ -18,7 +31,7 @@ class LeNet5(nn.Module):
     Used as the supervised CNN benchmark.
     '''
 
-    def __init__(self, n_classes):
+    def __init__(self, n_classes: int) -> None:
 
         super(LeNet5, self).__init__()
 
@@ -39,7 +52,7 @@ class LeNet5(nn.Module):
             nn.Linear(in_features=84, out_features=n_classes)
         )
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         x = self.feature_extractor(x)
         x = torch.flatten(x, 1)
         logits = self.classifier(x)
@@ -51,7 +64,7 @@ class BinaryConvNet(nn.Module):
     '''
     The original AdaDetect CNN, as implemented by the AdaDetect team in https://github.com/arianemarandon/adadetect/blob/main/mnist.ipynb
     '''
-    def __init__(self, in_channels):
+    def __init__(self, in_channels: int) -> None:
         super(BinaryConvNet, self).__init__()
         self.dim_target=1
 
@@ -89,7 +102,7 @@ class BinaryConvNet(nn.Module):
             nn.ReLU(),
             nn.Linear(128, 1))
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.layer1(x)
         x = self.layer2(x)
         x = self.layer3(x)
@@ -105,11 +118,11 @@ class BinaryConvNetScoreModel(nn.Module):
     Wraps BinaryConvNet (single logit output) so it returns (logits, probabilities) like LeNet5, where probabilities
     is a tensor of pairs (p(0), p(1)). This is what perform_knockoffs expects.
     '''
-    def __init__(self, in_channels=1):
+    def __init__(self, in_channels: int = 1) -> None:
         super(BinaryConvNetScoreModel, self).__init__()
         self.net = BinaryConvNet(in_channels)
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         logits = self.net(x)
         p1 = torch.sigmoid(logits) # Same as the original predict_proba()
         return logits, torch.cat((1-p1, p1), dim=1)
@@ -123,7 +136,7 @@ class VAEFC(nn.Module):
     and as the latent space for VAE Detect.
     '''
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Linear(IMAGE_SIZE * IMAGE_SIZE, 400),
@@ -142,7 +155,7 @@ class VAEFC(nn.Module):
             nn.Sigmoid(),
         )
 
-    def reparameterise(self, mu, logvar):
+    def reparameterise(self, mu: torch.Tensor, logvar: torch.Tensor) -> torch.Tensor:
         if self.training:
             std = logvar.mul(0.5).exp_()
             eps = std.new_empty(std.size()).normal_()
@@ -150,7 +163,7 @@ class VAEFC(nn.Module):
         else:
             return mu
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         mu_logvar = self.encoder(x.view(-1, IMAGE_SIZE * IMAGE_SIZE)).view(-1, 2, LATENT_DIM)
         mu = mu_logvar[:, 0, :]
         logvar = mu_logvar[:, 1, :]
@@ -165,7 +178,7 @@ class ConvAE(nn.Module):
     forward() has the same outputs as VAEFC (x_hat, code, logvar), with logvar=0, so train_VAE / get_VAE_codes_for_samples work unchanged.
     '''
 
-    def __init__(self, latent_dim=None):
+    def __init__(self, latent_dim: int | None = None) -> None:
         super().__init__()
         latent_dim = latent_dim or LATENT_DIM
         self.encoder = nn.Sequential(
@@ -186,7 +199,7 @@ class ConvAE(nn.Module):
             nn.Sigmoid(),
         )
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         z = self.encoder(x.view(-1, 1, IMAGE_SIZE, IMAGE_SIZE))
         x_hat = self.decoder(z).view(-1, IMAGE_SIZE * IMAGE_SIZE) # Flattened, same as VAEFC
         return x_hat, z, torch.zeros_like(z)
@@ -200,17 +213,17 @@ class LatentKNNScoreModel():
     Scores samples by P(H1|z): the share of H1 samples among their nearest neighbours in the VAE latent space, out of a kNN classifier
     fitted on H0 (label 0) vs H1 (label 1) codes. P(H1|z) ranks samples the same as the likelihood ratio f1(z)/f0(z).
     '''
-    def __init__(self, vae, knn):
+    def __init__(self, vae: nn.Module, knn: KNeighborsClassifier) -> None:
         self.vae = vae
         self.knn = knn
 
-    def __call__(self, value):
+    def __call__(self, value: torch.Tensor) -> ScoreOutput:
         _, mu, _ = self.vae(value) # The code (mean) - works for both VAEFC (in eval mode z=mu) and ConvAE
         p_h1 = torch.from_numpy(self.knn.predict_proba(mu.detach().cpu().numpy())[:, 1])
         # We need a 0s "column as the first col to represent the probability of the "null" class (same as LeNet result)
         return None, torch.stack((torch.zeros_like(p_h1), p_h1), dim=1)
 
-    def eval(self):
+    def eval(self) -> None:
         self.vae.eval()
 
 
@@ -218,15 +231,15 @@ class LikelihoodRatioModel():
     '''
     The oracle benchmark for generated data: the log likelihood ratio of the (known) generating normals, applied to the generator VAE codes.
     '''
-    def __init__(self, null_mv, positive_mv):
+    def __init__(self, null_mv: MultivariateNormal, positive_mv: MultivariateNormal) -> None:
         self.null_mv = null_mv
         self.positive_mv = positive_mv
 
-    def __call__(self, value):
+    def __call__(self, value: torch.Tensor) -> ScoreOutput:
         llr = self.positive_mv.log_prob(value) - self.null_mv.log_prob(value)
         # We need a 0s "column as the first col to represent the probability of the "null" class (same as LeNet result)
         llr_0_padded_right = torch.stack((torch.zeros(llr.view(-1,1).shape[0]).view(-1,1),llr.view(-1,1)), dim=1).squeeze()
         return None, llr_0_padded_right
 
-    def eval(self):
+    def eval(self) -> None:
         pass

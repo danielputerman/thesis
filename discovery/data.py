@@ -5,7 +5,6 @@ NOTE: several functions here draw from the global torch RNG (SubsetRandomSampler
 Changing the order of calls changes the samples, and breaks reproducibility of earlier results.
 '''
 import math
-from typing import Optional
 
 import torch
 import torch.utils.data as Data
@@ -17,41 +16,45 @@ from . import common
 from .common import IMAGE_SIZE
 
 
-class SimpleDataSet(Dataset):
-    def __init__(self, data, targets):
+# A dataset sample: (image tensor, target label)
+Sample = tuple[torch.Tensor, int | float | bool]
+
+
+class SimpleDataSet(Dataset[Sample]):
+    def __init__(self, data: torch.Tensor, targets: torch.Tensor) -> None:
         super(SimpleDataSet, self).__init__()
         assert data.shape[0] == targets.shape[0] # assuming shape[0] = dataset size
         self.data = data
         self.targets = targets
 
-    def __len__(self):
+    def __len__(self) -> int:
         return self.targets.shape[0]
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int) -> Sample:
         return self.data[index], self.targets[index].item()
 
 
-class ConcatDataset(torch.utils.data.Dataset):
-    def __init__(self, datasetA, datasetB):
+class ConcatDataset(Dataset[Sample]):
+    def __init__(self, datasetA: SimpleDataSet, datasetB: SimpleDataSet) -> None:
         super(ConcatDataset, self).__init__()
         self.datasetA = datasetA
         self.datasetB = datasetB
 
-    def __getitem__(self, i):
+    def __getitem__(self, i: int) -> Sample:
         if i<len(self.datasetA):
             return self.datasetA[i]
         else:
             return self.datasetB[i-len(self.datasetA)]
 
-    def __len__(self):
+    def __len__(self) -> int:
         return (len(self.datasetA) + len(self.datasetB))
 
 
-def get_image_torch_transform():
+def get_image_torch_transform() -> transforms.ToTensor:
     return transforms.ToTensor()
 
 
-def display_and_save_images(images_set, n=4, label="", count=False):
+def display_and_save_images(images_set: Dataset[Sample], n: int = 4, label: str = "", count: bool = False) -> None:
     '''Saves the first n images of the set to "{label}.png".'''
     fig = plt.figure(figsize=(18, 4))
     plt.suptitle(label, color='black', fontsize=16)
@@ -66,24 +69,30 @@ def display_and_save_images(images_set, n=4, label="", count=False):
 
 ## Generator VAE data (MNIST 4s vs 9s)
 
-class_map = {"null": 4, "positive": 9}
+class_map: dict[str, int] = {"null": 4, "positive": 9}
 
-def get_loader_for_vae(dataset, class_to_load=None, batch_size=1, num_samples=None):
+def get_loader_for_vae(dataset: datasets.MNIST, class_to_load: str | None = None, batch_size: int = 1,
+                       num_samples: int | None = None) -> DataLoader[Sample]:
     if class_to_load is None:
         samples_index = torch.logical_or(dataset.targets == class_map["null"] ,dataset.targets == class_map["positive"]).nonzero().reshape(-1)
     else:
         samples_index = (dataset.targets == class_map[class_to_load]).nonzero().reshape(-1)
     if num_samples is not None:
         samples_index = samples_index[:num_samples]
-    return DataLoader(dataset,batch_size=batch_size, shuffle=False, sampler=SubsetRandomSampler(samples_index), drop_last=True)
+    return DataLoader(dataset,batch_size=batch_size, shuffle=False, sampler=SubsetRandomSampler(samples_index), drop_last=True) # type: ignore[arg-type] # a tensor of indices works too
 
 
 ## Real data (MNIST / Fashion-MNIST)
 
-DISCOVERY_DATASETS = dict(mnist=datasets.MNIST, fashion_mnist=datasets.FashionMNIST)
+DISCOVERY_DATASETS: dict[str, type[datasets.MNIST]] = dict(mnist=datasets.MNIST, fashion_mnist=datasets.FashionMNIST) # FashionMNIST subclasses MNIST
 
-def get_datasets_for_discovery(experiment_type: int, add_noise=False, dataset_name='mnist', null_class=4, positive_class=9,
-                               max_training_size=None, max_test_size=None, max_test_positives=None) -> tuple[SimpleDataSet, SimpleDataSet]:
+# (training set, test set, benchmark set, training codes, test codes, benchmark codes, test positive size).
+# The codes only exist for generated data (see vae.get_generated_datasets_from_vae).
+DiscoveryDatasets = tuple[SimpleDataSet, SimpleDataSet, SimpleDataSet, torch.Tensor | None, torch.Tensor | None, torch.Tensor | None, int]
+
+def get_datasets_for_discovery(experiment_type: int, add_noise: bool = False, dataset_name: str = 'mnist', null_class: int = 4,
+                               positive_class: int = 9, max_training_size: int | None = None, max_test_size: int | None = None,
+                               max_test_positives: int | None = None) -> DiscoveryDatasets:
     '''
     Parameters:
         experiment_type:
@@ -147,7 +156,6 @@ def get_datasets_for_discovery(experiment_type: int, add_noise=False, dataset_na
 
     ## Test data
     test_set_full = DISCOVERY_DATASETS[dataset_name](root=common.DATA_ROOT, download=True, transform=image_transform, train=False)
-    test_subset_index = []
     if experiment_type==1:
         test_subset_index = (test_set_full.targets == positive_class).nonzero().reshape(-1)
     elif experiment_type==2:
@@ -175,7 +183,7 @@ def get_datasets_for_discovery(experiment_type: int, add_noise=False, dataset_na
 
 ## AdaDetect H0/H1 split
 
-def clone_and_new_computation_graph(t: torch.Tensor, requires_grad=True) -> torch.Tensor:
+def clone_and_new_computation_graph(t: torch.Tensor, requires_grad: bool = True) -> torch.Tensor:
     '''
         Returns:
             A Tensor with the same data (copied) as `t`, on a new computation graph
@@ -186,7 +194,8 @@ def clone_and_new_computation_graph(t: torch.Tensor, requires_grad=True) -> torc
     return t2
 
 
-def get_synthetic_h0_h1(training_set: SimpleDataSet, test_set: SimpleDataSet, training_codes: torch.Tensor, test_codes: torch.Tensor) -> tuple[SimpleDataSet, SimpleDataSet, SimpleDataSet, int, Optional[torch.Tensor], Optional[torch.Tensor]]:
+def get_synthetic_h0_h1(training_set: SimpleDataSet, test_set: SimpleDataSet, training_codes: torch.Tensor | None, test_codes: torch.Tensor | None
+                        ) -> tuple[SimpleDataSet, SimpleDataSet, SimpleDataSet, int, torch.Tensor | None, torch.Tensor | None]:
     '''
     Splits the null training samples into H0 (first k samples, label 0) and a calibration part, which is mixed with the test samples
     into H1 (label 1). This is the AdaDetect setup: a classifier trained on H0 vs H1 scores the H1 samples.
@@ -237,7 +246,7 @@ def get_synthetic_h0_h1(training_set: SimpleDataSet, test_set: SimpleDataSet, tr
     h1_1_true_targets = clone_and_new_computation_graph(original_test_targets, requires_grad=False)
 
     h1_data = torch.cat((h1_0_data, h1_1_data), 0)
-    h1_codes = torch.cat((h1_0_codes, h1_1_codes)) if test_codes is not None else None
+    h1_codes = torch.cat((h1_0_codes, h1_1_codes)) if test_codes is not None else None # type: ignore[arg-type] # generated data has both codes
     h1_targets = torch.cat((h1_0_targets, h1_1_targets), 0)
 
     h1_set = SimpleDataSet(h1_data, h1_targets)

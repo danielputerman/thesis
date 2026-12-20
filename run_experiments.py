@@ -20,7 +20,7 @@ from discovery.experiment import (RESULTS_HEADER, format_results_row_end, format
                                   run_discovery, save_discovery_models)
 
 
-def parse_args():
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--dataset', default='mnist', choices=sorted(DISCOVERY_DATASETS), help='Real dataset to use (ignored with --use-generative)')
     parser.add_argument('--null-class', type=int, default=4, help='Original label of the null (H0) class')
@@ -44,7 +44,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
     args = parse_args()
 
     # Resolve the data root before moving to the output directory, since all outputs are written to the current directory.

@@ -3,9 +3,10 @@ A single discovery run (run_discovery), and the results CSV / model checkpoint i
 '''
 import random
 import sys
-from typing import TextIO
+from typing import Any, Protocol
 
 import numpy as np
+import pandas as pd
 import torch
 from sklearn.neighbors import KNeighborsClassifier
 from torch.distributions.multivariate_normal import MultivariateNormal
@@ -13,14 +14,19 @@ from torch.utils.data import DataLoader
 
 from .common import DEVICE
 from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
-from .knockoffs import calc_discovery_rates, perform_knockoffs
+from .knockoffs import KnockoffResults, calc_discovery_rates, perform_knockoffs
 from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
-from .training import autoencoder_loss, get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
+from .training import VAELoss, autoencoder_loss, get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
 from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get_VAE_codes_for_samples, get_vae_stats
 
 
-def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, use_generative=True, knn_neighbors=50, data_config=None,
-                  latent_model='conv_ae', latent_dim=32):
+# run_discovery's results: nested dicts keyed by result name, then (mostly) by method. See format_results_row_end for its use.
+DiscoveryResults = dict[str, Any]
+
+
+def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_id: str, alpha: float = 0.1, use_generative: bool = True,
+                  knn_neighbors: int = 50, data_config: dict[str, Any] | None = None, latent_model: str = 'conv_ae',
+                  latent_dim: int = 32) -> DiscoveryResults:
     '''
     Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
     Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
@@ -46,7 +52,11 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
         generator_vae, generator_vae_optimizer, generator_vae_num_epochs = None, None, -1
 
     # Get the data (notice this generates/loads in a different random order each time, given the seed)
+    training_codes: torch.Tensor | None # The generator VAE codes only exist for generated data
+    test_codes: torch.Tensor | None
+    supervised_training_codes: torch.Tensor | None
     if use_generative:
+        assert generator_vae is not None
         training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_generated_datasets_from_vae(generator_vae, generator_null_mv, generator_positive_mv)
         # Reproducability :-)
         np.savetxt(F"{experiment_id}-training-codes.csv", training_codes.numpy(), delimiter=',', fmt="%f")
@@ -68,6 +78,7 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
 
     if use_generative:
         # Reproducability :-)
+        assert generator_h1_codes is not None # Generated data has codes
         np.savetxt(F"{experiment_id}-generator-h1-codes.csv", generator_h1_codes.numpy(), delimiter=',', fmt="%f")
 
     # Wrap datasets in loaders for training/test.
@@ -84,6 +95,8 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
     supervised_cnn_model, sc_optimizer, sc_num_epochs, (sc_train_losses, sc_validation_losses) = get_trained_model(supervised_training_loader, None, num_epochs=20)
 
     # VAE Detect: kNN on the codes of an (unsupervised) latent model, trained on H0 + H1
+    vae_detect_model: ConvAE | VAEFC
+    vae_detect_loss: VAELoss
     if latent_model == 'conv_ae':
         vae_detect_model, vae_detect_loss = ConvAE(latent_dim).to(DEVICE), autoencoder_loss
     elif latent_model == 'vae_fc':
@@ -99,6 +112,7 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
     # Get VAE stats for the positive class
     vae_detect_h1_stats = get_vae_stats(vae_detect_model, None, h1_loader, description=F"{experiment_id}-vae-adadetect")
     vae_detect_h1_mean = vae_detect_h1_stats['positive_mean']
+    assert vae_detect_h1_mean is not None and vae_detect_h1_stats['positive_centered_means'] is not None # positive_loader (h1_loader) was given
     h1_codes = vae_detect_h1_stats['positive_centered_means'] + vae_detect_h1_mean
     h0_codes = get_VAE_codes_for_samples(vae_detect_model, DataLoader(h0_set, batch_size=len(h0_set), shuffle=False))['mu']
     # Classify H0 (label 0) vs H1 (label 1) codes with kNN. Calibration and test samples are both in H1 and are treated exactly the same,
@@ -117,12 +131,13 @@ def run_discovery(seed, batch_size, experiment_type, experiment_id, alpha=0.1, u
 
     if use_generative:
         benchmark_lr_model = LikelihoodRatioModel(generator_null_mv, generator_positive_mv)
+        assert generator_h1_codes is not None # Generated data has codes
         benchmark_lr_knockoff_results = perform_knockoffs(benchmark_lr_model, generator_h1_codes, h1_set_with_true_targets, l, m, alpha)
         benchmark_lr_knockoff_results['scores_df'].to_csv(F"{experiment_id}-benchmark-lr-scores.csv", encoding='utf-8')
     else:
         # Using original data, not generated simulation, so the benchmark likelihood oracle is not available
         benchmark_lr_model = None
-        benchmark_lr_knockoff_results = dict(total_elements=0, total_discoveries=0,false_discoveries=0,v=0,fdp=99999, scores_df=None, lower_bound=99999)
+        benchmark_lr_knockoff_results = KnockoffResults(total_elements=0, total_discoveries=0,false_discoveries=0,v=0,fdp=99999, scores_df=pd.DataFrame(), lower_bound=99999) # Never saved
 
     vae_detect_knockoff_results = perform_knockoffs(vae_detect_knn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
     vae_detect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-knn-scores.csv", encoding='utf-8')
@@ -160,7 +175,7 @@ RESULTS_HEADER = ("experiment_id,\texperiment_type,\tseed,\tbatch_size,\talpha,\
                   "\tVAE Detect num epochs,\tVAE Detect total elements,\tVAE Detect total discoveries (ktest),\tVAE Detect v,\tVAE Detect false discoveries,\tVAE Detect False Discoveries %,\tVAE Detect True Discoveries %,\tVAE Detect fdp,\tVAE Detect scores lower bound index,\n")
 
 
-def format_results_row_start(experiment_id, experiment_type, seed, batch_size):
+def format_results_row_start(experiment_id: str, experiment_type: int, seed: int, batch_size: int) -> str:
     '''The first columns of a results row. Written before the run starts, so a crashed run leaves a partial row.'''
     return (F"{experiment_id},"
             F"\t{experiment_type},"
@@ -168,7 +183,7 @@ def format_results_row_start(experiment_id, experiment_type, seed, batch_size):
             F"\t{batch_size},")
 
 
-def format_results_row_end(discovery_results):
+def format_results_row_end(discovery_results: DiscoveryResults) -> str:
     '''The rest of the results row, out of run_discovery's results.'''
     columns = [discovery_results['alpha'],
                discovery_results['training_set_size'],
@@ -195,14 +210,20 @@ def format_results_row_end(discovery_results):
     return ''.join(F"\t{column}," for column in columns) + "\n"
 
 
+class TextStream(Protocol):
+    '''Anything with write(text) and flush(), e.g. an open text file.'''
+    def write(self, text: str, /) -> Any: ...
+    def flush(self) -> Any: ...
+
+
 class NullStream:
     @staticmethod
-    def write(*_): pass
+    def write(*_: Any) -> None: pass
     @staticmethod
-    def flush(*_): pass
+    def flush(*_: Any) -> None: pass
 
 
-def print_to_stdout_and_stream(text, stream:TextIO = NullStream):
+def print_to_stdout_and_stream(text: str, stream: TextStream = NullStream) -> None:
     sys.stdout.write(text)
     sys.stdout.flush()
     stream.write(text)
@@ -211,7 +232,7 @@ def print_to_stdout_and_stream(text, stream:TextIO = NullStream):
 
 ## Model checkpoint
 
-def save_discovery_models(discovery_results, path):
+def save_discovery_models(discovery_results: DiscoveryResults, path: str) -> None:
     '''
     Reproduceability - save the models used for a discovery process.
     Load with torch.load(path, weights_only=False), as the checkpoint includes the (pickled) sklearn kNN classifier.

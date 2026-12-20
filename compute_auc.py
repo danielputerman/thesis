@@ -17,22 +17,24 @@ import os
 
 import matplotlib
 import numpy as np
+import pandas as pd
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
+from matplotlib.axes import Axes
 
 from discovery.analysis import get_mean_roc, get_runs_auc
 
 # Colors and line styles per method (validated categorical slots 1-3; line styles add a second, non-color encoding)
-METHOD_STYLES = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
+METHOD_STYLES: dict[str, dict[str, str]] = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
                  'AdaDetect': dict(color='#eb6834', linestyle='--', label='AdaDetect'),
                  'Supervised CNN': dict(color='#1baf7a', linestyle=':', label='Supervised CNN (reference)')}
-SETTING_NAMES = {'convae-sparse': 'Sparse: 3000 nulls / test 1000 nulls + 100 positives',
+SETTING_NAMES: dict[str, str] = {'convae-sparse': 'Sparse: 3000 nulls / test 1000 nulls + 100 positives',
                  'convae-medium': 'Medium: 1000 nulls / test 500 (~250 positives)',
                  'convae-full': 'Full: 5000 nulls / test 2000 (1000 positives)'}
 SURFACE, TEXT, TEXT_SECONDARY, MUTED, GRID = '#fcfcfb', '#0b0b0b', '#52514e', '#898781', '#e1e0d9'
 
 
-def style_axes(ax):
+def style_axes(ax: Axes) -> None:
     ax.set_facecolor(SURFACE)
     for side in ('top', 'right'):
         ax.spines[side].set_visible(False)
@@ -43,7 +45,7 @@ def style_axes(ax):
     ax.set_axisbelow(True)
 
 
-def plot_per_seed(ax, runs, column, ylabel):
+def plot_per_seed(ax: Axes, runs: pd.DataFrame, column: str, ylabel: str) -> None:
     '''One column of dots per method (one dot per seed), with the mean as a short bar.'''
     for offset, (method, style) in enumerate(METHOD_STYLES.items()):
         values = runs.loc[runs['method'] == method, column]
@@ -57,7 +59,7 @@ def plot_per_seed(ax, runs, column, ylabel):
     ax.set_ylabel(ylabel, color=TEXT_SECONDARY, fontsize=9)
 
 
-def plot_auc_figure(runs_by_setting, path, max_fpr):
+def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr: float) -> None:
     '''Row 1: mean test ROC per method (band = min-max over seeds). Row 2: AUC per seed. Row 3: partial AUC (FPR <= max_fpr) per seed.'''
     fig, axes = plt.subplots(3, len(runs_by_setting), figsize=(5 * len(runs_by_setting), 12.5), facecolor=SURFACE,
                              gridspec_kw=dict(height_ratios=[3, 2, 2]), squeeze=False)
@@ -91,7 +93,7 @@ def plot_auc_figure(runs_by_setting, path, max_fpr):
     plt.close(fig)
 
 
-def plot_partial_auc_figure(runs_by_setting, path, alpha):
+def plot_partial_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, alpha: float) -> None:
     '''
     One column per setting, each over that setting's own FPR range. Row 1: mean test ROC inside the range, with the x axis in test
     nulls above the threshold (band = min-max over seeds). Row 2: partial AUC per seed.
@@ -133,7 +135,7 @@ def plot_partial_auc_figure(runs_by_setting, path, alpha):
     plt.close(fig)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('results_dirs', nargs='+', help='Results directories with *-scores.csv files')
     parser.add_argument('--figure', default='auc-roc.png', help='Where to save the ROC/AUC figure')
@@ -142,7 +144,7 @@ def main():
     parser.add_argument('--alpha', type=float, default=0.1, help='FDR level that sets the range of partial_auc_fdr (default: 0.1)')
     args = parser.parse_args()
 
-    runs_by_setting = {}
+    runs_by_setting: dict[str, pd.DataFrame] = {}
     for results_dir in args.results_dirs:
         runs = get_runs_auc(results_dir, args.max_fpr, args.alpha)
         runs[['experiment_id', 'seed', 'method', 'auc', 'partial_auc', 'test_positives', 'test_nulls', 'fdr_max_fpr', 'fdr_max_test_nulls',

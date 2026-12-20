@@ -4,28 +4,52 @@ whose latent normals are sampled and decoded into images.
 '''
 import math
 import random
-from typing import Optional, TypedDict
+from typing import TypedDict, cast
 
 import numpy as np
 import pandas as pd
 import torch
 from matplotlib import pyplot as plt
+from torch.distributions.multivariate_normal import MultivariateNormal
+from torch.optim import Optimizer
+from torch.utils.data import DataLoader
 from torchvision.datasets import MNIST
 
 from . import common
 from .common import DEVICE, IMAGE_SIZE
-from .data import SimpleDataSet, get_image_torch_transform, get_loader_for_vae
+from .data import Sample, SimpleDataSet, get_image_torch_transform, get_loader_for_vae
 from .models import VAEFC
 from .training import train_VAE, vae_loss_for_single_element_batch
 
-VAECodes = TypedDict('VAECodes', {'mu': torch.Tensor, 'logvar': torch.Tensor, 'label': torch.Tensor})
+class VAECodes(TypedDict):
+    mu: torch.Tensor
+    logvar: torch.Tensor
+    label: torch.Tensor
+
+
+class CodeStats(TypedDict):
+    '''Stats of one class's codes (all None when the class's loader wasn't given).'''
+    mean: torch.Tensor | None
+    vcov: torch.Tensor | None
+    centered_mus: torch.Tensor | None
+
+
+class VAEStats(TypedDict):
+    null_mean: torch.Tensor | None
+    null_vcov: torch.Tensor | None
+    positive_mean: torch.Tensor | None
+    positive_vcov: torch.Tensor | None
+    common_vcov: torch.Tensor | None
+    null_centered_means: torch.Tensor | None
+    positive_centered_means: torch.Tensor | None
 
 
 ## Latent codes and stats
 
-def get_VAE_codes_for_samples(vae: torch.nn.Module, loader: torch.utils.data.DataLoader) -> VAECodes:
-    codes = dict(mu=list(), logvar=list(), label=list())
-    means, logvars, labels = list(), list(), list()
+def get_VAE_codes_for_samples(vae: torch.nn.Module, loader: DataLoader[Sample]) -> VAECodes:
+    means: list[torch.Tensor] = []
+    logvars: list[torch.Tensor] = []
+    labels: list[torch.Tensor] = []
     with torch.no_grad():
         vae.eval()
         for x, y in loader:
@@ -34,20 +58,17 @@ def get_VAE_codes_for_samples(vae: torch.nn.Module, loader: torch.utils.data.Dat
             means.append(mu.detach())
             logvars.append(logvar.detach())
             labels.append(y.detach())
-    codes['mu'] = torch.cat(means)
-    codes['logvar']= torch.cat(logvars)
-    codes['label'] = torch.cat(labels)
-    return codes
+    return VAECodes(mu=torch.cat(means), logvar=torch.cat(logvars), label=torch.cat(labels))
 
 
-def get_mean_and_vcov_for_vae_codes(codes: VAECodes):
+def get_mean_and_vcov_for_vae_codes(codes: VAECodes) -> CodeStats:
         mean_tensor = codes['mu'].mean(0)
         centered_mus = codes['mu'] - mean_tensor
         vcov = centered_mus.T.cov()
-        return dict(mean=mean_tensor, vcov=vcov, centered_mus=centered_mus)
+        return CodeStats(mean=mean_tensor, vcov=vcov, centered_mus=centered_mus)
 
 
-def plot_codes_hist(codes, description="", column_description_prefix='', dim=5):
+def plot_codes_hist(codes: torch.Tensor, description: str = "", column_description_prefix: str | None = '', dim: int = 5) -> None:
     '''
     Plots a histogram per latent dimension. If description is set, saves the plot to "{description}-hist.png" and the codes to "{description}-hist-codes.csv".
     '''
@@ -68,6 +89,7 @@ def plot_codes_hist(codes, description="", column_description_prefix='', dim=5):
 
     # Create a figure and a set of subplots
     fig, axes = plt.subplots(nrows=1, ncols=len(df_hist.columns), figsize=(15, 5), sharey=True) # Share y-axis
+    axes = cast(np.ndarray, axes) # An array of Axes, as there are several columns
 
     # Iterate through columns and plot histograms
     for i, col in enumerate(df_hist.columns):
@@ -86,7 +108,8 @@ def plot_codes_hist(codes, description="", column_description_prefix='', dim=5):
     plt.close(fig)
 
 
-def get_vae_stats(vae: torch.nn.Module, null_loader:Optional[torch.utils.data.DataLoader]=None, positive_loader:Optional[torch.utils.data.DataLoader]=None, description:Optional[str]=""):
+def get_vae_stats(vae: torch.nn.Module, null_loader: DataLoader[Sample] | None = None, positive_loader: DataLoader[Sample] | None = None,
+                  description: str = "") -> VAEStats:
     '''
     Parameters:
         vae: The trained VAE to get the stats from.
@@ -97,14 +120,14 @@ def get_vae_stats(vae: torch.nn.Module, null_loader:Optional[torch.utils.data.Da
         a Dictionary of the form: {null_mean, null_vcov, positive_mean, positive_vcov, common_vcov, null_centered_means, positive_centered_means}
     '''
 
-    null_stats = dict(mean=None, vcov=None, centered_mus=None)
+    null_stats = CodeStats(mean=None, vcov=None, centered_mus=None)
     if null_loader:
         null_codes = get_VAE_codes_for_samples(vae, null_loader)
         null_stats = get_mean_and_vcov_for_vae_codes(null_codes)
         if description!="":
             plot_codes_hist(null_codes['mu'], F"{description}-null-class", "Latent Feature")
 
-    positive_stats = dict(mean=None, vcov=None, centered_mus=None)
+    positive_stats = CodeStats(mean=None, vcov=None, centered_mus=None)
     if positive_loader:
         positive_codes = get_VAE_codes_for_samples(vae, positive_loader)
         positive_stats = get_mean_and_vcov_for_vae_codes(positive_codes)
@@ -114,16 +137,17 @@ def get_vae_stats(vae: torch.nn.Module, null_loader:Optional[torch.utils.data.Da
     # calculate common vcov matrix (we want this so that the likelihood ratio will translate to LDA).
     common_vcov = None
     if null_loader and positive_loader:
+        assert null_stats['centered_mus'] is not None and positive_stats['centered_mus'] is not None # Set above, as both loaders were given
         all_centered_means = torch.cat((null_stats['centered_mus'], positive_stats['centered_mus']))
         common_vcov= all_centered_means.T.cov()
 
-    return dict(null_mean=null_stats['mean'], null_vcov=null_stats['vcov'], positive_mean=positive_stats['mean'], positive_vcov=positive_stats['vcov'],
+    return VAEStats(null_mean=null_stats['mean'], null_vcov=null_stats['vcov'], positive_mean=positive_stats['mean'], positive_vcov=positive_stats['vcov'],
                 common_vcov=common_vcov, null_centered_means=null_stats['centered_mus'], positive_centered_means=positive_stats['centered_mus'])
 
 
 ## Generator VAE (generated data only)
 
-def get_trained_vae() -> tuple[torch.nn.Module, torch.optim.Optimizer, int]:
+def get_trained_vae() -> tuple[torch.nn.Module, Optimizer, int]:
     '''
     Returns: an MNIST-trained VAE, its optimizer and the number of epochs.
     '''
@@ -137,7 +161,7 @@ def get_trained_vae() -> tuple[torch.nn.Module, torch.optim.Optimizer, int]:
     return vae, vae_optimizer, vae_num_epochs
 
 
-def get_trained_vae_and_stats(description:Optional[str]=""):
+def get_trained_vae_and_stats(description: str = "") -> tuple[torch.nn.Module, Optimizer, int, torch.Tensor, torch.Tensor, torch.Tensor]:
     '''
     Returns: (vae, vae_optimizer, vae_num_epochs, null_mean, positive_mean, common_vcov)
     '''
@@ -150,10 +174,12 @@ def get_trained_vae_and_stats(description:Optional[str]=""):
     train_positive_only = get_loader_for_vae(MNIST(common.DATA_ROOT, train=True, download=True, transform=image_transform), class_to_load="positive")
 
     stats = get_vae_stats(vae, train_null_only, train_positive_only, description)
+    assert stats['null_mean'] is not None and stats['positive_mean'] is not None and stats['common_vcov'] is not None # Both loaders were given
     return vae, vae_optimizer, vae_num_epochs, stats['null_mean'], stats['positive_mean'], stats['common_vcov']
 
 
-def get_generated_datasets_from_vae(vae: torch.nn.Module, null_mv: torch.distributions.MultivariateNormal, positive_mv: torch.distributions.MultivariateNormal):
+def get_generated_datasets_from_vae(vae: torch.nn.Module, null_mv: MultivariateNormal, positive_mv: MultivariateNormal
+                                    ) -> tuple[SimpleDataSet, SimpleDataSet, SimpleDataSet, torch.Tensor, torch.Tensor, torch.Tensor, int]:
     '''
     Samples codes from the null / positive normals and decodes them into images. Sizes are random (python's `random`).
 
