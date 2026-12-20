@@ -15,29 +15,31 @@ from sklearn.metrics import roc_auc_score, roc_curve
 SCORE_FILES = {'adadetect': 'AdaDetect', 'supervised-cnn': 'Supervised CNN', 'vae-detect-knn': 'VAE Detect'}
 
 
-def get_test_roc(scores_df):
+def get_test_roc(scores_df, max_fpr=0.05):
     '''
     ROC of one run's scores, on the test samples only (calibration nulls are excluded): positives (truth 1) vs nulls (truth 0).
-    Returns: (auc, fpr, tpr)
+    The partial AUC only covers FPR <= max_fpr - the top of the ranking, which is what knockoff counting uses at small alpha.
+    It is standardized (McClish), so 0.5 is chance and 1 is perfect, like the full AUC.
+    Returns: (auc, partial auc, fpr, tpr)
     '''
     test_df = scores_df[scores_df['is_test'] == 1]
     truth, score = test_df['truth'].values == 1, test_df['score'].values
     fpr, tpr, _ = roc_curve(truth, score)
-    return roc_auc_score(truth, score), fpr, tpr
+    return roc_auc_score(truth, score), roc_auc_score(truth, score, max_fpr=max_fpr), fpr, tpr
 
 
-def get_runs_auc(results_dir):
+def get_runs_auc(results_dir, max_fpr=0.05):
     '''
     AUC (and ROC) for every run and method in results_dir, out of the {experiment_id}-{method}-scores.csv files.
-    Returns: DataFrame with columns experiment_id, seed, method, auc, fpr, tpr (fpr/tpr are arrays)
+    Returns: DataFrame with columns experiment_id, seed, method, auc, partial_auc, fpr, tpr (fpr/tpr are arrays)
     '''
     rows = []
     for suffix, method in SCORE_FILES.items():
         for path in sorted(glob.glob(os.path.join(results_dir, F"*-{suffix}-scores.csv"))):
             experiment_id = os.path.basename(path)[:-len(F"-{suffix}-scores.csv")]
             seed = int(re.match(r'\d+-(\d+)-', experiment_id).group(1)) # experiment_id is {type}-{seed}-{timestamp}
-            auc, fpr, tpr = get_test_roc(pd.read_csv(path, index_col=0))
-            rows.append(dict(experiment_id=experiment_id, seed=seed, method=method, auc=auc, fpr=fpr, tpr=tpr))
+            auc, partial_auc, fpr, tpr = get_test_roc(pd.read_csv(path, index_col=0), max_fpr)
+            rows.append(dict(experiment_id=experiment_id, seed=seed, method=method, auc=auc, partial_auc=partial_auc, fpr=fpr, tpr=tpr))
     return pd.DataFrame(rows).sort_values(['method', 'seed']).reset_index(drop=True)
 
 
