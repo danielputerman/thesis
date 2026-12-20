@@ -10,4 +10,3 @@ general-test.ipynb
 .ipynb_checkpoints/
 __pycache__/
 __pycache__/
-*.pt
