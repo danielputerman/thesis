@@ -12,6 +12,7 @@ import os
 from datetime import datetime, timezone
 
 import matplotlib
+import torch
 matplotlib.use('Agg') # Only save figures, never show them
 
 from discovery import common
@@ -39,6 +40,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--latent-model', default='conv_ae', choices=['conv_ae', 'vae_fc'],
                         help="VAE Detect's latent space: convolutional autoencoder (default) or the fully connected VAE")
     parser.add_argument('--latent-dim', type=int, default=32, help='ConvAE code size (vae_fc uses LATENT_DIM)')
+    parser.add_argument('--image-size', type=int, default=28,
+                        help='Image width and height (default: 28). MNIST / Fashion-MNIST are resized to it; ConvAE needs a multiple of 4')
+    parser.add_argument('--supervised-batch-size', type=int, default=32,
+                        help='Batch size of the supervised CNN benchmark (default: 32; the committed Fashion-MNIST results used 1)')
+    parser.add_argument('--device', default='cpu', choices=['cpu', 'mps', 'cuda'],
+                        help="Where models train: 'cpu' (default; the committed results were made on it), 'mps' (Apple GPU) or 'cuda'. "
+                             'GPU results are close to, but not bit-identical with, CPU results')
     parser.add_argument('--data-root', default='./data', help='Where the datasets are (or will be downloaded to)')
     parser.add_argument('--output-dir', default='.', help='Where to write the results file, checkpoints, scores and images')
     return parser.parse_args()
@@ -49,6 +57,8 @@ def main() -> None:
 
     # Resolve the data root before moving to the output directory, since all outputs are written to the current directory.
     common.DATA_ROOT = os.path.abspath(args.data_root)
+    common.IMAGE_SIZE = args.image_size
+    common.DEVICE = torch.device(args.device)
     os.makedirs(args.output_dir, exist_ok=True)
     os.chdir(args.output_dir)
 
@@ -66,7 +76,8 @@ def main() -> None:
 
                 discovery_results = run_discovery(seed, args.batch_size, exp_type, exp_id, alpha=args.alpha,
                                                   use_generative=args.use_generative, data_config=data_config,
-                                                  latent_model=args.latent_model, latent_dim=args.latent_dim)
+                                                  latent_model=args.latent_model, latent_dim=args.latent_dim,
+                                                  supervised_batch_size=args.supervised_batch_size)
 
                 print_to_stdout_and_stream(format_results_row_end(discovery_results), results_stream)
                 save_discovery_models(discovery_results, F"{exp_id}.pt")

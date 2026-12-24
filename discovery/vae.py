@@ -16,7 +16,6 @@ from torch.utils.data import DataLoader
 from torchvision.datasets import MNIST
 
 from . import common
-from .common import DEVICE, IMAGE_SIZE
 from .data import Sample, SimpleDataSet, get_image_torch_transform, get_loader_for_vae
 from .models import VAEFC
 from .training import train_VAE, vae_loss_for_single_element_batch
@@ -53,11 +52,11 @@ def get_VAE_codes_for_samples(vae: torch.nn.Module, loader: DataLoader[Sample]) 
     with torch.no_grad():
         vae.eval()
         for x, y in loader:
-            x = x.to(DEVICE)
-            x_hat, mu, logvar = vae(x)
-            means.append(mu.detach())
-            logvars.append(logvar.detach())
-            labels.append(y.detach())
+            for x_batch in x.split(common.get_scoring_batch_size()): # Loaders can hold a whole set in one batch; split it to fit in memory
+                _, mu, logvar = vae(x_batch.to(common.DEVICE))
+                means.append(mu.detach().cpu()) # Codes always come back to the CPU, where their stats and the kNN are computed
+                logvars.append(logvar.detach().cpu())
+            labels.append(y.detach().cpu())
     return VAECodes(mu=torch.cat(means), logvar=torch.cat(logvars), label=torch.cat(labels))
 
 
@@ -155,7 +154,7 @@ def get_trained_vae() -> tuple[torch.nn.Module, Optimizer, int]:
     train_all_loader = get_loader_for_vae(MNIST(common.DATA_ROOT, train=True, download=True, transform=get_image_torch_transform()))
 
     # Create and train the VAE
-    vae = VAEFC().to(DEVICE)
+    vae = VAEFC().to(common.DEVICE)
     vae, vae_optimizer, vae_num_epochs = train_VAE(vae, train_all_loader, vae_loss_for_single_element_batch)
 
     return vae, vae_optimizer, vae_num_epochs
@@ -196,7 +195,8 @@ def get_generated_datasets_from_vae(vae: torch.nn.Module, null_mv: MultivariateN
 
         # Training set (only 4s)
         training_codes = null_mv.sample(torch.Size([TRAINING_SIZE]))
-        training_data = vae.decoder(training_codes).unsqueeze(dim=1).view(-1,1,IMAGE_SIZE,IMAGE_SIZE)
+        size = common.IMAGE_SIZE
+        training_data = vae.decoder(training_codes).unsqueeze(dim=1).view(-1,1,size,size)
         training_targets = torch.repeat_interleave(torch.tensor([0]), TRAINING_SIZE)
         training_set = SimpleDataSet(training_data, training_targets)
 
@@ -210,7 +210,7 @@ def get_generated_datasets_from_vae(vae: torch.nn.Module, null_mv: MultivariateN
         shuffle = torch.randperm(BENCHMARK_NULL_SIZE + BENCHMARK_POSITIVE_SIZE) # we want mixed, random-ordered samples
         benchmark_codes = benchmark_codes[shuffle]
         benchmark_targets = benchmark_targets[shuffle]
-        benchmark_data = vae.decoder(benchmark_codes).unsqueeze(dim=1).view(-1,1,IMAGE_SIZE,IMAGE_SIZE)
+        benchmark_data = vae.decoder(benchmark_codes).unsqueeze(dim=1).view(-1,1,size,size)
         benchmark_set = SimpleDataSet(benchmark_data, benchmark_targets)
 
         # Test set (4 and 9s)
@@ -223,7 +223,7 @@ def get_generated_datasets_from_vae(vae: torch.nn.Module, null_mv: MultivariateN
         shuffle = torch.randperm(TEST_NULL_SIZE + TEST_POSITIVE_SIZE) # we want mixed, random-ordered samples
         test_codes = test_codes[shuffle]
         test_targets = test_targets[shuffle]
-        test_data = vae.decoder(test_codes).unsqueeze(dim=1).view(-1,1,IMAGE_SIZE,IMAGE_SIZE)
+        test_data = vae.decoder(test_codes).unsqueeze(dim=1).view(-1,1,size,size)
         test_set = SimpleDataSet(test_data, test_targets)
 
         return training_set, test_set, benchmark_set, training_codes, test_codes, benchmark_codes, TEST_POSITIVE_SIZE

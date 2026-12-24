@@ -11,7 +11,7 @@ import torch.nn as nn
 from torch.optim import Optimizer
 from torch.utils.data import DataLoader
 
-from .common import DEVICE, IMAGE_SIZE
+from . import common
 from .data import Sample
 from .models import BinaryConvNetScoreModel, LeNet5
 
@@ -42,9 +42,9 @@ def run_single_epoch(loader: DataLoader[Sample], criterion: nn.Module, model: nn
     # Each iteration gets a batch from the loader
     for X, Y_true in loader:
         X = normalize_input_fn(X) # Normalizing the input if necessary
-        X = X.to(DEVICE)
+        X = X.to(common.DEVICE)
         Y_true = normalize_labels_fn(Y_true)
-        Y_true = Y_true.to(DEVICE)
+        Y_true = Y_true.to(common.DEVICE)
 
         optimizer.zero_grad() if train else None
 
@@ -92,7 +92,7 @@ def get_trained_model(train_loader: DataLoader[Sample], test_loader: DataLoader[
     LEARNING_RATE = 1e-3
     N_CLASSES = 2
 
-    model = nn.DataParallel(LeNet5(N_CLASSES)) # We create the model from scratch for each experiment
+    model = nn.DataParallel(LeNet5(N_CLASSES)).to(common.DEVICE) # We create the model from scratch for each experiment
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     criterion = nn.CrossEntropyLoss()
     return run_loop(train_loader, test_loader, criterion, model, optimizer, num_epochs=num_epochs) # No normalization needed: ToTensor() already scales the images to [0,1]
@@ -107,7 +107,7 @@ def get_trained_adadetect_model(train_loader: DataLoader[Sample], num_epochs: in
     '''
     LEARNING_RATE = 1e-3
 
-    model = BinaryConvNetScoreModel(in_channels=1).to(DEVICE) # We create the model from scratch for each experiment
+    model = BinaryConvNetScoreModel(in_channels=1).to(common.DEVICE) # We create the model from scratch for each experiment
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     criterion = nn.BCEWithLogitsLoss()
 
@@ -117,8 +117,8 @@ def get_trained_adadetect_model(train_loader: DataLoader[Sample], num_epochs: in
         running_loss = 0.0
         for X, Y_true in train_loader:
             model.train()
-            X = X.to(DEVICE)
-            Y_true = Y_true.float().unsqueeze(-1).to(DEVICE)
+            X = X.to(common.DEVICE)
+            Y_true = Y_true.float().unsqueeze(-1).to(common.DEVICE)
             Y_logits, _ = model(X)
             batch_loss = criterion(Y_logits, Y_true)
             batch_loss.backward()
@@ -142,7 +142,7 @@ def vae_loss_for_single_element_batch(x_hat: torch.Tensor, x: torch.Tensor, mu: 
     IMPORTANT: THIS WILL ONLY WORK WITH BATCH_SIZE=1 because otherwise the loss will be averaged, requiring a lot more epochs to get the means we want.
     '''
     base_loss = nn.functional.binary_cross_entropy(
-        x_hat, x.view(-1, IMAGE_SIZE * IMAGE_SIZE), reduction='sum'
+        x_hat, x.view(x_hat.shape), reduction='sum' # x flattened, like x_hat
     )
 
     # KLD(p,q) = KL(N(m1,s1), N(m2,s2)) = log(std2/std1) + (s1 + ((m1-m2)^2))/(2*s2) - 1/2    , where s is VARIANCE (not STD), std1=sqrt(s1)
@@ -159,7 +159,7 @@ def standard_vae_loss(x_hat: torch.Tensor, x: torch.Tensor, mu: torch.Tensor, lo
     Basic VAE binary-cross-entropy loss, summed over the mini-batch. Used for VAE Detect.
     '''
     base_loss = nn.functional.binary_cross_entropy(
-        x_hat, x.view(-1, IMAGE_SIZE * IMAGE_SIZE), reduction='sum'
+        x_hat, x.view(x_hat.shape), reduction='sum' # x flattened, like x_hat
     )
 
     KLD = 0.5 * torch.sum(logvar.exp() - logvar - 1 + mu.pow(2))
@@ -173,7 +173,7 @@ def autoencoder_loss(x_hat: torch.Tensor, x: torch.Tensor, mu: torch.Tensor | No
     Reconstruction-only (binary cross-entropy) loss, summed over the mini-batch, for a deterministic autoencoder (ConvAE).
     Same signature as the VAE losses, so it works with train_VAE.
     '''
-    return nn.functional.binary_cross_entropy(x_hat, x.view(-1, IMAGE_SIZE * IMAGE_SIZE), reduction='sum')
+    return nn.functional.binary_cross_entropy(x_hat, x.view(x_hat.shape), reduction='sum') # x flattened, like x_hat
 
 
 def train_VAE(vae: LatentModel, train_loader: DataLoader[Sample], vae_criterion: VAELoss, epochs: int = 10) -> tuple[LatentModel, Optimizer, int]:
@@ -189,7 +189,7 @@ def train_VAE(vae: LatentModel, train_loader: DataLoader[Sample], vae_criterion:
         vae.train()
         train_loss = 0.0
         for x, label in train_loader:
-            x = x.to(DEVICE)
+            x = x.to(common.DEVICE)
             # ===================forward=====================
             x_hat, mu, logvar = vae(x)
             loss = vae_criterion(x_hat, x, mu, logvar, label)

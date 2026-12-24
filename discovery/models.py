@@ -12,7 +12,8 @@ import torch.nn.functional as F
 from sklearn.neighbors import KNeighborsClassifier
 from torch.distributions.multivariate_normal import MultivariateNormal
 
-from .common import IMAGE_SIZE, LATENT_DIM
+from . import common
+from .common import LATENT_DIM
 
 # (logits, probabilities): probabilities is an (n, 2) tensor of (p(0), p(1)) pairs. logits is None for the non-trained score models.
 ScoreOutput = tuple[torch.Tensor | None, torch.Tensor]
@@ -28,7 +29,8 @@ class ScoreModel(Protocol):
 
 class LeNet5(nn.Module):
     '''
-    Used as the supervised CNN benchmark.
+    Used as the supervised CNN benchmark. The last convolution's feature maps are averaged into one value per channel, so any image
+    size works. At 28x28 they're already 1x1, so this is the original LeNet5.
     '''
 
     def __init__(self, n_classes: int) -> None:
@@ -43,7 +45,8 @@ class LeNet5(nn.Module):
             nn.Tanh(),
             nn.AvgPool2d(kernel_size=2),
             nn.Conv2d(in_channels=16, out_channels=120, kernel_size=5, stride=1),
-            nn.Tanh()
+            nn.Tanh(),
+            nn.AdaptiveAvgPool2d(1), # Has no weights, so checkpoints of the original LeNet5 still load
         )
 
         self.classifier = nn.Sequential(
@@ -63,9 +66,12 @@ class LeNet5(nn.Module):
 class BinaryConvNet(nn.Module):
     '''
     The original AdaDetect CNN, as implemented by the AdaDetect team in https://github.com/arianemarandon/adadetect/blob/main/mnist.ipynb
+    For other image sizes, only the input size of the first fully connected layer changes (64 x 4 x 4 at 28x28).
     '''
-    def __init__(self, in_channels: int) -> None:
+    def __init__(self, in_channels: int, image_size: int | None = None) -> None:
         super(BinaryConvNet, self).__init__()
+        image_size = image_size or common.IMAGE_SIZE
+        side = ((image_size - 4) // 2 - 4) // 2 # Feature map side after the conv/pool layers: 28 -> 4, 64 -> 13
         self.dim_target=1
 
         self.layer1 = nn.Sequential(
@@ -96,7 +102,7 @@ class BinaryConvNet(nn.Module):
             nn.MaxPool2d(kernel_size=2, stride=2))
 
         self.fc = nn.Sequential(
-            nn.Linear(64 * 4 * 4, 128),
+            nn.Linear(64 * side * side, 128),
             nn.ReLU(),
             nn.Linear(128, 128),
             nn.ReLU(),
@@ -118,9 +124,9 @@ class BinaryConvNetScoreModel(nn.Module):
     Wraps BinaryConvNet (single logit output) so it returns (logits, probabilities) like LeNet5, where probabilities
     is a tensor of pairs (p(0), p(1)). This is what perform_knockoffs expects.
     '''
-    def __init__(self, in_channels: int = 1) -> None:
+    def __init__(self, in_channels: int = 1, image_size: int | None = None) -> None:
         super(BinaryConvNetScoreModel, self).__init__()
-        self.net = BinaryConvNet(in_channels)
+        self.net = BinaryConvNet(in_channels, image_size)
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         logits = self.net(x)
@@ -136,10 +142,11 @@ class VAEFC(nn.Module):
     and as the latent space for VAE Detect.
     '''
 
-    def __init__(self) -> None:
+    def __init__(self, image_size: int | None = None) -> None:
         super().__init__()
+        self.image_size = image_size or common.IMAGE_SIZE
         self.encoder = nn.Sequential(
-            nn.Linear(IMAGE_SIZE * IMAGE_SIZE, 400),
+            nn.Linear(self.image_size * self.image_size, 400),
             nn.ReLU(),
             nn.Linear(400, 400),
             nn.ReLU(),
@@ -151,7 +158,7 @@ class VAEFC(nn.Module):
             nn.ReLU(),
             nn.Linear(400, 400),
             nn.ReLU(),
-            nn.Linear(400, IMAGE_SIZE * IMAGE_SIZE),
+            nn.Linear(400, self.image_size * self.image_size),
             nn.Sigmoid(),
         )
 
@@ -164,7 +171,7 @@ class VAEFC(nn.Module):
             return mu
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        mu_logvar = self.encoder(x.view(-1, IMAGE_SIZE * IMAGE_SIZE)).view(-1, 2, LATENT_DIM)
+        mu_logvar = self.encoder(x.view(-1, self.image_size * self.image_size)).view(-1, 2, LATENT_DIM)
         mu = mu_logvar[:, 0, :]
         logvar = mu_logvar[:, 1, :]
         z = self.reparameterise(mu, logvar)
@@ -178,21 +185,24 @@ class ConvAE(nn.Module):
     forward() has the same outputs as VAEFC (x_hat, code, logvar), with logvar=0, so train_VAE / get_VAE_codes_for_samples work unchanged.
     '''
 
-    def __init__(self, latent_dim: int | None = None) -> None:
+    def __init__(self, latent_dim: int | None = None, image_size: int | None = None) -> None:
         super().__init__()
         latent_dim = latent_dim or LATENT_DIM
+        self.image_size = image_size or common.IMAGE_SIZE
+        assert self.image_size % 4 == 0, F"ConvAE needs an image size divisible by 4 (got {self.image_size})"
+        side = self.image_size // 4 # Feature map side after two stride-2 convolutions: 28 -> 7, 64 -> 16
         self.encoder = nn.Sequential(
             nn.Conv2d(1, 32, kernel_size=3, stride=2, padding=1),  # 28x28 -> 14x14
             nn.ReLU(),
             nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1), # 14x14 -> 7x7
             nn.ReLU(),
             nn.Flatten(),
-            nn.Linear(64 * 7 * 7, latent_dim),
+            nn.Linear(64 * side * side, latent_dim),
         )
         self.decoder = nn.Sequential(
-            nn.Linear(latent_dim, 64 * 7 * 7),
+            nn.Linear(latent_dim, 64 * side * side),
             nn.ReLU(),
-            nn.Unflatten(1, (64, 7, 7)),
+            nn.Unflatten(1, (64, side, side)),
             nn.ConvTranspose2d(64, 32, kernel_size=3, stride=2, padding=1, output_padding=1), # 7x7 -> 14x14
             nn.ReLU(),
             nn.ConvTranspose2d(32, 1, kernel_size=3, stride=2, padding=1, output_padding=1),  # 14x14 -> 28x28
@@ -200,8 +210,8 @@ class ConvAE(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        z = self.encoder(x.view(-1, 1, IMAGE_SIZE, IMAGE_SIZE))
-        x_hat = self.decoder(z).view(-1, IMAGE_SIZE * IMAGE_SIZE) # Flattened, same as VAEFC
+        z = self.encoder(x.view(-1, 1, self.image_size, self.image_size))
+        x_hat = self.decoder(z).view(-1, self.image_size * self.image_size) # Flattened, same as VAEFC
         return x_hat, z, torch.zeros_like(z)
 
 

@@ -12,7 +12,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from torch.distributions.multivariate_normal import MultivariateNormal
 from torch.utils.data import DataLoader
 
-from .common import DEVICE
+from . import common
 from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
 from .knockoffs import KnockoffResults, calc_discovery_rates, perform_knockoffs
 from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
@@ -26,7 +26,7 @@ DiscoveryResults = dict[str, Any]
 
 def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_id: str, alpha: float = 0.1, use_generative: bool = True,
                   knn_neighbors: int = 50, data_config: dict[str, Any] | None = None, latent_model: str = 'conv_ae',
-                  latent_dim: int = 32) -> DiscoveryResults:
+                  latent_dim: int = 32, supervised_batch_size: int = 32) -> DiscoveryResults:
     '''
     Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
     Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
@@ -37,7 +37,11 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
         data_config: kwargs for get_datasets_for_discovery (real data only, i.e. use_generative=False).
         latent_model: VAE Detect's latent space - 'conv_ae' (convolutional autoencoder, latent_dim codes) or 'vae_fc'
                       (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored).
+        supervised_batch_size: Batch size of the supervised CNN benchmark. The Fashion-MNIST results in results/convae-* used 1,
+                               with which its tanh units can saturate on harder data, so it gives every sample the same score.
     '''
+
+    assert not use_generative or common.IMAGE_SIZE == 28, "Generated (simulated) data is 28x28 MNIST only"
 
     # Reproducability :-)
     torch.manual_seed(seed)
@@ -83,7 +87,7 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
 
     # Wrap datasets in loaders for training/test.
     h0h1_loader = DataLoader(h0h1_set, batch_size=batch_size, shuffle=True)
-    supervised_training_loader = DataLoader(supervised_training_set, shuffle=True) # NOTE: batch size 1 (DataLoader default)
+    supervised_training_loader = DataLoader(supervised_training_set, batch_size=supervised_batch_size, shuffle=True)
 
     ## Use BoNuS and Knockoff counting for stating discoveries while keeping FDR
     l = len(training_set)-k # This is the length of the "2nd part" of the null samples, which is concatenated to the test sample
@@ -98,9 +102,9 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     vae_detect_model: ConvAE | VAEFC
     vae_detect_loss: VAELoss
     if latent_model == 'conv_ae':
-        vae_detect_model, vae_detect_loss = ConvAE(latent_dim).to(DEVICE), autoencoder_loss
+        vae_detect_model, vae_detect_loss = ConvAE(latent_dim).to(common.DEVICE), autoencoder_loss
     elif latent_model == 'vae_fc':
-        vae_detect_model, vae_detect_loss = VAEFC().to(DEVICE), standard_vae_loss
+        vae_detect_model, vae_detect_loss = VAEFC().to(common.DEVICE), standard_vae_loss
     else:
         raise ValueError(F"Unknown latent model: {latent_model}")
     # Create udpated "detached" sets (previous ones' gradients were affected by the previously trained models).
@@ -238,7 +242,7 @@ def save_discovery_models(discovery_results: DiscoveryResults, path: str) -> Non
     Load with torch.load(path, weights_only=False), as the checkpoint includes the (pickled) sklearn kNN classifier.
     '''
     models, optimizers = discovery_results["model"], discovery_results["optimizer"]
-    torch.save({
+    torch.save(to_cpu({
         'generator_vae_model_state_dict': models["generator_vae"].state_dict() if models["generator_vae"] is not None else None,
         'generator_vae_optimizer_state_dict': optimizers["generator_vae"].state_dict() if optimizers["generator_vae"] is not None else None,
         'adadetect_model_state_dict': models["adadetect"].state_dict(),
@@ -250,4 +254,15 @@ def save_discovery_models(discovery_results: DiscoveryResults, path: str) -> Non
         'vae_detect_model_state_dict': models["vae_detect_vae"].state_dict(),
         'vae_detect_optimizer_state_dict': optimizers["vae_detect"].state_dict(),
         'vae_detect_knn': models["vae_detect"].knn,
-    }, path)
+    }), path)
+
+
+def to_cpu(value: Any) -> Any:
+    '''A copy of value with every tensor (also inside dicts, lists and tuples) on the CPU, so checkpoints load on any machine.'''
+    if isinstance(value, torch.Tensor):
+        return value.cpu()
+    if isinstance(value, dict):
+        return {key: to_cpu(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)(to_cpu(item) for item in value)
+    return value

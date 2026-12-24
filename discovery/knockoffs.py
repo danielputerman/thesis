@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .common import DEVICE
+from . import common
 from .data import SimpleDataSet
 from .models import ScoreModel
 
@@ -39,7 +39,8 @@ def perform_knockoffs(score_model: ScoreModel, h1_set: SimpleDataSet | torch.Ten
     '''
     with torch.no_grad():
         score_model.eval()
-        _, probability_scores = score_model(h1_set.data.to(DEVICE)) # probability scores is a tensor of pairs (p(0), p(1)).
+        # probability scores is a tensor of pairs (p(0), p(1)). Scored in batches, to fit large images in memory.
+        probability_scores = torch.cat([score_model(batch.to(common.DEVICE))[1].cpu() for batch in h1_set.data.split(common.get_scoring_batch_size())])
     probability_of_discovery = probability_scores[:,1].numpy() # We only care about the probability of a discovery (p(1))
 
     scores_df = pd.DataFrame({'score': probability_of_discovery, 'is_test': np.concatenate((np.repeat(0, l),np.repeat(1,m))),'truth':h1_set_with_true_targets.targets.numpy()})

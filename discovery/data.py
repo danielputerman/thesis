@@ -5,6 +5,7 @@ NOTE: several functions here draw from the global torch RNG (SubsetRandomSampler
 Changing the order of calls changes the samples, and breaks reproducibility of earlier results.
 '''
 import math
+from typing import Any, Callable
 
 import torch
 import torch.utils.data as Data
@@ -13,7 +14,6 @@ from torch.utils.data import DataLoader, Dataset, SubsetRandomSampler
 from torchvision import datasets, transforms
 
 from . import common
-from .common import IMAGE_SIZE
 
 
 # A dataset sample: (image tensor, target label)
@@ -50,8 +50,11 @@ class ConcatDataset(Dataset[Sample]):
         return (len(self.datasetA) + len(self.datasetB))
 
 
-def get_image_torch_transform() -> transforms.ToTensor:
-    return transforms.ToTensor()
+def get_image_torch_transform(resize_to: int | None = None) -> Callable[[Any], torch.Tensor]:
+    '''Image -> (1, height, width) float tensor in [0, 1], optionally resized (antialiased) to resize_to x resize_to.'''
+    if resize_to is None:
+        return transforms.ToTensor()
+    return transforms.Compose([transforms.ToTensor(), transforms.Resize((resize_to, resize_to), antialias=True)])
 
 
 def display_and_save_images(images_set: Dataset[Sample], n: int = 4, label: str = "", count: bool = False) -> None:
@@ -59,7 +62,7 @@ def display_and_save_images(images_set: Dataset[Sample], n: int = 4, label: str 
     fig = plt.figure(figsize=(18, 4))
     plt.suptitle(label, color='black', fontsize=16)
     for i in range(n):
-        pic = images_set[i][0].data.cpu().view(-1, IMAGE_SIZE, IMAGE_SIZE)
+        pic = images_set[i][0].data.cpu().view(-1, common.IMAGE_SIZE, common.IMAGE_SIZE)
         plt.subplot(1,n,i+1)
         plt.imshow(pic[0]) # This line of code is a problem if the last batch has less than 4 images
         plt.axis('off')
@@ -84,7 +87,9 @@ def get_loader_for_vae(dataset: datasets.MNIST, class_to_load: str | None = None
 
 ## Real data (MNIST / Fashion-MNIST)
 
-DISCOVERY_DATASETS: dict[str, type[datasets.MNIST]] = dict(mnist=datasets.MNIST, fashion_mnist=datasets.FashionMNIST) # FashionMNIST subclasses MNIST
+# Each entry is called as (root=, download=, transform=, train=) and returns a dataset with a targets tensor and (image, label) samples
+DISCOVERY_DATASETS: dict[str, Callable[..., Any]] = dict(mnist=datasets.MNIST, fashion_mnist=datasets.FashionMNIST)
+NATIVE_28_DATASETS = ('mnist', 'fashion_mnist') # 28x28 images, resized when common.IMAGE_SIZE is different
 
 # (training set, test set, benchmark set, training codes, test codes, benchmark codes, test positive size).
 # The codes only exist for generated data (see vae.get_generated_datasets_from_vae).
@@ -98,7 +103,7 @@ def get_datasets_for_discovery(experiment_type: int, add_noise: bool = False, da
         experiment_type:
             1 - test data is only H1, no noise
             2 - test data is a mix of H0 and H1, no noise
-        dataset_name: 'mnist' or 'fashion_mnist' (see DISCOVERY_DATASETS). Both have 28x28 grayscale images.
+        dataset_name: 'mnist' or 'fashion_mnist' (see DISCOVERY_DATASETS). Both have 28x28 grayscale images, resized to common.IMAGE_SIZE.
         null_class, positive_class: The original class labels used as the null (H0) and positive classes, e.g. 4 and 9 for MNIST digits,
                                     or 0 (T-shirt/top) and 6 (Shirt) for Fashion-MNIST.
         max_training_size, max_test_size: If set, only use (a random subset of) up to this many training (null) / test samples.
@@ -114,7 +119,8 @@ def get_datasets_for_discovery(experiment_type: int, add_noise: bool = False, da
 
     BENCHMARK_TRAINING_SIZE = 1000 # data used for training a *supervised* classifier for benchmark purposes
 
-    image_transform = get_image_torch_transform()
+    needs_resize = dataset_name in NATIVE_28_DATASETS and common.IMAGE_SIZE != 28
+    image_transform = get_image_torch_transform(common.IMAGE_SIZE if needs_resize else None)
 
     if add_noise:
         raise NotImplementedError("Adding noise was not yet implemented")
