@@ -14,6 +14,7 @@ Example:
 '''
 import argparse
 import os
+from typing import Any
 
 import matplotlib
 import numpy as np
@@ -25,7 +26,7 @@ from matplotlib.axes import Axes
 from discovery.analysis import get_mean_roc, get_runs_auc
 
 # Colors and line styles per method (validated categorical slots 1-3; line styles add a second, non-color encoding)
-METHOD_STYLES: dict[str, dict[str, str]] = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
+METHOD_STYLES: dict[str, dict[str, Any]] = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
                  'AdaDetect': dict(color='#eb6834', linestyle='--', label='AdaDetect'),
                  'Supervised CNN': dict(color='#1baf7a', linestyle=':', label='Supervised CNN (reference)')}
 SETTING_NAMES: dict[str, str] = {'convae-sparse': 'Sparse: 3000 nulls / test 1000 nulls + 100 positives',
@@ -45,23 +46,29 @@ def style_axes(ax: Axes) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_per_seed(ax: Axes, runs: pd.DataFrame, column: str, ylabel: str) -> None:
+def get_column_width(styles: dict[str, dict[str, Any]]) -> float:
+    '''Figure width per setting (inches): wider with more methods, so the per-seed method labels don't collide.'''
+    return 5 if len(styles) <= 3 else 1.3 * len(styles)
+
+
+def plot_per_seed(ax: Axes, runs: pd.DataFrame, column: str, ylabel: str, styles: dict[str, dict[str, Any]] = METHOD_STYLES) -> None:
     '''One column of dots per method (one dot per seed), with the mean as a short bar.'''
-    for offset, (method, style) in enumerate(METHOD_STYLES.items()):
+    for offset, (method, style) in enumerate(styles.items()):
         values = runs.loc[runs['method'] == method, column]
         if values.empty:
             continue
         ax.scatter([offset] * len(values), values, s=40, color=style['color'], edgecolors=SURFACE, linewidths=1.5, zorder=3)
         ax.plot([offset - 0.25, offset + 0.25], [values.mean()] * 2, color=TEXT, linewidth=2, zorder=2)
         ax.annotate(F"{values.mean():.3f}", (offset + 0.28, values.mean()), va='center', fontsize=9, color=TEXT)
-    ax.set_xticks(range(len(METHOD_STYLES)), [style['label'].replace(' (', '\n(') for style in METHOD_STYLES.values()], fontsize=8.5)
-    ax.set_xlim(-0.5, len(METHOD_STYLES) - 0.3)
+    ax.set_xticks(range(len(styles)), [style['label'].replace(' (', '\n(') for style in styles.values()], fontsize=8.5)
+    ax.set_xlim(-0.5, len(styles) - 0.3)
     ax.set_ylabel(ylabel, color=TEXT_SECONDARY, fontsize=9)
 
 
-def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr: float) -> None:
+def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr: float, styles: dict[str, dict[str, Any]] = METHOD_STYLES,
+                    title: str = 'Test-set ROC and AUC - Fashion-MNIST, T-shirt (null) vs Shirt (positive)') -> None:
     '''Row 1: mean test ROC per method (band = min-max over seeds). Row 2: AUC per seed. Row 3: partial AUC (FPR <= max_fpr) per seed.'''
-    fig, axes = plt.subplots(3, len(runs_by_setting), figsize=(5 * len(runs_by_setting), 12.5), facecolor=SURFACE,
+    fig, axes = plt.subplots(3, len(runs_by_setting), figsize=(get_column_width(styles) * len(runs_by_setting), 12.5), facecolor=SURFACE,
                              gridspec_kw=dict(height_ratios=[3, 2, 2]), squeeze=False)
     for column, (setting, runs) in enumerate(runs_by_setting.items()):
         roc_ax, auc_ax, partial_ax = axes[:, column]
@@ -69,7 +76,7 @@ def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr
             style_axes(ax)
         roc_ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1, linestyle=(0, (2, 3)), label='Chance (AUC 0.5)')
         roc_ax.axvline(max_fpr, color=MUTED, linewidth=1, linestyle=(0, (1, 2)), label=F"FPR = {max_fpr:g} (partial AUC covers the left of it)")
-        for method, style in METHOD_STYLES.items():
+        for method, style in styles.items():
             method_runs = runs[runs['method'] == method]
             if method_runs.empty:
                 continue
@@ -83,9 +90,9 @@ def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr
         roc_ax.set_xlim(0, 1); roc_ax.set_ylim(0, 1.01)
         roc_ax.legend(loc='lower right', fontsize=8.5, frameon=False, labelcolor=TEXT)
         n = runs['seed'].nunique()
-        plot_per_seed(auc_ax, runs, 'auc', F"Test AUC per seed (n={n})")
-        plot_per_seed(partial_ax, runs, 'partial_auc', F"Partial AUC, FPR ≤ {max_fpr:g} (n={n})")
-    fig.suptitle('Test-set ROC and AUC - Fashion-MNIST, T-shirt (null) vs Shirt (positive)', color=TEXT, fontsize=13, x=0.01, y=0.99, ha='left')
+        plot_per_seed(auc_ax, runs, 'auc', F"Test AUC per seed (n={n})", styles)
+        plot_per_seed(partial_ax, runs, 'partial_auc', F"Partial AUC, FPR ≤ {max_fpr:g} (n={n})", styles)
+    fig.suptitle(title, color=TEXT, fontsize=13, x=0.01, y=0.99, ha='left')
     fig.text(0.01, 0.95, 'Row 1: mean ROC over seeds, band = min-max. Rows 2-3: one dot per seed, bar = mean. Partial AUC is standardized '
              '(0.5 = chance, 1 = perfect). Test samples only; calibration nulls excluded.', color=TEXT_SECONDARY, fontsize=9.5)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
@@ -93,12 +100,13 @@ def plot_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, max_fpr
     plt.close(fig)
 
 
-def plot_partial_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, alpha: float) -> None:
+def plot_partial_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str, alpha: float,
+                            styles: dict[str, dict[str, Any]] = METHOD_STYLES, title_prefix: str = 'Partial AUC per setting') -> None:
     '''
     One column per setting, each over that setting's own FPR range. Row 1: mean test ROC inside the range, with the x axis in test
     nulls above the threshold (band = min-max over seeds). Row 2: partial AUC per seed.
     '''
-    fig, axes = plt.subplots(2, len(runs_by_setting), figsize=(5 * len(runs_by_setting), 9), facecolor=SURFACE,
+    fig, axes = plt.subplots(2, len(runs_by_setting), figsize=(get_column_width(styles) * len(runs_by_setting), 9), facecolor=SURFACE,
                              gridspec_kw=dict(height_ratios=[3, 2]), squeeze=False)
     for column, (setting, runs) in enumerate(runs_by_setting.items()):
         roc_ax, partial_ax = axes[:, column]
@@ -108,7 +116,7 @@ def plot_partial_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str,
         test_nulls, test_positives = runs['test_nulls'].mean(), runs['test_positives'].mean()
         grid = np.linspace(0, max_fpr, 201)
         roc_ax.plot(grid * test_nulls, grid, color=MUTED, linewidth=1, linestyle=(0, (2, 3)), label='Chance')
-        for method, style in METHOD_STYLES.items():
+        for method, style in styles.items():
             method_runs = runs[runs['method'] == method]
             if method_runs.empty:
                 continue
@@ -123,8 +131,8 @@ def plot_partial_auc_figure(runs_by_setting: dict[str, pd.DataFrame], path: str,
         roc_ax.set_ylabel('True positive rate (test positives above threshold)', color=TEXT_SECONDARY, fontsize=9)
         roc_ax.set_xlim(0, max_fpr * test_nulls); roc_ax.set_ylim(0, 1.01)
         roc_ax.legend(loc='upper left', fontsize=8.5, frameon=False, labelcolor=TEXT)
-        plot_per_seed(partial_ax, runs, 'partial_auc_fdr', F"Partial AUC, FPR ≤ {max_fpr:.3f} (n={runs['seed'].nunique()})")
-    fig.suptitle(F"Partial AUC per setting - the ranking region knockoff counting can use at α = {alpha:g}",
+        plot_per_seed(partial_ax, runs, 'partial_auc_fdr', F"Partial AUC, FPR ≤ {max_fpr:.3f} (n={runs['seed'].nunique()})", styles)
+    fig.suptitle(F"{title_prefix} - the ranking region knockoff counting can use at α = {alpha:g}",
                  color=TEXT, fontsize=13, x=0.01, y=0.99, ha='left')
     fig.text(0.01, 0.945, F"Range: at FDR ≤ α, false ≤ α/(1−α) × true discoveries, so at most α/(1−α) × (test positives) test nulls can "
              'be discovered. Partial AUC is standardized (0.5 = chance, 1 = perfect).\nRow 1: mean ROC over seeds inside the range, '

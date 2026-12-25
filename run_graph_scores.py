@@ -3,6 +3,9 @@ Scores finished runs with the graph (Laplacian) scores of discovery/graph.py, re
 so no model is retrained. The data and the H0/H1 split are rebuilt from the run's seed, which reproduces them exactly. As a check,
 the checkpoint's kNN classifier must reproduce the run's saved VAE Detect scores.
 
+For comparison, AdaDetect and the supervised CNN are recounted (knockoff counting) from the run's saved scores, and must
+reproduce the discoveries in the run's results file.
+
 For each seed, writes {experiment_id}-graph-{method}-scores.csv to --output-dir, and a summary of all runs to graph-results.csv.
 
 Example (sparse setting, seeds 0 and 1):
@@ -23,9 +26,32 @@ from discovery import common
 from discovery.analysis import get_fdr_max_fpr, get_test_roc
 from discovery.data import DISCOVERY_DATASETS, get_datasets_for_discovery, get_synthetic_h0_h1
 from discovery.graph import GRAPH_METHODS, LatentGraphScoreModel
-from discovery.knockoffs import KnockoffResults, calc_discovery_rates, perform_knockoffs
+from discovery.knockoffs import KnockoffResults, calc_discovery_rates, count_knockoffs, perform_knockoffs
 from discovery.models import ConvAE, LatentKNNScoreModel, ScoreModel
 from discovery.vae import get_VAE_codes_for_samples
+
+
+# Saved score file suffix -> (method name, results file column prefixes of total and false discoveries)
+SAVED_BASELINES: dict[str, tuple[str, str, str]] = {
+    'adadetect': ('AdaDetect', 'AdaDetect total discoveries (ktest)', 'AdaDetect False Discoveries'),
+    'supervised-cnn': ('Supervised CNN', 'Supervised CNN total discoveries (ktest)', 'Supervised CNN false discoveries')}
+
+
+def recount_saved_baselines(results_dir: str, experiment_id: str, seed: int, l: int, m: int, positive_size: int,
+                            alpha: float) -> list[dict]:
+    '''Summary rows of AdaDetect and the supervised CNN, recounted from the run's saved scores (and checked against its results file).'''
+    run_results = pd.read_csv(os.path.join(results_dir, 'results.csv'), sep=r'\s*,\s*', engine='python')
+    run_row = run_results[run_results['experiment_id'].str.strip() == experiment_id]
+    assert len(run_row) == 1, F"{experiment_id} not found in {results_dir}/results.csv"
+    rows = []
+    for suffix, (method, total_column, false_column) in SAVED_BASELINES.items():
+        saved = pd.read_csv(os.path.join(results_dir, F"{experiment_id}-{suffix}-scores.csv"), index_col=0).sort_index() # Original order
+        results = count_knockoffs(saved['score'].values, saved['truth'].values, l, m, alpha)
+        expected = (int(run_row[total_column].iloc[0]), int(run_row[false_column].iloc[0]))
+        assert (results['total_discoveries'], results['false_discoveries']) == expected, \
+            F"Seed {seed} {method}: recounted discoveries {results['total_discoveries']} / {results['false_discoveries']} != saved {expected}"
+        rows.append(summarize(method, seed, results, positive_size, alpha))
+    return rows
 
 
 def parse_args() -> argparse.Namespace:
@@ -91,6 +117,7 @@ def main() -> None:
         assert np.allclose(knn_results['scores_df'].sort_index()['score'].values, saved_scores.sort_index()['score'].values), \
             F"Seed {seed}: rebuilt data / ConvAE don't reproduce the saved kNN scores"
         rows.append(summarize('VAE Detect (kNN)', seed, knn_results, positive_size, args.alpha))
+        rows += recount_saved_baselines(args.results_dir, experiment_id, seed, l, m, positive_size, args.alpha)
 
         h0_codes = get_VAE_codes_for_samples(encoder, DataLoader(h0_set, batch_size=len(h0_set), shuffle=False))['mu']
         for method in args.methods:
@@ -100,7 +127,7 @@ def main() -> None:
             rows.append(summarize(F"Graph {method}", seed, results, positive_size, args.alpha))
         print('\n'.join(F"seed {row['seed']} {row['method']:<24} discoveries {row['discoveries']:>4} (false {row['false_discoveries']:>3}), "
                         F"TD% {row['tdr']:5.1f}, AUC {row['auc']:.3f}, partial AUC (FDR range) {row['partial_auc_fdr']:.3f}"
-                        for row in rows[-1 - len(args.methods):]), flush=True)
+                        for row in rows[-1 - len(SAVED_BASELINES) - len(args.methods):]), flush=True)
 
     pd.DataFrame(rows).to_csv(os.path.join(args.output_dir, 'graph-results.csv'), index=False)
 
