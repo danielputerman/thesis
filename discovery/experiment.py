@@ -14,14 +14,18 @@ from torch.utils.data import DataLoader
 
 from . import common
 from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
+from .graph import LatentGraphScoreModel
 from .knockoffs import KnockoffResults, calc_discovery_rates, perform_knockoffs
-from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
+from .mixture_vae import MixturePriorVAE, MixtureResponsibilityScoreModel, train_mixture_vae
+from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, ScoreModel, VAEFC
 from .training import VAELoss, autoencoder_loss, get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
 from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get_VAE_codes_for_samples, get_vae_stats
 
 
 # run_discovery's results: nested dicts keyed by result name, then (mostly) by method. See format_results_row_end for its use.
 DiscoveryResults = dict[str, Any]
+
+MIXTURE_VAE_EPOCHS = 30 # The mixture VAE's prior keeps sharpening after ConvAE's 10 epochs (see discovery/mixture_vae.py)
 
 
 def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_id: str, alpha: float = 0.1, use_generative: bool = True,
@@ -35,8 +39,10 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
 
     Parameters:
         data_config: kwargs for get_datasets_for_discovery (real data only, i.e. use_generative=False).
-        latent_model: VAE Detect's latent space - 'conv_ae' (convolutional autoencoder, latent_dim codes) or 'vae_fc'
-                      (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored).
+        latent_model: VAE Detect's latent space - 'conv_ae' (convolutional autoencoder, latent_dim codes), 'vae_fc'
+                      (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored) or 'mixture_vae' (the mixture-prior VAE,
+                      latent_dim codes). With 'mixture_vae', the scores of its responsibility and of hitting time on its codes
+                      are saved too, as {experiment_id}-mixture-vae-{responsibility,hitting-time}-scores.csv.
         supervised_batch_size: Batch size of the supervised CNN benchmark. The Fashion-MNIST results in results/convae-* used 1,
                                with which its tanh units can saturate on harder data, so it gives every sample the same score.
     '''
@@ -99,12 +105,14 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     supervised_cnn_model, sc_optimizer, sc_num_epochs, (sc_train_losses, sc_validation_losses) = get_trained_model(supervised_training_loader, None, num_epochs=20)
 
     # VAE Detect: kNN on the codes of an (unsupervised) latent model, trained on H0 + H1
-    vae_detect_model: ConvAE | VAEFC
-    vae_detect_loss: VAELoss
+    vae_detect_model: ConvAE | VAEFC | MixturePriorVAE
+    vae_detect_loss: VAELoss | None
     if latent_model == 'conv_ae':
         vae_detect_model, vae_detect_loss = ConvAE(latent_dim).to(common.DEVICE), autoencoder_loss
     elif latent_model == 'vae_fc':
         vae_detect_model, vae_detect_loss = VAEFC().to(common.DEVICE), standard_vae_loss
+    elif latent_model == 'mixture_vae':
+        vae_detect_model, vae_detect_loss = MixturePriorVAE(latent_dim).to(common.DEVICE), None # Has its own loss and training
     else:
         raise ValueError(F"Unknown latent model: {latent_model}")
     # Create udpated "detached" sets (previous ones' gradients were affected by the previously trained models).
@@ -112,7 +120,12 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     vae_h0h1_set = ConcatDataset(vae_h0_set,vae_h1_set)
     vae_h0h1_loader = DataLoader(vae_h0h1_set, batch_size=batch_size, shuffle=True)
     h1_loader = DataLoader(h1_set, batch_size=len(h1_set),shuffle=False)
-    vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_VAE(vae_detect_model, vae_h0h1_loader, vae_detect_loss)
+    if isinstance(vae_detect_model, MixturePriorVAE):
+        vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_mixture_vae(vae_detect_model, vae_h0h1_loader, vae_h0_set.data,
+                                                                                          vae_h1_set.data, epochs=MIXTURE_VAE_EPOCHS)
+    else:
+        assert vae_detect_loss is not None
+        vae_detect_model, vae_detect_optimizer, vae_detect_num_epochs = train_VAE(vae_detect_model, vae_h0h1_loader, vae_detect_loss)
     # Get VAE stats for the positive class
     vae_detect_h1_stats = get_vae_stats(vae_detect_model, None, h1_loader, description=F"{experiment_id}-vae-adadetect")
     vae_detect_h1_mean = vae_detect_h1_stats['positive_mean']
@@ -145,6 +158,15 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
 
     vae_detect_knockoff_results = perform_knockoffs(vae_detect_knn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
     vae_detect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-knn-scores.csv", encoding='utf-8')
+
+    if isinstance(vae_detect_model, MixturePriorVAE):
+        print(F"Mixture VAE: positive share pi = {vae_detect_model.positive_share.item():.4f}", flush=True)
+        mixture_score_models: dict[str, ScoreModel] = {'responsibility': MixtureResponsibilityScoreModel(vae_detect_model),
+                                                       'hitting-time': LatentGraphScoreModel(vae_detect_model, h0_codes, 'hitting_time', knn_neighbors)}
+        for name, mixture_score_model in mixture_score_models.items():
+            mixture_results = perform_knockoffs(mixture_score_model, h1_set, h1_set_with_true_targets, l, m, alpha)
+            mixture_results['scores_df'].to_csv(F"{experiment_id}-mixture-vae-{name}-scores.csv", encoding='utf-8')
+            print(F"Mixture VAE {name}: {mixture_results['total_discoveries']} discoveries ({mixture_results['false_discoveries']} false)", flush=True)
 
     return dict(model=dict(adadetect=adadetect_model, supervised_cnn=supervised_cnn_model, generator_vae=generator_vae, benchmark_lr=benchmark_lr_model, vae_detect=vae_detect_knn_model, vae_detect_vae=vae_detect_model),
                 optimizer=dict(adadetect=ad_optimizer,supervised_cnn=sc_optimizer, generator_vae=generator_vae_optimizer,vae_detect=vae_detect_optimizer),
