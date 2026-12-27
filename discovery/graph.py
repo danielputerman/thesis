@@ -14,19 +14,15 @@ weakly the graph ties it to them:
 All the scores are a symmetric function of the H1 set, so calibration and test samples are treated exactly the same, and knockoff
 counting stays valid.
 '''
-from typing import Any, Literal
+from typing import Literal
 
 import numpy as np
 import scipy.sparse as sp
 from scipy.sparse.linalg import LinearOperator, eigsh
-import torch
-import torch.nn as nn
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
 from scipy.stats import rankdata
 from sklearn.neighbors import kneighbors_graph
-
-from .models import ScoreOutput
 
 GraphMethod = Literal['fiedler', 'hitting_time', 'label_spreading']
 GRAPH_METHODS: tuple[GraphMethod, ...] = ('fiedler', 'hitting_time', 'label_spreading')
@@ -131,28 +127,3 @@ def graph_scores(h0_codes: np.ndarray, h1_codes: np.ndarray, method: GraphMethod
     else:
         raise ValueError(F"Unknown graph method: {method}")
     return scores[~is_null]
-
-
-class LatentGraphScoreModel():
-    '''
-    Scores samples with a graph score (see GRAPH_METHODS) over an encoder's latent space, anchored on the H0 codes.
-    Called on all the H1 samples at once, since the graph is built over H0 + the samples given. perform_knockoffs scores in batches
-    of common.get_scoring_batch_size() samples (4096 at 28x28), so with it this model is only right while H1 fits in one batch;
-    otherwise, encode the H1 samples first and use graph_scores (as run_discovery does).
-    '''
-    def __init__(self, encoder: nn.Module, h0_codes: torch.Tensor, method: GraphMethod = 'hitting_time', n_neighbors: int = 10,
-                 beta: float = 0.99) -> None:
-        self.encoder = encoder
-        self.h0_codes = h0_codes.detach().cpu().numpy()
-        self.method = method
-        self.n_neighbors = n_neighbors
-        self.beta = beta
-
-    def __call__(self, value: torch.Tensor) -> ScoreOutput:
-        _, codes, _ = self.encoder(value) # The code (mean) - same as LatentKNNScoreModel
-        h1_scores = torch.from_numpy(graph_scores(self.h0_codes, codes.detach().cpu().numpy(), self.method, self.n_neighbors, self.beta))
-        # A 0s column first, to stand for the probability of the "null" class (same as the other score models)
-        return None, torch.stack((torch.zeros_like(h1_scores), h1_scores), dim=1)
-
-    def eval(self) -> Any:
-        return self.encoder.eval()

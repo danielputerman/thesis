@@ -25,9 +25,9 @@ from torch.utils.data import DataLoader
 from discovery import common
 from discovery.analysis import get_fdr_max_fpr, get_test_roc
 from discovery.data import DISCOVERY_DATASETS, get_datasets_for_discovery, get_synthetic_h0_h1
-from discovery.graph import GRAPH_METHODS, LatentGraphScoreModel
+from discovery.graph import GRAPH_METHODS, graph_scores
 from discovery.knockoffs import KnockoffResults, calc_discovery_rates, count_knockoffs, perform_knockoffs
-from discovery.models import ConvAE, LatentKNNScoreModel, ScoreModel
+from discovery.models import ConvAE, LatentKNNScoreModel
 from discovery.vae import get_VAE_codes_for_samples
 
 
@@ -119,10 +119,13 @@ def main() -> None:
         rows.append(summarize('VAE Detect (kNN)', seed, knn_results, positive_size, args.alpha))
         rows += recount_saved_baselines(args.results_dir, experiment_id, seed, l, m, positive_size, args.alpha)
 
-        h0_codes = get_VAE_codes_for_samples(encoder, DataLoader(h0_set, batch_size=len(h0_set), shuffle=False))['mu']
+        # One graph over the H0 codes and all the H1 codes together, as in run_discovery. The H1 samples are encoded first, as
+        # scoring them in batches (perform_knockoffs) would build a separate graph per batch.
+        h0_codes = get_VAE_codes_for_samples(encoder, DataLoader(h0_set, batch_size=len(h0_set), shuffle=False))['mu'].numpy()
+        h1_codes = get_VAE_codes_for_samples(encoder, DataLoader(h1_set, batch_size=len(h1_set), shuffle=False))['mu'].numpy()
         for method in args.methods:
-            score_model: ScoreModel = LatentGraphScoreModel(encoder, h0_codes, method, args.n_neighbors, args.beta)
-            results = perform_knockoffs(score_model, h1_set, h1_set_with_true_targets, l, m, args.alpha)
+            scores = graph_scores(h0_codes, h1_codes, method, args.n_neighbors, args.beta)
+            results = count_knockoffs(scores, h1_set_with_true_targets.targets.numpy(), l, m, args.alpha)
             results['scores_df'].to_csv(os.path.join(args.output_dir, F"{experiment_id}-graph-{method.replace('_', '-')}-scores.csv"), encoding='utf-8')
             rows.append(summarize(F"Graph {method}", seed, results, positive_size, args.alpha))
         print('\n'.join(F"seed {row['seed']} {row['method']:<24} discoveries {row['discoveries']:>4} (false {row['false_discoveries']:>3}), "
