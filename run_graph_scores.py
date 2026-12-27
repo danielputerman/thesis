@@ -67,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--alpha', type=float, default=0.1)
     parser.add_argument('--methods', nargs='+', default=['fiedler', 'hitting_time'], choices=GRAPH_METHODS,
                         help='Graph scores to compute (default: fiedler hitting_time)')
-    parser.add_argument('--n-neighbors', type=int, default=10, help='Neighbours per node in the kNN graph')
+    parser.add_argument('--n-neighbors', type=int, default=50, help='Neighbours per node in the kNN graph (default: 50)')
     parser.add_argument('--beta', type=float, default=0.99, help='Label spreading: how far labels spread (0-1)')
     parser.add_argument('--data-root', default='./data')
     parser.add_argument('--output-dir', required=True)

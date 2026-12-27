@@ -14,7 +14,8 @@ from torch.utils.data import DataLoader
 
 from . import common
 from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
-from .knockoffs import KnockoffResults, calc_discovery_rates, perform_knockoffs
+from .graph import graph_scores
+from .knockoffs import KnockoffResults, calc_discovery_rates, count_knockoffs, perform_knockoffs
 from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
 from .training import VAELoss, autoencoder_loss, get_trained_adadetect_model, get_trained_model, standard_vae_loss, train_VAE
 from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get_VAE_codes_for_samples, get_vae_stats
@@ -23,10 +24,14 @@ from .vae import get_generated_datasets_from_vae, get_trained_vae_and_stats, get
 # run_discovery's results: nested dicts keyed by result name, then (mostly) by method. See format_results_row_end for its use.
 DiscoveryResults = dict[str, Any]
 
+# VAE Detect's score over the latent codes: the expected random-walk steps to a known null (default; see discovery/graph.py), or
+# the share of H1 samples among the nearest codes (kNN classifier). Both use the same number of neighbours.
+VAE_DETECT_SCORES = ('hitting_time', 'knn')
+
 
 def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_id: str, alpha: float = 0.1, use_generative: bool = True,
                   knn_neighbors: int = 50, data_config: dict[str, Any] | None = None, latent_model: str = 'conv_ae',
-                  latent_dim: int = 32, supervised_batch_size: int = 32) -> DiscoveryResults:
+                  latent_dim: int = 32, supervised_batch_size: int = 32, vae_detect_score: str = 'hitting_time') -> DiscoveryResults:
     '''
     Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
     Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
@@ -39,9 +44,13 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
                       (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored).
         supervised_batch_size: Batch size of the supervised CNN benchmark. The Fashion-MNIST results in results/convae-* used 1,
                                with which its tanh units can saturate on harder data, so it gives every sample the same score.
+        vae_detect_score: VAE Detect's score over the latent codes (see VAE_DETECT_SCORES): 'hitting_time' (default) or 'knn'.
+                          knn_neighbors sets the neighbours of both. The kNN scores are always saved, the hitting time scores
+                          when chosen; the results' "VAE Detect" columns are the chosen score's.
     '''
 
     assert not use_generative or common.IMAGE_SIZE == 28, "Generated (simulated) data is 28x28 MNIST only"
+    assert vae_detect_score in VAE_DETECT_SCORES, F"Unknown VAE Detect score: {vae_detect_score}"
 
     # Reproducability :-)
     torch.manual_seed(seed)
@@ -98,7 +107,7 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     adadetect_model, ad_optimizer, ad_num_epochs, (ad_train_losses, ad_validation_losses) = get_trained_adadetect_model(h0h1_loader, num_epochs=10)
     supervised_cnn_model, sc_optimizer, sc_num_epochs, (sc_train_losses, sc_validation_losses) = get_trained_model(supervised_training_loader, None, num_epochs=20)
 
-    # VAE Detect: kNN on the codes of an (unsupervised) latent model, trained on H0 + H1
+    # VAE Detect: a score over the codes of an (unsupervised) latent model, trained on H0 + H1 (hitting time or kNN)
     vae_detect_model: ConvAE | VAEFC
     vae_detect_loss: VAELoss
     if latent_model == 'conv_ae':
@@ -143,12 +152,23 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
         benchmark_lr_model = None
         benchmark_lr_knockoff_results = KnockoffResults(total_elements=0, total_discoveries=0,false_discoveries=0,v=0,fdp=99999, scores_df=pd.DataFrame(), lower_bound=99999) # Never saved
 
-    vae_detect_knockoff_results = perform_knockoffs(vae_detect_knn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
-    vae_detect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-knn-scores.csv", encoding='utf-8')
+    vae_detect_knn_knockoff_results = perform_knockoffs(vae_detect_knn_model, h1_set, h1_set_with_true_targets, l, m, alpha)
+    vae_detect_knn_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-knn-scores.csv", encoding='utf-8')
+    if vae_detect_score == 'hitting_time':
+        # One graph over the H0 codes and all the H1 codes together (calibration and test alike, so their scores stay exchangeable).
+        # The H1 samples are encoded first, as scoring them in batches would build a separate graph per batch.
+        h1_graph_codes = get_VAE_codes_for_samples(vae_detect_model, DataLoader(h1_set, batch_size=len(h1_set), shuffle=False))['mu']
+        hitting_times = graph_scores(h0_codes.numpy(), h1_graph_codes.numpy(), 'hitting_time', knn_neighbors)
+        vae_detect_knockoff_results = count_knockoffs(hitting_times, h1_set_with_true_targets.targets.numpy(), l, m, alpha)
+        vae_detect_knockoff_results['scores_df'].to_csv(F"{experiment_id}-vae-detect-hitting-time-scores.csv", encoding='utf-8')
+    else:
+        vae_detect_knockoff_results = vae_detect_knn_knockoff_results
 
     return dict(model=dict(adadetect=adadetect_model, supervised_cnn=supervised_cnn_model, generator_vae=generator_vae, benchmark_lr=benchmark_lr_model, vae_detect=vae_detect_knn_model, vae_detect_vae=vae_detect_model),
                 optimizer=dict(adadetect=ad_optimizer,supervised_cnn=sc_optimizer, generator_vae=generator_vae_optimizer,vae_detect=vae_detect_optimizer),
                 alpha=alpha,
+                vae_detect_score=vae_detect_score,
+                knn_neighbors=knn_neighbors,
                 training_set_size=len(training_set),
                 test_set_size=len(test_set),
                 m=m,
@@ -171,12 +191,14 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
 
 ## Results CSV
 # The format is ",\t"-separated, with a trailing ",\t" (or ",") on each line. Keep it as is - existing results files use it.
+# The last column, "VAE Detect score" (hitting_time or knn), was added later: older files end at "VAE Detect scores lower bound index",
+# and their VAE Detect columns are always the kNN score's.
 
 RESULTS_HEADER = ("experiment_id,\texperiment_type,\tseed,\tbatch_size,\talpha,\ttraining set size,\ttest set size,\tm,\tl,\tPositive Sample Size,"
                   "\tAdaDetect num epochs,\tAdaDetect final CELoss,\tAdaDetect total elements,\tAdaDetect total discoveries (ktest),\tAdaDetect v,\tAdaDetect False Discoveries,\tAdaDetect False Discoveries %,\tAdaDetect True Discoveries %,\tAdaDetect fdp,\tAdaDetect scores lower bound index,"
                   "\tGenerator VAE num epochs,\tBenchmark LR total elements,\tBenchmark LR total discoveries (ktest),\tBenchmark LR v,\tBenchmark LR false discoveries,\tBenchmark LR False Discoveries %,\tBenchmark LR True Discoveries %,\tBenchmark LR fdp,\tBenchmark LR scores lower bound index,"
                   "\tSupervised CNN num epochs,\tSupervised CNN final CELoss,\tSupervised CNN total elements,\tSupervised CNN total discoveries (ktest),\tSupervised CNN v,\tSupervised CNN false discoveries,\tSupervised CNN False Discoveries %,\tSupervised CNN True Discoveries %,\tSupervised CNN fdp,\tSupervised CNN scores lower bound index,"
-                  "\tVAE Detect num epochs,\tVAE Detect total elements,\tVAE Detect total discoveries (ktest),\tVAE Detect v,\tVAE Detect false discoveries,\tVAE Detect False Discoveries %,\tVAE Detect True Discoveries %,\tVAE Detect fdp,\tVAE Detect scores lower bound index,\n")
+                  "\tVAE Detect num epochs,\tVAE Detect total elements,\tVAE Detect total discoveries (ktest),\tVAE Detect v,\tVAE Detect false discoveries,\tVAE Detect False Discoveries %,\tVAE Detect True Discoveries %,\tVAE Detect fdp,\tVAE Detect scores lower bound index,\tVAE Detect score,\n")
 
 
 def format_results_row_start(experiment_id: str, experiment_type: int, seed: int, batch_size: int) -> str:
@@ -211,6 +233,7 @@ def format_results_row_end(discovery_results: DiscoveryResults) -> str:
                     F"{rates['tdr']:.2f}",
                     discovery_results['fdp'][method],
                     discovery_results['scores_lower_bound_index'][method]]
+    columns.append(discovery_results['vae_detect_score']) # Which score the VAE Detect columns are
     return ''.join(F"\t{column}," for column in columns) + "\n"
 
 
@@ -254,6 +277,8 @@ def save_discovery_models(discovery_results: DiscoveryResults, path: str) -> Non
         'vae_detect_model_state_dict': models["vae_detect_vae"].state_dict(),
         'vae_detect_optimizer_state_dict': optimizers["vae_detect"].state_dict(),
         'vae_detect_knn': models["vae_detect"].knn,
+        'vae_detect_score': discovery_results['vae_detect_score'], # The results' VAE Detect score (the kNN classifier is always saved)
+        'vae_detect_n_neighbors': discovery_results['knn_neighbors'],
     }), path)
 
 

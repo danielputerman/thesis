@@ -113,10 +113,32 @@ def label_spreading_score(weights: sp.csr_matrix, is_null: np.ndarray, beta: flo
     return spread[:, 1] / spread.sum(axis=1)
 
 
+def graph_scores(h0_codes: np.ndarray, h1_codes: np.ndarray, method: GraphMethod = 'hitting_time', n_neighbors: int = 50,
+                 beta: float = 0.99) -> np.ndarray:
+    '''
+    Graph scores (see GRAPH_METHODS) of the H1 codes, in their given order, over one kNN graph of the H0 and H1 codes together.
+    All the H1 codes must be given at once, since every score depends on the whole graph.
+    '''
+    all_codes = np.vstack((h0_codes, h1_codes))
+    is_null = np.r_[np.ones(len(h0_codes), dtype=bool), np.zeros(len(h1_codes), dtype=bool)]
+    weights = build_knn_graph(all_codes, n_neighbors)
+    if method == 'fiedler':
+        scores = fiedler_score(weights, is_null)
+    elif method == 'hitting_time':
+        scores = hitting_time_to_nulls(weights, is_null)
+    elif method == 'label_spreading':
+        scores = label_spreading_score(weights, is_null, beta)
+    else:
+        raise ValueError(F"Unknown graph method: {method}")
+    return scores[~is_null]
+
+
 class LatentGraphScoreModel():
     '''
     Scores samples with a graph score (see GRAPH_METHODS) over an encoder's latent space, anchored on the H0 codes.
-    Called on all the H1 samples at once (as perform_knockoffs does), since the graph is built over H0 + the samples given.
+    Called on all the H1 samples at once, since the graph is built over H0 + the samples given. perform_knockoffs scores in batches
+    of common.get_scoring_batch_size() samples (4096 at 28x28), so with it this model is only right while H1 fits in one batch;
+    otherwise, encode the H1 samples first and use graph_scores (as run_discovery does).
     '''
     def __init__(self, encoder: nn.Module, h0_codes: torch.Tensor, method: GraphMethod = 'hitting_time', n_neighbors: int = 10,
                  beta: float = 0.99) -> None:
@@ -128,18 +150,7 @@ class LatentGraphScoreModel():
 
     def __call__(self, value: torch.Tensor) -> ScoreOutput:
         _, codes, _ = self.encoder(value) # The code (mean) - same as LatentKNNScoreModel
-        all_codes = np.vstack((self.h0_codes, codes.detach().cpu().numpy()))
-        is_null = np.r_[np.ones(len(self.h0_codes), dtype=bool), np.zeros(len(codes), dtype=bool)]
-        weights = build_knn_graph(all_codes, self.n_neighbors)
-        if self.method == 'fiedler':
-            scores = fiedler_score(weights, is_null)
-        elif self.method == 'hitting_time':
-            scores = hitting_time_to_nulls(weights, is_null)
-        elif self.method == 'label_spreading':
-            scores = label_spreading_score(weights, is_null, self.beta)
-        else:
-            raise ValueError(F"Unknown graph method: {self.method}")
-        h1_scores = torch.from_numpy(scores[~is_null])
+        h1_scores = torch.from_numpy(graph_scores(self.h0_codes, codes.detach().cpu().numpy(), self.method, self.n_neighbors, self.beta))
         # A 0s column first, to stand for the probability of the "null" class (same as the other score models)
         return None, torch.stack((torch.zeros_like(h1_scores), h1_scores), dim=1)
 

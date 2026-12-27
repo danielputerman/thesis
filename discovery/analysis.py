@@ -13,7 +13,9 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score, roc_curve
 
 # Score CSV suffix -> method name (as in the results CSV)
+# 'VAE Detect' is the kNN score (the only VAE Detect score of the runs in results/convae-*), kept under that name for them
 SCORE_FILES: dict[str, str] = {'adadetect': 'AdaDetect', 'supervised-cnn': 'Supervised CNN', 'vae-detect-knn': 'VAE Detect',
+                               'vae-detect-hitting-time': 'VAE Detect (hitting time)',
                                # Graph scores over VAE Detect's latent space (see run_graph_scores.py)
                                'graph-hitting-time': 'Graph hitting_time', 'graph-fiedler': 'Graph fiedler',
                                'graph-label-spreading': 'Graph label_spreading'}

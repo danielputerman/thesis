@@ -27,6 +27,7 @@ from discovery.analysis import get_mean_roc, get_runs_auc
 
 # Colors and line styles per method (validated categorical slots 1-3; line styles add a second, non-color encoding)
 METHOD_STYLES: dict[str, dict[str, Any]] = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
+                 'VAE Detect (hitting time)': dict(color='#eda100', linestyle='-.', label='VAE Detect (hitting time)'),
                  'AdaDetect': dict(color='#eb6834', linestyle='--', label='AdaDetect'),
                  'Supervised CNN': dict(color='#1baf7a', linestyle=':', label='Supervised CNN (reference)')}
 SETTING_NAMES: dict[str, str] = {'convae-sparse': 'Sparse: 3000 nulls / test 1000 nulls + 100 positives',
@@ -163,8 +164,11 @@ def main() -> None:
                                          for method, group in runs.groupby('method')))
         print(F"    FDR range FPR <= {runs['fdr_max_fpr'].iloc[0]:.4f} ({runs['fdr_max_test_nulls'].iloc[0]:.1f} of {runs['test_nulls'].mean():.0f} test nulls): "
               + ', '.join(F"{method} {group['partial_auc_fdr'].mean():.3f} ± {group['partial_auc_fdr'].std():.3f}" for method, group in runs.groupby('method')))
-    plot_auc_figure(runs_by_setting, args.figure, args.max_fpr)
-    plot_partial_auc_figure(runs_by_setting, args.partial_figure, args.alpha)
+    # Only the methods the runs have, so the figure's columns are sized for them
+    methods = set(pd.concat(runs_by_setting.values())['method'])
+    styles = {method: style for method, style in METHOD_STYLES.items() if method in methods}
+    plot_auc_figure(runs_by_setting, args.figure, args.max_fpr, styles)
+    plot_partial_auc_figure(runs_by_setting, args.partial_figure, args.alpha, styles)
     print(F"Saved {args.figure} and {args.partial_figure}")
 
 
