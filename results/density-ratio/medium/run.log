@@ -1,0 +1,114 @@
+Seed 0: H0 333, H1 1167 (244 positives; l=667, m=500)
+  convae hitting time                  TD%  57.8, AUC 0.872, partial AUC 0.801
+  dinov2 logistic cross_fitted         TD%  54.9, FDP 0.007, AUC 0.903, partial AUC 0.821
+  dinov2 logistic in_sample            TD%  38.1, FDP 0.021, AUC 0.863, partial AUC 0.772
+  dinov2 logistic rank_avg             TD%  59.8, FDP 0.014, AUC 0.903, partial AUC 0.815
+    [7s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.01]
+  pixels_unit logistic cross_fitted    TD%  61.1, FDP 0.032, AUC 0.874, partial AUC 0.794
+  pixels_unit logistic in_sample       TD%  59.4, FDP 0.052, AUC 0.878, partial AUC 0.781
+  pixels_unit logistic rank_avg        TD%  60.7, FDP 0.020, AUC 0.882, partial AUC 0.814
+    [10s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 1: H0 333, H1 1167 (250 positives; l=667, m=500)
+  convae hitting time                  TD%  60.4, AUC 0.879, partial AUC 0.804
+  dinov2 logistic cross_fitted         TD%  65.2, FDP 0.052, AUC 0.902, partial AUC 0.835
+  dinov2 logistic in_sample            TD%  62.8, FDP 0.048, AUC 0.904, partial AUC 0.833
+  dinov2 logistic rank_avg             TD%  67.2, FDP 0.051, AUC 0.909, partial AUC 0.832
+    [6s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  62.0, FDP 0.072, AUC 0.870, partial AUC 0.797
+  pixels_unit logistic in_sample       TD%  60.4, FDP 0.062, AUC 0.873, partial AUC 0.796
+  pixels_unit logistic rank_avg        TD%  64.4, FDP 0.064, AUC 0.887, partial AUC 0.808
+    [10s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 2: H0 333, H1 1167 (254 positives; l=667, m=500)
+  convae hitting time                  TD%  59.8, AUC 0.862, partial AUC 0.807
+  dinov2 logistic cross_fitted         TD%  64.6, FDP 0.052, AUC 0.895, partial AUC 0.820
+  dinov2 logistic in_sample            TD%  65.7, FDP 0.056, AUC 0.896, partial AUC 0.821
+  dinov2 logistic rank_avg             TD%  65.0, FDP 0.046, AUC 0.894, partial AUC 0.818
+    [5s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  37.0, FDP 0.051, AUC 0.834, partial AUC 0.751
+  pixels_unit logistic in_sample       TD%  15.4, FDP 0.071, AUC 0.848, partial AUC 0.747
+  pixels_unit logistic rank_avg        TD%  56.3, FDP 0.047, AUC 0.858, partial AUC 0.792
+    [8s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 3: H0 333, H1 1167 (235 positives; l=667, m=500)
+  convae hitting time                  TD%  59.6, AUC 0.890, partial AUC 0.790
+  dinov2 logistic cross_fitted         TD%  65.1, FDP 0.044, AUC 0.908, partial AUC 0.843
+  dinov2 logistic in_sample            TD%  65.5, FDP 0.031, AUC 0.910, partial AUC 0.847
+  dinov2 logistic rank_avg             TD%  67.2, FDP 0.060, AUC 0.918, partial AUC 0.837
+    [5s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  51.9, FDP 0.032, AUC 0.878, partial AUC 0.789
+  pixels_unit logistic in_sample       TD%  46.4, FDP 0.018, AUC 0.885, partial AUC 0.794
+  pixels_unit logistic rank_avg        TD%  57.4, FDP 0.029, AUC 0.895, partial AUC 0.797
+    [9s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 4: H0 333, H1 1167 (254 positives; l=667, m=500)
+  convae hitting time                  TD%  62.6, AUC 0.871, partial AUC 0.820
+  dinov2 logistic cross_fitted         TD%  67.7, FDP 0.034, AUC 0.906, partial AUC 0.853
+  dinov2 logistic in_sample            TD%  68.9, FDP 0.049, AUC 0.906, partial AUC 0.850
+  dinov2 logistic rank_avg             TD%  68.9, FDP 0.049, AUC 0.902, partial AUC 0.853
+    [6s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  48.0, FDP 0.024, AUC 0.863, partial AUC 0.783
+  pixels_unit logistic in_sample       TD%  43.7, FDP 0.026, AUC 0.872, partial AUC 0.775
+  pixels_unit logistic rank_avg        TD%  65.7, FDP 0.056, AUC 0.877, partial AUC 0.821
+    [8s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 5: H0 333, H1 1167 (246 positives; l=667, m=500)
+  convae hitting time                  TD%  60.6, AUC 0.896, partial AUC 0.804
+  dinov2 logistic cross_fitted         TD%  63.8, FDP 0.019, AUC 0.926, partial AUC 0.856
+  dinov2 logistic in_sample            TD%  65.9, FDP 0.030, AUC 0.927, partial AUC 0.856
+  dinov2 logistic rank_avg             TD%  65.0, FDP 0.036, AUC 0.932, partial AUC 0.850
+    [6s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  60.6, FDP 0.020, AUC 0.871, partial AUC 0.802
+  pixels_unit logistic in_sample       TD%  59.8, FDP 0.020, AUC 0.874, partial AUC 0.798
+  pixels_unit logistic rank_avg        TD%  62.6, FDP 0.037, AUC 0.896, partial AUC 0.812
+    [14s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 6: H0 333, H1 1167 (267 positives; l=667, m=500)
+  convae hitting time                  TD%  61.8, AUC 0.857, partial AUC 0.829
+  dinov2 logistic cross_fitted         TD%  70.0, FDP 0.041, AUC 0.909, partial AUC 0.843
+  dinov2 logistic in_sample            TD%  68.2, FDP 0.047, AUC 0.908, partial AUC 0.840
+  dinov2 logistic rank_avg             TD%  68.2, FDP 0.052, AUC 0.903, partial AUC 0.845
+    [5s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  59.9, FDP 0.024, AUC 0.876, partial AUC 0.812
+  pixels_unit logistic in_sample       TD%  59.6, FDP 0.036, AUC 0.879, partial AUC 0.807
+  pixels_unit logistic rank_avg        TD%  65.5, FDP 0.033, AUC 0.875, partial AUC 0.831
+    [11s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 7: H0 333, H1 1167 (246 positives; l=667, m=500)
+  convae hitting time                  TD%  58.1, AUC 0.841, partial AUC 0.756
+  dinov2 logistic cross_fitted         TD%  59.8, FDP 0.070, AUC 0.858, partial AUC 0.789
+  dinov2 logistic in_sample            TD%  60.6, FDP 0.063, AUC 0.867, partial AUC 0.792
+  dinov2 logistic rank_avg             TD%  60.2, FDP 0.098, AUC 0.866, partial AUC 0.774
+    [6s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  54.1, FDP 0.083, AUC 0.832, partial AUC 0.738
+  pixels_unit logistic in_sample       TD%  51.6, FDP 0.066, AUC 0.849, partial AUC 0.738
+  pixels_unit logistic rank_avg        TD%  55.3, FDP 0.099, AUC 0.849, partial AUC 0.758
+    [12s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 8: H0 333, H1 1167 (243 positives; l=667, m=500)
+  convae hitting time                  TD%  55.6, AUC 0.865, partial AUC 0.764
+  dinov2 logistic cross_fitted         TD%  51.0, FDP 0.039, AUC 0.872, partial AUC 0.769
+  dinov2 logistic in_sample            TD%  53.1, FDP 0.044, AUC 0.875, partial AUC 0.785
+  dinov2 logistic rank_avg             TD%  58.8, FDP 0.047, AUC 0.893, partial AUC 0.806
+    [9s; C=0.001, C=0.001, C=0.01, C=0.01, C=0.01, C=0.01]
+  pixels_unit logistic cross_fitted    TD%  52.7, FDP 0.030, AUC 0.858, partial AUC 0.774
+  pixels_unit logistic in_sample       TD%  52.7, FDP 0.038, AUC 0.859, partial AUC 0.773
+  pixels_unit logistic rank_avg        TD%  56.0, FDP 0.049, AUC 0.874, partial AUC 0.777
+    [12s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+Seed 9: H0 333, H1 1167 (264 positives; l=667, m=500)
+  convae hitting time                  TD%  58.0, AUC 0.821, partial AUC 0.790
+  dinov2 logistic cross_fitted         TD%  64.0, FDP 0.034, AUC 0.897, partial AUC 0.828
+  dinov2 logistic in_sample            TD%  63.6, FDP 0.045, AUC 0.898, partial AUC 0.828
+  dinov2 logistic rank_avg             TD%  63.6, FDP 0.034, AUC 0.873, partial AUC 0.816
+    [6s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  pixels_unit logistic cross_fitted    TD%  40.5, FDP 0.078, AUC 0.844, partial AUC 0.715
+  pixels_unit logistic in_sample       TD%  59.5, FDP 0.048, AUC 0.860, partial AUC 0.786
+  pixels_unit logistic rank_avg        TD%  59.1, FDP 0.055, AUC 0.847, partial AUC 0.792
+    [11s; C=0.001, C=0.0001, C=0.001, C=0.001, C=0.0001, C=0.001]
+                           method             feature       classifier      variant  seeds  mean_td  seeds_with_discoveries  mean_fdr   auc  partial_auc_fdr td_wins_ties_losses pauc_wins_losses
+              convae-hitting_time              convae     hitting_time        graph     10   59.421                      10     0.049 0.865            0.796              0/10/0              0/0
+     dinov2-logistic-cross_fitted              dinov2         logistic cross_fitted     10   62.617                      10     0.039 0.897            0.826               8/0/2             10/0
+        dinov2-logistic-in_sample              dinov2         logistic    in_sample     10   61.240                      10     0.044 0.895            0.822               8/0/2              9/1
+         dinov2-logistic-rank_avg              dinov2         logistic     rank_avg     10   64.398                      10     0.049 0.899            0.825              10/0/0             10/0
+pixels_unit-logistic-cross_fitted         pixels_unit         logistic cross_fitted     10   52.778                      10     0.045 0.860            0.775               2/1/7              1/9
+   pixels_unit-logistic-in_sample         pixels_unit         logistic    in_sample     10   50.834                      10     0.044 0.868            0.779               2/1/7              2/8
+    pixels_unit-logistic-rank_avg         pixels_unit         logistic     rank_avg     10   60.304                      10     0.049 0.874            0.800               7/0/3              9/1
+                 VAE Detect (kNN)                main VAE Detect (kNN)    reference     10   56.519                      10     0.032 0.837            0.793               1/0/9              4/6
+                        AdaDetect                main        AdaDetect    reference     10   17.930                       6     0.032 0.770            0.657              0/0/10             0/10
+                   Supervised CNN                main   Supervised CNN    reference     10   66.626                      10     0.063 0.928            0.819              10/0/0              9/1
+         unit_pixels hitting time         unit_pixels     hitting_time    reference     10   60.085                      10     0.050 0.866            0.803               6/2/2              8/2
+ standardized_pixels hitting time standardized_pixels     hitting_time    reference     10   60.203                      10     0.048 0.869            0.804               6/2/2              8/2
+(wall time 277.38s, run in parallel with the other setting)

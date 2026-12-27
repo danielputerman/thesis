@@ -1,0 +1,13 @@
+method,feature,classifier,variant,seeds,mean_td,seeds_with_discoveries,mean_fdr,auc,partial_auc_fdr,td_wins_ties_losses,pauc_wins_losses
+convae-hitting_time,convae,hitting_time,graph,10,62.32,10,0.064,0.8899,0.8044,0/10/0,0/0
+dinov2-logistic-cross_fitted,dinov2,logistic,cross_fitted,10,72.99,10,0.05431,0.926,0.8595,10/0/0,10/0
+dinov2-logistic-in_sample,dinov2,logistic,in_sample,10,73.33,10,0.05562,0.9272,0.8603,10/0/0,10/0
+dinov2-logistic-rank_avg,dinov2,logistic,rank_avg,10,67.85,10,0.05818,0.924,0.84,10/0/0,10/0
+pixels_unit-logistic-cross_fitted,pixels_unit,logistic,cross_fitted,10,61.68,10,0.06282,0.8975,0.7996,4/0/6,1/9
+pixels_unit-logistic-in_sample,pixels_unit,logistic,in_sample,10,61.76,10,0.06301,0.8992,0.7994,4/0/6,1/9
+pixels_unit-logistic-rank_avg,pixels_unit,logistic,rank_avg,10,62.3,10,0.06503,0.9017,0.8059,4/0/6,7/3
+VAE Detect (kNN),main,VAE Detect (kNN),reference,10,61.81,10,0.05155,0.8668,0.8083,3/0/7,9/1
+AdaDetect,main,AdaDetect,reference,10,59.89,10,0.04888,0.8894,0.8082,2/0/8,9/1
+Supervised CNN,main,Supervised CNN,reference,10,65.61,10,0.06145,0.9288,0.8163,9/0/1,8/2
+unit_pixels hitting time,unit_pixels,hitting_time,reference,10,61.5,10,0.06408,0.8764,0.8006,3/0/7,0/10
+standardized_pixels hitting time,standardized_pixels,hitting_time,reference,10,61.94,10,0.06522,0.878,0.8034,4/0/6,2/8
