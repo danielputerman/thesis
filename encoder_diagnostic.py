@@ -23,7 +23,7 @@ import hashlib
 import os
 import random
 import time
-from typing import Any, Callable
+from typing import Any, Callable, NamedTuple
 
 import numpy as np
 import pandas as pd
@@ -38,7 +38,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from discovery import common
-from discovery.data import DISCOVERY_DATASETS, get_datasets_for_discovery, get_image_torch_transform, get_synthetic_h0_h1
+from discovery.data import DISCOVERY_DATASETS, SimpleDataSet, get_datasets_for_discovery, get_image_torch_transform, get_synthetic_h0_h1
 from discovery.graph import graph_scores
 from discovery.knockoffs import count_knockoffs
 from discovery.models import ConvAE
@@ -166,6 +166,38 @@ def unsupervised_rows(features: Features, truth: np.ndarray, l: int, m: int, pos
     return [summarize(score, seed, count_knockoffs(values, truth, l, m, alpha), positive_size, alpha) for score, values in scores.items()], scores
 
 
+class SeedData(NamedTuple):
+    '''One seed's data, as run_discovery builds it: H0, and H1 (l calibration nulls, then m test samples) with its truth labels.'''
+    training_set: SimpleDataSet
+    benchmark_set: SimpleDataSet
+    h0_set: SimpleDataSet
+    h1_set: SimpleDataSet # l calibration nulls, then m test samples, all labelled 1
+    truth: np.ndarray # The true labels of h1_set (for evaluation only)
+    l: int
+    m: int
+    positive_size: int
+
+
+def load_seed_data(seed: int, data_config: dict[str, Any]) -> SeedData:
+    '''A seed's data and H0/H1 split, with the same seeding and data calls as run_discovery, so they are the same as in its runs.'''
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    training_set, test_set, benchmark_set, _, _, _, positive_size = get_datasets_for_discovery(2, **data_config)
+    h0_set, h1_set, h1_set_with_true_targets, k, _, _ = get_synthetic_h0_h1(training_set, test_set, None, None)
+    return SeedData(training_set, benchmark_set, h0_set, h1_set, h1_set_with_true_targets.targets.numpy(), len(training_set) - k,
+                    len(test_set), positive_size)
+
+
+def convae_from_checkpoint(convae_dir: str, seed: int) -> ConvAE:
+    '''The seed's trained ConvAE, from its run's checkpoint (2-{seed}-*.pt).'''
+    checkpoint_path, = glob.glob(os.path.join(convae_dir, F"2-{seed}-*.pt"))
+    state_dict = torch.load(checkpoint_path, weights_only=False)['vae_detect_model_state_dict']
+    model = ConvAE(latent_dim=state_dict['encoder.5.weight'].shape[0])
+    model.load_state_dict(state_dict)
+    return model
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
@@ -200,14 +232,9 @@ def main() -> None:
     labelled, unsupervised, timing = [], [], []
 
     for seed in args.seeds:
-        # Same seeding and data calls as run_discovery, so the data and the H0/H1 split are the same as in its runs
-        torch.manual_seed(seed)
-        np.random.seed(seed)
-        random.seed(seed)
-        training_set, test_set, benchmark_set, _, _, _, positive_size = get_datasets_for_discovery(2, **data_config)
-        h0_set, h1_set, h1_set_with_true_targets, k, _, _ = get_synthetic_h0_h1(training_set, test_set, None, None)
-        l, m = len(training_set) - k, len(test_set)
-        truth = h1_set_with_true_targets.targets.numpy()
+        seed_data = load_seed_data(seed, data_config)
+        training_set, benchmark_set, h0_set, h1_set = seed_data.training_set, seed_data.benchmark_set, seed_data.h0_set, seed_data.h1_set
+        truth, l, m, positive_size = seed_data.truth, seed_data.l, seed_data.m, seed_data.positive_size
         is_test = np.r_[np.zeros(l), np.ones(m)]
         benchmark_nulls = benchmark_set.data[benchmark_set.targets == 0]
         balanced_images, balanced_truth = get_balanced_set(args.dataset, args.null_class, args.positive_class,
@@ -221,11 +248,7 @@ def main() -> None:
             if encoder_name == 'pixels':
                 features = {name: x.reshape(len(x), -1).numpy() for name, x in images.items()}
             elif encoder_name == 'convae_h0h1':
-                checkpoint_path, = glob.glob(os.path.join(args.convae_dir, F"2-{seed}-*.pt"))
-                state_dict = torch.load(checkpoint_path, weights_only=False)['vae_detect_model_state_dict']
-                model = ConvAE(latent_dim=state_dict['encoder.5.weight'].shape[0])
-                model.load_state_dict(state_dict)
-                features = convae_features(model, images)
+                features = convae_features(convae_from_checkpoint(args.convae_dir, seed), images)
             elif encoder_name == 'convae_h0':
                 torch.manual_seed(seed) # As run_convae_members.py --train-on h0 (model seed offset 0)
                 model = ConvAE(32)
