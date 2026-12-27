@@ -1,0 +1,501 @@
+Seed 0: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  33.0, AUC 0.817, partial AUC 0.740
+  convae logistic cross_fitted         TD%  20.0, FDP 0.000, AUC 0.826, partial AUC 0.644
+  convae logistic in_sample            TD%  39.0, FDP 0.093, AUC 0.848, partial AUC 0.678
+  convae logistic rank_avg             TD%  39.0, FDP 0.152, AUC 0.836, partial AUC 0.687
+    [5s; C=0.001, C=0.0001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.759, partial AUC 0.551
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.773, partial AUC 0.527
+  convae knn rank_avg                  TD%  11.0, FDP 0.000, AUC 0.803, partial AUC 0.610
+    [2s; k=800, k=800, k=800, k=400, k=400, k=800]
+  convae hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.767, partial AUC 0.650
+  convae hgb in_sample                 TD%  20.0, FDP 0.130, AUC 0.751, partial AUC 0.618
+  convae hgb rank_avg                  TD%  45.0, FDP 0.118, AUC 0.803, partial AUC 0.703
+    [1s; iterations=49, iterations=34, iterations=31, iterations=116, iterations=30, iterations=33]
+  convae mlp cross_fitted              TD%  15.0, FDP 0.250, AUC 0.743, partial AUC 0.570
+  convae mlp in_sample                 TD%  35.0, FDP 0.125, AUC 0.795, partial AUC 0.659
+  convae mlp rank_avg                  TD%  38.0, FDP 0.000, AUC 0.793, partial AUC 0.698
+    [2s; iterations=26, iterations=87, iterations=35, iterations=41, iterations=40, iterations=29]
+  dinov2 logistic cross_fitted         TD%  12.0, FDP 0.000, AUC 0.839, partial AUC 0.635
+  dinov2 logistic in_sample            TD%  23.0, FDP 0.080, AUC 0.851, partial AUC 0.663
+  dinov2 logistic rank_avg             TD%  48.0, FDP 0.040, AUC 0.848, partial AUC 0.744
+    [7s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%  16.0, FDP 0.158, AUC 0.763, partial AUC 0.591
+  dinov2 knn in_sample                 TD%  15.0, FDP 0.000, AUC 0.766, partial AUC 0.643
+  dinov2 knn rank_avg                  TD%  32.0, FDP 0.158, AUC 0.819, partial AUC 0.668
+    [3s; k=400, k=400, k=400, k=800, k=400, k=400]
+  dinov2 hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.779, partial AUC 0.614
+  dinov2 hgb in_sample                 TD%  12.0, FDP 0.143, AUC 0.835, partial AUC 0.593
+  dinov2 hgb rank_avg                  TD%  36.0, FDP 0.122, AUC 0.832, partial AUC 0.674
+    [2s; iterations=33, iterations=30, iterations=30, iterations=30, iterations=30, iterations=30]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.749, partial AUC 0.613
+  dinov2 mlp in_sample                 TD%  25.0, FDP 0.038, AUC 0.817, partial AUC 0.658
+  dinov2 mlp rank_avg                  TD%  43.0, FDP 0.173, AUC 0.812, partial AUC 0.693
+    [2s; iterations=29, iterations=23, iterations=34, iterations=23, iterations=31, iterations=27]
+  pixels_unit logistic cross_fitted    TD%  26.0, FDP 0.133, AUC 0.803, partial AUC 0.619
+  pixels_unit logistic in_sample       TD%   7.0, FDP 0.300, AUC 0.820, partial AUC 0.598
+  pixels_unit logistic rank_avg        TD%  41.0, FDP 0.128, AUC 0.817, partial AUC 0.694
+    [45s; C=0.0001, C=0.0001, C=1e-05, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.701, partial AUC 0.513
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.734, partial AUC 0.562
+  pixels_unit knn rank_avg             TD%   0.0, FDP 0.000, AUC 0.782, partial AUC 0.629
+    [4s; k=800, k=800, k=800, k=200, k=800, k=200]
+  pixels_unit hgb cross_fitted         TD%   0.0, FDP 0.000, AUC 0.770, partial AUC 0.596
+  pixels_unit hgb in_sample            TD%   0.0, FDP 0.000, AUC 0.836, partial AUC 0.607
+  pixels_unit hgb rank_avg             TD%  37.0, FDP 0.075, AUC 0.807, partial AUC 0.706
+    [4s; iterations=74, iterations=34, iterations=99, iterations=36, iterations=58, iterations=30]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.719, partial AUC 0.498
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.809, partial AUC 0.505
+  pixels_unit mlp rank_avg             TD%   9.0, FDP 0.182, AUC 0.799, partial AUC 0.632
+    [3s; iterations=40, iterations=31, iterations=22, iterations=58, iterations=28, iterations=37]
+Seed 1: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  53.0, AUC 0.858, partial AUC 0.742
+  convae logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.866, partial AUC 0.669
+  convae logistic in_sample            TD%  48.0, FDP 0.077, AUC 0.870, partial AUC 0.711
+  convae logistic rank_avg             TD%  49.0, FDP 0.109, AUC 0.873, partial AUC 0.724
+    [4s; C=0.01, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%  24.0, FDP 0.143, AUC 0.805, partial AUC 0.644
+  convae knn in_sample                 TD%  28.0, FDP 0.125, AUC 0.824, partial AUC 0.640
+  convae knn rank_avg                  TD%  49.0, FDP 0.197, AUC 0.839, partial AUC 0.685
+    [2s; k=200, k=200, k=200, k=200, k=200, k=200]
+  convae hgb cross_fitted              TD%  34.0, FDP 0.190, AUC 0.798, partial AUC 0.639
+  convae hgb in_sample                 TD%  29.0, FDP 0.065, AUC 0.818, partial AUC 0.663
+  convae hgb rank_avg                  TD%  52.0, FDP 0.175, AUC 0.839, partial AUC 0.709
+    [1s; iterations=42, iterations=30, iterations=30, iterations=89, iterations=47, iterations=41]
+  convae mlp cross_fitted              TD%  44.0, FDP 0.170, AUC 0.819, partial AUC 0.678
+  convae mlp in_sample                 TD%  43.0, FDP 0.140, AUC 0.807, partial AUC 0.669
+  convae mlp rank_avg                  TD%  52.0, FDP 0.071, AUC 0.847, partial AUC 0.737
+    [1s; iterations=57, iterations=47, iterations=43, iterations=25, iterations=34, iterations=41]
+  dinov2 logistic cross_fitted         TD%  18.0, FDP 0.100, AUC 0.830, partial AUC 0.607
+  dinov2 logistic in_sample            TD%  40.0, FDP 0.091, AUC 0.901, partial AUC 0.690
+  dinov2 logistic rank_avg             TD%  27.0, FDP 0.100, AUC 0.876, partial AUC 0.645
+    [6s; C=0.0001, C=1e-05, C=1e-05, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.813, partial AUC 0.568
+  dinov2 knn in_sample                 TD%  10.0, FDP 0.000, AUC 0.810, partial AUC 0.636
+  dinov2 knn rank_avg                  TD%  28.0, FDP 0.067, AUC 0.865, partial AUC 0.685
+    [3s; k=200, k=400, k=800, k=400, k=400, k=200]
+  dinov2 hgb cross_fitted              TD%  23.0, FDP 0.080, AUC 0.809, partial AUC 0.645
+  dinov2 hgb in_sample                 TD%  22.0, FDP 0.083, AUC 0.805, partial AUC 0.645
+  dinov2 hgb rank_avg                  TD%  45.0, FDP 0.135, AUC 0.863, partial AUC 0.711
+    [3s; iterations=41, iterations=49, iterations=39, iterations=109, iterations=30, iterations=76]
+  dinov2 mlp cross_fitted              TD%  19.0, FDP 0.095, AUC 0.823, partial AUC 0.650
+  dinov2 mlp in_sample                 TD%  38.0, FDP 0.073, AUC 0.817, partial AUC 0.699
+  dinov2 mlp rank_avg                  TD%  48.0, FDP 0.020, AUC 0.861, partial AUC 0.763
+    [2s; iterations=23, iterations=32, iterations=27, iterations=34, iterations=37, iterations=23]
+  pixels_unit logistic cross_fitted    TD%  29.0, FDP 0.065, AUC 0.833, partial AUC 0.685
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.850, partial AUC 0.657
+  pixels_unit logistic rank_avg        TD%  54.0, FDP 0.100, AUC 0.855, partial AUC 0.749
+    [33s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.803, partial AUC 0.621
+  pixels_unit knn in_sample            TD%  37.0, FDP 0.159, AUC 0.847, partial AUC 0.682
+  pixels_unit knn rank_avg             TD%  35.0, FDP 0.125, AUC 0.844, partial AUC 0.670
+    [4s; k=200, k=800, k=200, k=400, k=400, k=800]
+  pixels_unit hgb cross_fitted         TD%  42.0, FDP 0.067, AUC 0.800, partial AUC 0.694
+  pixels_unit hgb in_sample            TD%  30.0, FDP 0.062, AUC 0.813, partial AUC 0.685
+  pixels_unit hgb rank_avg             TD%  57.0, FDP 0.219, AUC 0.839, partial AUC 0.756
+    [3s; iterations=40, iterations=75, iterations=30, iterations=58, iterations=45, iterations=34]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.779, partial AUC 0.545
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.810, partial AUC 0.512
+  pixels_unit mlp rank_avg             TD%  52.0, FDP 0.148, AUC 0.830, partial AUC 0.699
+    [2s; iterations=27, iterations=28, iterations=26, iterations=39, iterations=23, iterations=35]
+Seed 2: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  38.0, AUC 0.751, partial AUC 0.700
+  convae logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.764, partial AUC 0.651
+  convae logistic in_sample            TD%   0.0, FDP 0.000, AUC 0.781, partial AUC 0.648
+  convae logistic rank_avg             TD%  29.0, FDP 0.000, AUC 0.771, partial AUC 0.675
+    [4s; C=0.001, C=0.001, C=0.0001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%   9.0, FDP 0.100, AUC 0.788, partial AUC 0.584
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.796, partial AUC 0.583
+  convae knn rank_avg                  TD%  26.0, FDP 0.000, AUC 0.779, partial AUC 0.688
+    [2s; k=800, k=800, k=800, k=800, k=800, k=800]
+  convae hgb cross_fitted              TD%  12.0, FDP 0.000, AUC 0.694, partial AUC 0.618
+  convae hgb in_sample                 TD%  30.0, FDP 0.062, AUC 0.746, partial AUC 0.646
+  convae hgb rank_avg                  TD%  27.0, FDP 0.000, AUC 0.727, partial AUC 0.676
+    [1s; iterations=47, iterations=42, iterations=30, iterations=51, iterations=32, iterations=62]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.729, partial AUC 0.643
+  convae mlp in_sample                 TD%  21.0, FDP 0.160, AUC 0.720, partial AUC 0.592
+  convae mlp rank_avg                  TD%  40.0, FDP 0.111, AUC 0.744, partial AUC 0.684
+    [2s; iterations=25, iterations=26, iterations=23, iterations=28, iterations=25, iterations=55]
+  dinov2 logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.852, partial AUC 0.628
+  dinov2 logistic in_sample            TD%  14.0, FDP 0.000, AUC 0.854, partial AUC 0.627
+  dinov2 logistic rank_avg             TD%  36.0, FDP 0.000, AUC 0.822, partial AUC 0.708
+    [6s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.817, partial AUC 0.528
+  dinov2 knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.826, partial AUC 0.534
+  dinov2 knn rank_avg                  TD%  10.0, FDP 0.000, AUC 0.816, partial AUC 0.668
+    [3s; k=800, k=800, k=800, k=800, k=200, k=800]
+  dinov2 hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.755, partial AUC 0.580
+  dinov2 hgb in_sample                 TD%   0.0, FDP 0.000, AUC 0.753, partial AUC 0.563
+  dinov2 hgb rank_avg                  TD%  31.0, FDP 0.114, AUC 0.779, partial AUC 0.659
+    [2s; iterations=41, iterations=36, iterations=31, iterations=46, iterations=40, iterations=30]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.724, partial AUC 0.556
+  dinov2 mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.765, partial AUC 0.578
+  dinov2 mlp rank_avg                  TD%  21.0, FDP 0.000, AUC 0.755, partial AUC 0.674
+    [2s; iterations=29, iterations=35, iterations=41, iterations=38, iterations=23, iterations=22]
+  pixels_unit logistic cross_fitted    TD%   0.0, FDP 0.000, AUC 0.797, partial AUC 0.535
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.823, partial AUC 0.575
+  pixels_unit logistic rank_avg        TD%  29.0, FDP 0.065, AUC 0.784, partial AUC 0.659
+    [32s; C=0.0001, C=1e-05, C=1e-05, C=1e-05, C=1e-05, C=1e-05]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.694, partial AUC 0.505
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.705, partial AUC 0.505
+  pixels_unit knn rank_avg             TD%   0.0, FDP 0.000, AUC 0.746, partial AUC 0.596
+    [4s; k=800, k=800, k=800, k=800, k=800, k=800]
+  pixels_unit hgb cross_fitted         TD%   0.0, FDP 0.000, AUC 0.705, partial AUC 0.556
+  pixels_unit hgb in_sample            TD%  17.0, FDP 0.000, AUC 0.758, partial AUC 0.623
+  pixels_unit hgb rank_avg             TD%  36.0, FDP 0.163, AUC 0.736, partial AUC 0.655
+    [3s; iterations=32, iterations=37, iterations=41, iterations=59, iterations=36, iterations=44]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.686, partial AUC 0.533
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.726, partial AUC 0.524
+  pixels_unit mlp rank_avg             TD%  18.0, FDP 0.100, AUC 0.732, partial AUC 0.637
+    [3s; iterations=29, iterations=28, iterations=50, iterations=24, iterations=40, iterations=22]
+Seed 3: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  61.0, AUC 0.888, partial AUC 0.733
+  convae logistic cross_fitted         TD%  20.0, FDP 0.048, AUC 0.878, partial AUC 0.684
+  convae logistic in_sample            TD%  29.0, FDP 0.065, AUC 0.882, partial AUC 0.682
+  convae logistic rank_avg             TD%  39.0, FDP 0.071, AUC 0.897, partial AUC 0.712
+    [4s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.790, partial AUC 0.596
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.826, partial AUC 0.636
+  convae knn rank_avg                  TD%  36.0, FDP 0.182, AUC 0.852, partial AUC 0.663
+    [2s; k=400, k=400, k=200, k=200, k=200, k=200]
+  convae hgb cross_fitted              TD%  15.0, FDP 0.062, AUC 0.824, partial AUC 0.673
+  convae hgb in_sample                 TD%   0.0, FDP 0.000, AUC 0.861, partial AUC 0.660
+  convae hgb rank_avg                  TD%  34.0, FDP 0.056, AUC 0.869, partial AUC 0.719
+    [1s; iterations=62, iterations=53, iterations=48, iterations=62, iterations=49, iterations=53]
+  convae mlp cross_fitted              TD%  19.0, FDP 0.050, AUC 0.828, partial AUC 0.655
+  convae mlp in_sample                 TD%  13.0, FDP 0.000, AUC 0.817, partial AUC 0.633
+  convae mlp rank_avg                  TD%  42.0, FDP 0.087, AUC 0.870, partial AUC 0.710
+    [2s; iterations=27, iterations=51, iterations=28, iterations=42, iterations=22, iterations=45]
+  dinov2 logistic cross_fitted         TD%  38.0, FDP 0.116, AUC 0.887, partial AUC 0.685
+  dinov2 logistic in_sample            TD%  51.0, FDP 0.056, AUC 0.920, partial AUC 0.749
+  dinov2 logistic rank_avg             TD%  43.0, FDP 0.044, AUC 0.915, partial AUC 0.720
+    [6s; C=1e-05, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.790, partial AUC 0.533
+  dinov2 knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.818, partial AUC 0.553
+  dinov2 knn rank_avg                  TD%   0.0, FDP 0.000, AUC 0.885, partial AUC 0.623
+    [3s; k=800, k=200, k=800, k=800, k=800, k=800]
+  dinov2 hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.829, partial AUC 0.616
+  dinov2 hgb in_sample                 TD%  16.0, FDP 0.000, AUC 0.847, partial AUC 0.697
+  dinov2 hgb rank_avg                  TD%  48.0, FDP 0.059, AUC 0.888, partial AUC 0.729
+    [2s; iterations=43, iterations=98, iterations=30, iterations=30, iterations=30, iterations=30]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.776, partial AUC 0.561
+  dinov2 mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.830, partial AUC 0.638
+  dinov2 mlp rank_avg                  TD%  42.0, FDP 0.067, AUC 0.864, partial AUC 0.708
+    [2s; iterations=25, iterations=26, iterations=24, iterations=40, iterations=24, iterations=25]
+  pixels_unit logistic cross_fitted    TD%  57.0, FDP 0.136, AUC 0.888, partial AUC 0.754
+  pixels_unit logistic in_sample       TD%  56.0, FDP 0.164, AUC 0.889, partial AUC 0.730
+  pixels_unit logistic rank_avg        TD%  62.0, FDP 0.139, AUC 0.903, partial AUC 0.777
+    [35s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.855, partial AUC 0.560
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.868, partial AUC 0.584
+  pixels_unit knn rank_avg             TD%  24.0, FDP 0.111, AUC 0.893, partial AUC 0.683
+    [4s; k=800, k=100, k=400, k=800, k=400, k=800]
+  pixels_unit hgb cross_fitted         TD%   0.0, FDP 0.000, AUC 0.821, partial AUC 0.687
+  pixels_unit hgb in_sample            TD%  28.0, FDP 0.067, AUC 0.858, partial AUC 0.691
+  pixels_unit hgb rank_avg             TD%  54.0, FDP 0.100, AUC 0.871, partial AUC 0.740
+    [3s; iterations=30, iterations=47, iterations=33, iterations=33, iterations=32, iterations=30]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.800, partial AUC 0.608
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.742, partial AUC 0.508
+  pixels_unit mlp rank_avg             TD%  51.0, FDP 0.089, AUC 0.859, partial AUC 0.723
+    [2s; iterations=24, iterations=26, iterations=22, iterations=26, iterations=23, iterations=24]
+Seed 4: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  44.0, AUC 0.845, partial AUC 0.719
+  convae logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.864, partial AUC 0.657
+  convae logistic in_sample            TD%   0.0, FDP 0.000, AUC 0.876, partial AUC 0.696
+  convae logistic rank_avg             TD%   0.0, FDP 0.000, AUC 0.858, partial AUC 0.710
+    [4s; C=0.01, C=0.001, C=0.001, C=0.001, C=0.001, C=0.01]
+  convae knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.811, partial AUC 0.611
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.824, partial AUC 0.630
+  convae knn rank_avg                  TD%  19.0, FDP 0.050, AUC 0.835, partial AUC 0.664
+    [2s; k=400, k=400, k=400, k=400, k=800, k=400]
+  convae hgb cross_fitted              TD%  10.0, FDP 0.000, AUC 0.807, partial AUC 0.657
+  convae hgb in_sample                 TD%  24.0, FDP 0.077, AUC 0.822, partial AUC 0.632
+  convae hgb rank_avg                  TD%  13.0, FDP 0.000, AUC 0.834, partial AUC 0.719
+    [1s; iterations=57, iterations=39, iterations=81, iterations=73, iterations=33, iterations=48]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.840, partial AUC 0.697
+  convae mlp in_sample                 TD%  21.0, FDP 0.045, AUC 0.823, partial AUC 0.667
+  convae mlp rank_avg                  TD%   0.0, FDP 0.000, AUC 0.846, partial AUC 0.732
+    [1s; iterations=23, iterations=37, iterations=24, iterations=24, iterations=22, iterations=29]
+  dinov2 logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.874, partial AUC 0.584
+  dinov2 logistic in_sample            TD%  24.0, FDP 0.000, AUC 0.881, partial AUC 0.753
+  dinov2 logistic rank_avg             TD%  21.0, FDP 0.000, AUC 0.878, partial AUC 0.773
+    [6s; C=0.0001, C=0.001, C=0.0001, C=0.0001, C=0.0001, C=0.001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.846, partial AUC 0.566
+  dinov2 knn in_sample                 TD%  26.0, FDP 0.000, AUC 0.858, partial AUC 0.704
+  dinov2 knn rank_avg                  TD%  20.0, FDP 0.000, AUC 0.867, partial AUC 0.743
+    [3s; k=200, k=800, k=400, k=800, k=800, k=800]
+  dinov2 hgb cross_fitted              TD%  20.0, FDP 0.048, AUC 0.827, partial AUC 0.679
+  dinov2 hgb in_sample                 TD%  25.0, FDP 0.074, AUC 0.844, partial AUC 0.665
+  dinov2 hgb rank_avg                  TD%  33.0, FDP 0.029, AUC 0.855, partial AUC 0.724
+    [2s; iterations=49, iterations=44, iterations=45, iterations=42, iterations=30, iterations=69]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.825, partial AUC 0.615
+  dinov2 mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.828, partial AUC 0.553
+  dinov2 mlp rank_avg                  TD%  27.0, FDP 0.036, AUC 0.859, partial AUC 0.711
+    [2s; iterations=41, iterations=23, iterations=37, iterations=33, iterations=24, iterations=42]
+  pixels_unit logistic cross_fitted    TD%   0.0, FDP 0.000, AUC 0.860, partial AUC 0.617
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.877, partial AUC 0.611
+  pixels_unit logistic rank_avg        TD%  10.0, FDP 0.000, AUC 0.860, partial AUC 0.737
+    [31s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.787, partial AUC 0.595
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.803, partial AUC 0.664
+  pixels_unit knn rank_avg             TD%   0.0, FDP 0.000, AUC 0.827, partial AUC 0.659
+    [4s; k=200, k=200, k=800, k=800, k=800, k=200]
+  pixels_unit hgb cross_fitted         TD%   0.0, FDP 0.000, AUC 0.836, partial AUC 0.617
+  pixels_unit hgb in_sample            TD%   0.0, FDP 0.000, AUC 0.843, partial AUC 0.647
+  pixels_unit hgb rank_avg             TD%   0.0, FDP 0.000, AUC 0.852, partial AUC 0.700
+    [3s; iterations=33, iterations=41, iterations=30, iterations=49, iterations=30, iterations=64]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.754, partial AUC 0.556
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.847, partial AUC 0.520
+  pixels_unit mlp rank_avg             TD%   0.0, FDP 0.000, AUC 0.818, partial AUC 0.692
+    [3s; iterations=22, iterations=22, iterations=42, iterations=48, iterations=31, iterations=22]
+Seed 5: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  37.0, AUC 0.855, partial AUC 0.724
+  convae logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.840, partial AUC 0.651
+  convae logistic in_sample            TD%  37.0, FDP 0.075, AUC 0.827, partial AUC 0.705
+  convae logistic rank_avg             TD%  34.0, FDP 0.029, AUC 0.863, partial AUC 0.714
+    [4s; C=0.01, C=0.001, C=0.001, C=0.001, C=0.01, C=0.01]
+  convae knn cross_fitted              TD%  14.0, FDP 0.067, AUC 0.802, partial AUC 0.590
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.818, partial AUC 0.597
+  convae knn rank_avg                  TD%  19.0, FDP 0.050, AUC 0.853, partial AUC 0.681
+    [2s; k=800, k=800, k=800, k=800, k=800, k=800]
+  convae hgb cross_fitted              TD%  37.0, FDP 0.119, AUC 0.802, partial AUC 0.693
+  convae hgb in_sample                 TD%  40.0, FDP 0.024, AUC 0.802, partial AUC 0.717
+  convae hgb rank_avg                  TD%  41.0, FDP 0.047, AUC 0.844, partial AUC 0.713
+    [1s; iterations=44, iterations=32, iterations=47, iterations=30, iterations=30, iterations=31]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.826, partial AUC 0.648
+  convae mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.826, partial AUC 0.701
+  convae mlp rank_avg                  TD%  37.0, FDP 0.075, AUC 0.856, partial AUC 0.713
+    [1s; iterations=22, iterations=27, iterations=29, iterations=49, iterations=27, iterations=29]
+  dinov2 logistic cross_fitted         TD%  11.0, FDP 0.083, AUC 0.779, partial AUC 0.557
+  dinov2 logistic in_sample            TD%  41.0, FDP 0.024, AUC 0.875, partial AUC 0.727
+  dinov2 logistic rank_avg             TD%  12.0, FDP 0.143, AUC 0.869, partial AUC 0.570
+    [6s; C=1e-06, C=1e-06, C=0.0001, C=0.0001, C=1e-06, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.709, partial AUC 0.536
+  dinov2 knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.697, partial AUC 0.534
+  dinov2 knn rank_avg                  TD%  13.0, FDP 0.071, AUC 0.842, partial AUC 0.602
+    [3s; k=800, k=800, k=800, k=800, k=800, k=800]
+  dinov2 hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.799, partial AUC 0.611
+  dinov2 hgb in_sample                 TD%  12.0, FDP 0.077, AUC 0.809, partial AUC 0.624
+  dinov2 hgb rank_avg                  TD%  29.0, FDP 0.065, AUC 0.866, partial AUC 0.684
+    [2s; iterations=36, iterations=32, iterations=36, iterations=32, iterations=41, iterations=30]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.775, partial AUC 0.562
+  dinov2 mlp in_sample                 TD%  27.0, FDP 0.129, AUC 0.860, partial AUC 0.650
+  dinov2 mlp rank_avg                  TD%  42.0, FDP 0.087, AUC 0.842, partial AUC 0.702
+    [2s; iterations=42, iterations=28, iterations=24, iterations=30, iterations=25, iterations=25]
+  pixels_unit logistic cross_fitted    TD%  23.0, FDP 0.115, AUC 0.869, partial AUC 0.667
+  pixels_unit logistic in_sample       TD%  28.0, FDP 0.125, AUC 0.862, partial AUC 0.668
+  pixels_unit logistic rank_avg        TD%  40.0, FDP 0.070, AUC 0.875, partial AUC 0.731
+    [33s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.732, partial AUC 0.551
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.773, partial AUC 0.623
+  pixels_unit knn rank_avg             TD%   0.0, FDP 0.000, AUC 0.824, partial AUC 0.680
+    [4s; k=400, k=800, k=800, k=800, k=800, k=400]
+  pixels_unit hgb cross_fitted         TD%  22.0, FDP 0.000, AUC 0.811, partial AUC 0.689
+  pixels_unit hgb in_sample            TD%  20.0, FDP 0.000, AUC 0.822, partial AUC 0.706
+  pixels_unit hgb rank_avg             TD%  39.0, FDP 0.071, AUC 0.850, partial AUC 0.722
+    [3s; iterations=73, iterations=38, iterations=57, iterations=31, iterations=44, iterations=42]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.765, partial AUC 0.556
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.810, partial AUC 0.521
+  pixels_unit mlp rank_avg             TD%  40.0, FDP 0.130, AUC 0.825, partial AUC 0.680
+    [3s; iterations=32, iterations=24, iterations=31, iterations=22, iterations=30, iterations=40]
+Seed 6: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  59.0, AUC 0.879, partial AUC 0.741
+  convae logistic cross_fitted         TD%  34.0, FDP 0.105, AUC 0.881, partial AUC 0.674
+  convae logistic in_sample            TD%  17.0, FDP 0.000, AUC 0.885, partial AUC 0.687
+  convae logistic rank_avg             TD%  45.0, FDP 0.118, AUC 0.890, partial AUC 0.712
+    [4s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%  16.0, FDP 0.273, AUC 0.861, partial AUC 0.561
+  convae knn in_sample                 TD%  18.0, FDP 0.182, AUC 0.880, partial AUC 0.609
+  convae knn rank_avg                  TD%  35.0, FDP 0.186, AUC 0.879, partial AUC 0.639
+    [2s; k=800, k=400, k=400, k=800, k=400, k=800]
+  convae hgb cross_fitted              TD%  38.0, FDP 0.174, AUC 0.839, partial AUC 0.662
+  convae hgb in_sample                 TD%  15.0, FDP 0.000, AUC 0.834, partial AUC 0.693
+  convae hgb rank_avg                  TD%  47.0, FDP 0.113, AUC 0.871, partial AUC 0.723
+    [1s; iterations=37, iterations=36, iterations=32, iterations=38, iterations=46, iterations=49]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.869, partial AUC 0.722
+  convae mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.846, partial AUC 0.637
+  convae mlp rank_avg                  TD%  49.0, FDP 0.075, AUC 0.881, partial AUC 0.741
+    [1s; iterations=27, iterations=24, iterations=23, iterations=43, iterations=32, iterations=22]
+  dinov2 logistic cross_fitted         TD%  41.0, FDP 0.068, AUC 0.913, partial AUC 0.716
+  dinov2 logistic in_sample            TD%  36.0, FDP 0.027, AUC 0.921, partial AUC 0.747
+  dinov2 logistic rank_avg             TD%  57.0, FDP 0.066, AUC 0.913, partial AUC 0.775
+    [6s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.849, partial AUC 0.633
+  dinov2 knn in_sample                 TD%  11.0, FDP 0.083, AUC 0.861, partial AUC 0.612
+  dinov2 knn rank_avg                  TD%  49.0, FDP 0.075, AUC 0.886, partial AUC 0.729
+    [3s; k=800, k=800, k=800, k=800, k=800, k=800]
+  dinov2 hgb cross_fitted              TD%  23.0, FDP 0.000, AUC 0.816, partial AUC 0.637
+  dinov2 hgb in_sample                 TD%  29.0, FDP 0.171, AUC 0.845, partial AUC 0.635
+  dinov2 hgb rank_avg                  TD%  37.0, FDP 0.098, AUC 0.878, partial AUC 0.704
+    [2s; iterations=36, iterations=37, iterations=80, iterations=58, iterations=48, iterations=44]
+  dinov2 mlp cross_fitted              TD%  21.0, FDP 0.222, AUC 0.800, partial AUC 0.590
+  dinov2 mlp in_sample                 TD%  31.0, FDP 0.031, AUC 0.861, partial AUC 0.685
+  dinov2 mlp rank_avg                  TD%  44.0, FDP 0.154, AUC 0.869, partial AUC 0.685
+    [2s; iterations=22, iterations=28, iterations=26, iterations=29, iterations=24, iterations=24]
+  pixels_unit logistic cross_fitted    TD%  36.0, FDP 0.143, AUC 0.876, partial AUC 0.652
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.877, partial AUC 0.647
+  pixels_unit logistic rank_avg        TD%  55.0, FDP 0.083, AUC 0.888, partial AUC 0.754
+    [34s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%  12.0, FDP 0.143, AUC 0.826, partial AUC 0.606
+  pixels_unit knn in_sample            TD%  12.0, FDP 0.000, AUC 0.885, partial AUC 0.652
+  pixels_unit knn rank_avg             TD%  41.0, FDP 0.109, AUC 0.870, partial AUC 0.712
+    [4s; k=200, k=800, k=800, k=800, k=200, k=800]
+  pixels_unit hgb cross_fitted         TD%  22.0, FDP 0.083, AUC 0.835, partial AUC 0.681
+  pixels_unit hgb in_sample            TD%  19.0, FDP 0.050, AUC 0.816, partial AUC 0.652
+  pixels_unit hgb rank_avg             TD%  47.0, FDP 0.060, AUC 0.876, partial AUC 0.725
+    [3s; iterations=58, iterations=34, iterations=36, iterations=58, iterations=51, iterations=37]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.793, partial AUC 0.595
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.763, partial AUC 0.554
+  pixels_unit mlp rank_avg             TD%  47.0, FDP 0.096, AUC 0.856, partial AUC 0.735
+    [2s; iterations=32, iterations=25, iterations=32, iterations=41, iterations=32, iterations=22]
+Seed 7: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  43.0, AUC 0.832, partial AUC 0.716
+  convae logistic cross_fitted         TD%   0.0, FDP 0.000, AUC 0.867, partial AUC 0.612
+  convae logistic in_sample            TD%  20.0, FDP 0.091, AUC 0.883, partial AUC 0.628
+  convae logistic rank_avg             TD%  38.0, FDP 0.073, AUC 0.866, partial AUC 0.695
+    [5s; C=0.01, C=0.001, C=0.01, C=0.01, C=0.01, C=0.001]
+  convae knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.815, partial AUC 0.568
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.843, partial AUC 0.572
+  convae knn rank_avg                  TD%  34.0, FDP 0.209, AUC 0.839, partial AUC 0.647
+    [2s; k=400, k=400, k=400, k=400, k=800, k=400]
+  convae hgb cross_fitted              TD%  11.0, FDP 0.000, AUC 0.794, partial AUC 0.658
+  convae hgb in_sample                 TD%  11.0, FDP 0.000, AUC 0.809, partial AUC 0.641
+  convae hgb rank_avg                  TD%  37.0, FDP 0.098, AUC 0.827, partial AUC 0.689
+    [1s; iterations=45, iterations=51, iterations=37, iterations=30, iterations=38, iterations=61]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.770, partial AUC 0.580
+  convae mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.824, partial AUC 0.565
+  convae mlp rank_avg                  TD%  35.0, FDP 0.167, AUC 0.822, partial AUC 0.653
+    [2s; iterations=22, iterations=23, iterations=30, iterations=26, iterations=22, iterations=29]
+  dinov2 logistic cross_fitted         TD%  37.0, FDP 0.026, AUC 0.898, partial AUC 0.722
+  dinov2 logistic in_sample            TD%  46.0, FDP 0.080, AUC 0.903, partial AUC 0.727
+  dinov2 logistic rank_avg             TD%  48.0, FDP 0.111, AUC 0.884, partial AUC 0.733
+    [6s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.862, partial AUC 0.579
+  dinov2 knn in_sample                 TD%  19.0, FDP 0.095, AUC 0.876, partial AUC 0.628
+  dinov2 knn rank_avg                  TD%  33.0, FDP 0.057, AUC 0.879, partial AUC 0.686
+    [3s; k=400, k=800, k=400, k=800, k=200, k=400]
+  dinov2 hgb cross_fitted              TD%  28.0, FDP 0.097, AUC 0.802, partial AUC 0.638
+  dinov2 hgb in_sample                 TD%  19.0, FDP 0.050, AUC 0.753, partial AUC 0.621
+  dinov2 hgb rank_avg                  TD%  35.0, FDP 0.125, AUC 0.843, partial AUC 0.690
+    [2s; iterations=31, iterations=52, iterations=76, iterations=33, iterations=45, iterations=34]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.770, partial AUC 0.552
+  dinov2 mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.856, partial AUC 0.638
+  dinov2 mlp rank_avg                  TD%  31.0, FDP 0.061, AUC 0.837, partial AUC 0.668
+    [2s; iterations=30, iterations=35, iterations=58, iterations=22, iterations=29, iterations=27]
+  pixels_unit logistic cross_fitted    TD%   0.0, FDP 0.000, AUC 0.862, partial AUC 0.594
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.870, partial AUC 0.555
+  pixels_unit logistic rank_avg        TD%  30.0, FDP 0.118, AUC 0.863, partial AUC 0.686
+    [34s; C=0.0001, C=1e-05, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%  17.0, FDP 0.150, AUC 0.812, partial AUC 0.592
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.827, partial AUC 0.607
+  pixels_unit knn rank_avg             TD%  42.0, FDP 0.160, AUC 0.839, partial AUC 0.675
+    [4s; k=800, k=800, k=800, k=800, k=800, k=800]
+  pixels_unit hgb cross_fitted         TD%   0.0, FDP 0.000, AUC 0.773, partial AUC 0.553
+  pixels_unit hgb in_sample            TD%   0.0, FDP 0.000, AUC 0.755, partial AUC 0.532
+  pixels_unit hgb rank_avg             TD%  33.0, FDP 0.000, AUC 0.826, partial AUC 0.685
+    [3s; iterations=34, iterations=36, iterations=63, iterations=33, iterations=34, iterations=46]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.767, partial AUC 0.507
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.778, partial AUC 0.529
+  pixels_unit mlp rank_avg             TD%  31.0, FDP 0.061, AUC 0.819, partial AUC 0.683
+    [3s; iterations=25, iterations=24, iterations=23, iterations=24, iterations=47, iterations=27]
+Seed 8: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  46.0, AUC 0.825, partial AUC 0.718
+  convae logistic cross_fitted         TD%  14.0, FDP 0.067, AUC 0.862, partial AUC 0.635
+  convae logistic in_sample            TD%  20.0, FDP 0.091, AUC 0.867, partial AUC 0.635
+  convae logistic rank_avg             TD%  34.0, FDP 0.105, AUC 0.854, partial AUC 0.683
+    [4s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%  10.0, FDP 0.167, AUC 0.792, partial AUC 0.593
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.808, partial AUC 0.577
+  convae knn rank_avg                  TD%  29.0, FDP 0.121, AUC 0.817, partial AUC 0.659
+    [2s; k=200, k=200, k=400, k=400, k=200, k=400]
+  convae hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.774, partial AUC 0.634
+  convae hgb in_sample                 TD%  22.0, FDP 0.043, AUC 0.811, partial AUC 0.710
+  convae hgb rank_avg                  TD%  29.0, FDP 0.033, AUC 0.807, partial AUC 0.698
+    [1s; iterations=30, iterations=33, iterations=39, iterations=47, iterations=30, iterations=44]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.797, partial AUC 0.581
+  convae mlp in_sample                 TD%  13.0, FDP 0.188, AUC 0.802, partial AUC 0.621
+  convae mlp rank_avg                  TD%  34.0, FDP 0.029, AUC 0.823, partial AUC 0.686
+    [2s; iterations=47, iterations=41, iterations=127, iterations=23, iterations=30, iterations=24]
+  dinov2 logistic cross_fitted         TD%  44.0, FDP 0.102, AUC 0.903, partial AUC 0.705
+  dinov2 logistic in_sample            TD%  43.0, FDP 0.122, AUC 0.898, partial AUC 0.713
+  dinov2 logistic rank_avg             TD%  44.0, FDP 0.043, AUC 0.883, partial AUC 0.742
+    [7s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  dinov2 knn cross_fitted              TD%  19.0, FDP 0.136, AUC 0.828, partial AUC 0.603
+  dinov2 knn in_sample                 TD%  20.0, FDP 0.048, AUC 0.836, partial AUC 0.668
+  dinov2 knn rank_avg                  TD%  38.0, FDP 0.095, AUC 0.849, partial AUC 0.678
+    [3s; k=800, k=400, k=400, k=800, k=400, k=400]
+  dinov2 hgb cross_fitted              TD%  19.0, FDP 0.050, AUC 0.820, partial AUC 0.640
+  dinov2 hgb in_sample                 TD%   0.0, FDP 0.000, AUC 0.817, partial AUC 0.672
+  dinov2 hgb rank_avg                  TD%  38.0, FDP 0.050, AUC 0.844, partial AUC 0.701
+    [2s; iterations=91, iterations=43, iterations=30, iterations=55, iterations=72, iterations=38]
+  dinov2 mlp cross_fitted              TD%   9.0, FDP 0.100, AUC 0.785, partial AUC 0.579
+  dinov2 mlp in_sample                 TD%  40.0, FDP 0.111, AUC 0.837, partial AUC 0.686
+  dinov2 mlp rank_avg                  TD%  39.0, FDP 0.049, AUC 0.828, partial AUC 0.712
+    [2s; iterations=25, iterations=30, iterations=24, iterations=48, iterations=37, iterations=26]
+  pixels_unit logistic cross_fitted    TD%   0.0, FDP 0.000, AUC 0.863, partial AUC 0.625
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.868, partial AUC 0.594
+  pixels_unit logistic rank_avg        TD%  23.0, FDP 0.042, AUC 0.856, partial AUC 0.711
+    [32s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=0.0001]
+  pixels_unit knn cross_fitted         TD%  14.0, FDP 0.125, AUC 0.804, partial AUC 0.608
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.825, partial AUC 0.620
+  pixels_unit knn rank_avg             TD%  32.0, FDP 0.086, AUC 0.826, partial AUC 0.683
+    [4s; k=800, k=400, k=400, k=400, k=200, k=800]
+  pixels_unit hgb cross_fitted         TD%  18.0, FDP 0.143, AUC 0.775, partial AUC 0.606
+  pixels_unit hgb in_sample            TD%   0.0, FDP 0.000, AUC 0.804, partial AUC 0.641
+  pixels_unit hgb rank_avg             TD%  34.0, FDP 0.056, AUC 0.818, partial AUC 0.701
+    [3s; iterations=40, iterations=30, iterations=42, iterations=35, iterations=65, iterations=33]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.748, partial AUC 0.527
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.736, partial AUC 0.511
+  pixels_unit mlp rank_avg             TD%   0.0, FDP 0.000, AUC 0.814, partial AUC 0.638
+    [3s; iterations=24, iterations=59, iterations=23, iterations=23, iterations=30, iterations=23]
+Seed 9: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae hitting time                  TD%  51.0, AUC 0.820, partial AUC 0.731
+  convae logistic cross_fitted         TD%  21.0, FDP 0.160, AUC 0.865, partial AUC 0.634
+  convae logistic in_sample            TD%  23.0, FDP 0.115, AUC 0.855, partial AUC 0.642
+  convae logistic rank_avg             TD%  46.0, FDP 0.098, AUC 0.859, partial AUC 0.700
+    [4s; C=0.001, C=0.001, C=0.001, C=0.001, C=0.001, C=0.001]
+  convae knn cross_fitted              TD%   0.0, FDP 0.000, AUC 0.810, partial AUC 0.586
+  convae knn in_sample                 TD%   0.0, FDP 0.000, AUC 0.798, partial AUC 0.572
+  convae knn rank_avg                  TD%  29.0, FDP 0.033, AUC 0.836, partial AUC 0.653
+    [2s; k=800, k=800, k=800, k=400, k=800, k=400]
+  convae hgb cross_fitted              TD%  20.0, FDP 0.048, AUC 0.796, partial AUC 0.647
+  convae hgb in_sample                 TD%   0.0, FDP 0.000, AUC 0.816, partial AUC 0.572
+  convae hgb rank_avg                  TD%  48.0, FDP 0.077, AUC 0.820, partial AUC 0.739
+    [1s; iterations=58, iterations=41, iterations=43, iterations=53, iterations=55, iterations=50]
+  convae mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.836, partial AUC 0.636
+  convae mlp in_sample                 TD%   0.0, FDP 0.000, AUC 0.828, partial AUC 0.576
+  convae mlp rank_avg                  TD%  38.0, FDP 0.116, AUC 0.843, partial AUC 0.690
+    [1s; iterations=23, iterations=22, iterations=25, iterations=24, iterations=25, iterations=22]
+  dinov2 logistic cross_fitted         TD%  20.0, FDP 0.000, AUC 0.791, partial AUC 0.614
+  dinov2 logistic in_sample            TD%  28.0, FDP 0.034, AUC 0.878, partial AUC 0.700
+  dinov2 logistic rank_avg             TD%  20.0, FDP 0.000, AUC 0.848, partial AUC 0.621
+    [6s; C=0.0001, C=1e-06, C=0.0001, C=1e-06, C=0.0001, C=1e-06]
+  dinov2 knn cross_fitted              TD%  10.0, FDP 0.000, AUC 0.715, partial AUC 0.576
+  dinov2 knn in_sample                 TD%  34.0, FDP 0.056, AUC 0.767, partial AUC 0.677
+  dinov2 knn rank_avg                  TD%  22.0, FDP 0.120, AUC 0.804, partial AUC 0.617
+    [3s; k=800, k=200, k=100, k=800, k=100, k=100]
+  dinov2 hgb cross_fitted              TD%   0.0, FDP 0.000, AUC 0.757, partial AUC 0.602
+  dinov2 hgb in_sample                 TD%   0.0, FDP 0.000, AUC 0.773, partial AUC 0.589
+  dinov2 hgb rank_avg                  TD%  36.0, FDP 0.122, AUC 0.821, partial AUC 0.675
+    [2s; iterations=63, iterations=32, iterations=41, iterations=30, iterations=30, iterations=50]
+  dinov2 mlp cross_fitted              TD%   0.0, FDP 0.000, AUC 0.790, partial AUC 0.573
+  dinov2 mlp in_sample                 TD%  21.0, FDP 0.045, AUC 0.796, partial AUC 0.643
+  dinov2 mlp rank_avg                  TD%  45.0, FDP 0.196, AUC 0.836, partial AUC 0.695
+    [2s; iterations=22, iterations=27, iterations=22, iterations=22, iterations=45, iterations=22]
+  pixels_unit logistic cross_fitted    TD%   0.0, FDP 0.000, AUC 0.819, partial AUC 0.647
+  pixels_unit logistic in_sample       TD%   0.0, FDP 0.000, AUC 0.835, partial AUC 0.655
+  pixels_unit logistic rank_avg        TD%  39.0, FDP 0.049, AUC 0.836, partial AUC 0.689
+    [35s; C=0.0001, C=0.0001, C=0.0001, C=0.0001, C=1e-05, C=0.0001]
+  pixels_unit knn cross_fitted         TD%   0.0, FDP 0.000, AUC 0.778, partial AUC 0.574
+  pixels_unit knn in_sample            TD%   0.0, FDP 0.000, AUC 0.796, partial AUC 0.574
+  pixels_unit knn rank_avg             TD%  23.0, FDP 0.042, AUC 0.817, partial AUC 0.666
+    [4s; k=800, k=800, k=800, k=800, k=800, k=800]
+  pixels_unit hgb cross_fitted         TD%  25.0, FDP 0.074, AUC 0.784, partial AUC 0.640
+  pixels_unit hgb in_sample            TD%   7.0, FDP 0.300, AUC 0.790, partial AUC 0.583
+  pixels_unit hgb rank_avg             TD%  43.0, FDP 0.085, AUC 0.819, partial AUC 0.712
+    [3s; iterations=59, iterations=30, iterations=54, iterations=62, iterations=59, iterations=57]
+  pixels_unit mlp cross_fitted         TD%   0.0, FDP 0.000, AUC 0.707, partial AUC 0.515
+  pixels_unit mlp in_sample            TD%   0.0, FDP 0.000, AUC 0.763, partial AUC 0.504
+  pixels_unit mlp rank_avg             TD%  22.0, FDP 0.154, AUC 0.790, partial AUC 0.617
+    [3s; iterations=65, iterations=72, iterations=24, iterations=22, iterations=22, iterations=32]
+PYTHONPATH=$E/pylib python -W ignore density_ratio.py --seeds 0 1 2 3 4 5 6 7  3079.08s user 467.61s system 455% cpu 12:58.13 total
