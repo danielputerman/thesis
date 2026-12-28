@@ -149,9 +149,10 @@ def check_hitting_time(reference_dir: str | None, seed: int, scores: np.ndarray)
     assert np.allclose(saved, scores, rtol=1e-4, atol=1e-6), F"Seed {seed}: ConvAE hitting time doesn't reproduce {path}"
 
 
-def summary(results: pd.DataFrame, reference_path: str | None, pixel_reference_path: str | None, n_neighbors: int) -> pd.DataFrame:
+def summary(results: pd.DataFrame, reference_path: str | None, pixel_reference_path: str | None, n_neighbors: int,
+            baseline: str = 'convae-hitting_time') -> pd.DataFrame:
     '''Per score: mean TD%, seeds with discoveries, mean FDR (realised FDP, 0 without discoveries), mean AUC and partial AUC (test
-    samples), and per-seed wins / ties / losses against ConvAE hitting time. Main's kNN, AdaDetect and supervised CNN are added from
+    samples), and per-seed wins / ties / losses against baseline (default: ConvAE hitting time). Main's kNN, AdaDetect and supervised CNN are added from
     reference_path (main's graph-results.csv), and unit-length and standardized pixel hitting time (at n_neighbors) from
     pixel_reference_path (run_unit_pixels.py's results.csv), when given.'''
     if reference_path is not None:
@@ -163,7 +164,7 @@ def summary(results: pd.DataFrame, reference_path: str | None, pixel_reference_p
         pixels = pixels[pixels['variant'].isin(['unit_pixels', 'standardized_pixels']) & (pixels['score'] == 'hitting_time')
                         & (pixels['k'] == n_neighbors) & pixels['seed'].isin(results['seed'])]
         results = pd.concat((results, pixels.assign(feature=pixels['variant'], classifier='hitting_time', variant='reference')))
-    hitting = results[results['method'] == 'convae-hitting_time'].set_index('seed')
+    hitting = results[results['method'] == baseline].set_index('seed')
     rows = []
     for (method, feature, classifier, variant), group in results.groupby(['method', 'feature', 'classifier', 'variant'], sort=False):
         group = group.set_index('seed')

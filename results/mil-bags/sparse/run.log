@@ -1,0 +1,309 @@
+Seed 0: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen mlp-n50-lse (pauc), mlp-n50-max (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5122, default 0.5128, chosen 0.5182 [12s]
+  dinov2: chosen linear-n5-max (pauc), mlp-n50-mean (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5122, default 0.5143, chosen 0.5200 [31s]
+  checked dinov2-hitting_time against 0-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 0-2x2-scores.csv
+  checked convae-hitting_time against 0-2x2-scores.csv
+  checked convae-logistic-in_sample against 0-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 0-scores.csv
+  checked convae-hitting_time against 0-scores.csv
+  checked convae-logistic-in_sample against 0-scores.csv
+  convae-hitting_time                          TD%  33.0, FDP 0.000, AUC 0.817, partial AUC 0.740
+  convae-logistic-in_sample                    TD%  39.0, FDP 0.093, AUC 0.848, partial AUC 0.678
+  convae-mil-headline                          TD%  27.0, FDP 0.156, AUC 0.823, partial AUC 0.654
+  convae-mil-headline_cross_fitted             TD%  38.0, FDP 0.136, AUC 0.799, partial AUC 0.677
+  convae-mil-selected                          TD%  34.0, FDP 0.000, AUC 0.793, partial AUC 0.711
+  convae-mil-selected_cross_fitted             TD%  37.0, FDP 0.000, AUC 0.801, partial AUC 0.724
+  convae-mil-selected_bag_loss                 TD%   0.0, FDP 0.000, AUC 0.690, partial AUC 0.509
+  convae-mil-headline-rank_avg                 TD%  41.0, FDP 0.024, AUC 0.829, partial AUC 0.723
+  convae-mil-selected-rank_avg                 TD%  34.0, FDP 0.000, AUC 0.817, partial AUC 0.725
+  dinov2-hitting_time                          TD%  36.0, FDP 0.027, AUC 0.777, partial AUC 0.705
+  dinov2-logistic-in_sample                    TD%  23.0, FDP 0.080, AUC 0.851, partial AUC 0.663
+  dinov2-mil-headline                          TD%  10.0, FDP 0.167, AUC 0.822, partial AUC 0.610
+  dinov2-mil-headline_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.836, partial AUC 0.622
+  dinov2-mil-selected                          TD%  35.0, FDP 0.167, AUC 0.829, partial AUC 0.672
+  dinov2-mil-selected_cross_fitted             TD%  43.0, FDP 0.140, AUC 0.837, partial AUC 0.691
+  dinov2-mil-selected_bag_loss                 TD%  27.0, FDP 0.036, AUC 0.839, partial AUC 0.678
+  dinov2-mil-headline-rank_avg                 TD%  47.0, FDP 0.096, AUC 0.818, partial AUC 0.728
+  dinov2-mil-selected-rank_avg                 TD%  39.0, FDP 0.049, AUC 0.820, partial AUC 0.737
+  [92s]
+Seed 1: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen mlp-n10-noisy_or (pauc), mlp-n50-max (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5198, default 0.5208, chosen 0.5234 [10s]
+  dinov2: chosen mlp-n50-mean (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5161, default 0.5133, chosen 0.5209 [23s]
+  checked dinov2-hitting_time against 1-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 1-2x2-scores.csv
+  checked convae-hitting_time against 1-2x2-scores.csv
+  checked convae-logistic-in_sample against 1-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 1-scores.csv
+  checked convae-hitting_time against 1-scores.csv
+  checked convae-logistic-in_sample against 1-scores.csv
+  convae-hitting_time                          TD%  53.0, FDP 0.131, AUC 0.858, partial AUC 0.742
+  convae-logistic-in_sample                    TD%  48.0, FDP 0.077, AUC 0.870, partial AUC 0.711
+  convae-mil-headline                          TD%  53.0, FDP 0.117, AUC 0.867, partial AUC 0.733
+  convae-mil-headline_cross_fitted             TD%  50.0, FDP 0.091, AUC 0.852, partial AUC 0.738
+  convae-mil-selected                          TD%  29.0, FDP 0.121, AUC 0.775, partial AUC 0.634
+  convae-mil-selected_cross_fitted             TD%  29.0, FDP 0.094, AUC 0.833, partial AUC 0.648
+  convae-mil-selected_bag_loss                 TD%   0.0, FDP 0.000, AUC 0.295, partial AUC 0.498
+  convae-mil-headline-rank_avg                 TD%  55.0, FDP 0.113, AUC 0.870, partial AUC 0.747
+  convae-mil-selected-rank_avg                 TD%  34.0, FDP 0.190, AUC 0.835, partial AUC 0.655
+  dinov2-hitting_time                          TD%  50.0, FDP 0.123, AUC 0.831, partial AUC 0.736
+  dinov2-logistic-in_sample                    TD%  40.0, FDP 0.091, AUC 0.901, partial AUC 0.690
+  dinov2-mil-headline                          TD%  31.0, FDP 0.031, AUC 0.908, partial AUC 0.706
+  dinov2-mil-headline_cross_fitted             TD%  30.0, FDP 0.032, AUC 0.895, partial AUC 0.709
+  dinov2-mil-selected                          TD%  47.0, FDP 0.000, AUC 0.907, partial AUC 0.751
+  dinov2-mil-selected_cross_fitted             TD%  48.0, FDP 0.094, AUC 0.896, partial AUC 0.746
+  dinov2-mil-selected_bag_loss                 TD%  54.0, FDP 0.129, AUC 0.899, partial AUC 0.740
+  dinov2-mil-headline-rank_avg                 TD%  45.0, FDP 0.043, AUC 0.887, partial AUC 0.741
+  dinov2-mil-selected-rank_avg                 TD%  49.0, FDP 0.020, AUC 0.883, partial AUC 0.746
+  [81s]
+Seed 2: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen mlp-n50-attention (pauc), mlp-n50-max (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5094, default 0.5090, chosen 0.5122 [7s]
+  dinov2: chosen linear-n50-max (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5089, default 0.5071, chosen 0.5145 [21s]
+  checked dinov2-hitting_time against 2-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 2-2x2-scores.csv
+  checked convae-hitting_time against 2-2x2-scores.csv
+  checked convae-logistic-in_sample against 2-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 2-scores.csv
+  checked convae-hitting_time against 2-scores.csv
+  checked convae-logistic-in_sample against 2-scores.csv
+  convae-hitting_time                          TD%  38.0, FDP 0.050, AUC 0.751, partial AUC 0.700
+  convae-logistic-in_sample                    TD%   0.0, FDP 0.000, AUC 0.781, partial AUC 0.648
+  convae-mil-headline                          TD%  10.0, FDP 0.000, AUC 0.732, partial AUC 0.687
+  convae-mil-headline_cross_fitted             TD%  39.0, FDP 0.071, AUC 0.722, partial AUC 0.688
+  convae-mil-selected                          TD%  37.0, FDP 0.075, AUC 0.807, partial AUC 0.708
+  convae-mil-selected_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.787, partial AUC 0.692
+  convae-mil-selected_bag_loss                 TD%   0.0, FDP 0.000, AUC 0.698, partial AUC 0.674
+  convae-mil-headline-rank_avg                 TD%  31.0, FDP 0.031, AUC 0.745, partial AUC 0.697
+  convae-mil-selected-rank_avg                 TD%  39.0, FDP 0.025, AUC 0.786, partial AUC 0.709
+  dinov2-hitting_time                          TD%  34.0, FDP 0.081, AUC 0.814, partial AUC 0.670
+  dinov2-logistic-in_sample                    TD%  14.0, FDP 0.000, AUC 0.854, partial AUC 0.627
+  dinov2-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.806, partial AUC 0.577
+  dinov2-mil-headline_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.810, partial AUC 0.620
+  dinov2-mil-selected                          TD%  20.0, FDP 0.048, AUC 0.681, partial AUC 0.677
+  dinov2-mil-selected_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.615, partial AUC 0.574
+  dinov2-mil-selected_bag_loss                 TD%  28.0, FDP 0.067, AUC 0.841, partial AUC 0.680
+  dinov2-mil-headline-rank_avg                 TD%  23.0, FDP 0.080, AUC 0.833, partial AUC 0.637
+  dinov2-mil-selected-rank_avg                 TD%  33.0, FDP 0.029, AUC 0.759, partial AUC 0.695
+  [77s]
+Seed 3: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen linear-n20-lse (pauc), mlp-n50-max (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5217, default 0.5167, chosen 0.5262 [6s]
+  dinov2: chosen mlp-n1-single (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5170, default 0.5123, chosen 0.5177 [23s]
+  checked dinov2-hitting_time against 3-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 3-2x2-scores.csv
+  checked convae-hitting_time against 3-2x2-scores.csv
+  checked convae-logistic-in_sample against 3-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 3-scores.csv
+  checked convae-hitting_time against 3-scores.csv
+  checked convae-logistic-in_sample against 3-scores.csv
+  convae-hitting_time                          TD%  61.0, FDP 0.153, AUC 0.888, partial AUC 0.733
+  convae-logistic-in_sample                    TD%  29.0, FDP 0.065, AUC 0.882, partial AUC 0.682
+  convae-mil-headline                          TD%  13.0, FDP 0.000, AUC 0.853, partial AUC 0.684
+  convae-mil-headline_cross_fitted             TD%  12.0, FDP 0.000, AUC 0.852, partial AUC 0.695
+  convae-mil-selected                          TD%  36.0, FDP 0.100, AUC 0.874, partial AUC 0.688
+  convae-mil-selected_cross_fitted             TD%  29.0, FDP 0.094, AUC 0.876, partial AUC 0.687
+  convae-mil-selected_bag_loss                 TD%  39.0, FDP 0.049, AUC 0.803, partial AUC 0.698
+  convae-mil-headline-rank_avg                 TD%  45.0, FDP 0.118, AUC 0.885, partial AUC 0.707
+  convae-mil-selected-rank_avg                 TD%  42.0, FDP 0.087, AUC 0.893, partial AUC 0.707
+  dinov2-hitting_time                          TD%  54.0, FDP 0.115, AUC 0.862, partial AUC 0.743
+  dinov2-logistic-in_sample                    TD%  51.0, FDP 0.056, AUC 0.920, partial AUC 0.749
+  dinov2-mil-headline                          TD%  50.0, FDP 0.180, AUC 0.896, partial AUC 0.712
+  dinov2-mil-headline_cross_fitted             TD%  37.0, FDP 0.075, AUC 0.875, partial AUC 0.689
+  dinov2-mil-selected                          TD%  10.0, FDP 0.091, AUC 0.827, partial AUC 0.600
+  dinov2-mil-selected_cross_fitted             TD%  24.0, FDP 0.273, AUC 0.808, partial AUC 0.594
+  dinov2-mil-selected_bag_loss                 TD%  38.0, FDP 0.050, AUC 0.888, partial AUC 0.739
+  dinov2-mil-headline-rank_avg                 TD%  59.0, FDP 0.181, AUC 0.899, partial AUC 0.746
+  dinov2-mil-selected-rank_avg                 TD%  38.0, FDP 0.050, AUC 0.865, partial AUC 0.705
+  [76s]
+Seed 4: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen linear-n50-max (pauc), mlp-n50-max (bag loss); logistic C=0.01; held-out membership pAUC logistic 0.5205, default 0.5224, chosen 0.5289 [6s]
+  dinov2: chosen mlp-n50-attention (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5206, default 0.5251, chosen 0.5265 [21s]
+  checked dinov2-hitting_time against 4-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 4-2x2-scores.csv
+  checked convae-hitting_time against 4-2x2-scores.csv
+  checked convae-logistic-in_sample against 4-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 4-scores.csv
+  checked convae-hitting_time against 4-scores.csv
+  checked convae-logistic-in_sample against 4-scores.csv
+  convae-hitting_time                          TD%  44.0, FDP 0.120, AUC 0.845, partial AUC 0.719
+  convae-logistic-in_sample                    TD%   0.0, FDP 0.000, AUC 0.876, partial AUC 0.696
+  convae-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.864, partial AUC 0.670
+  convae-mil-headline_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.855, partial AUC 0.691
+  convae-mil-selected                          TD%   0.0, FDP 0.000, AUC 0.305, partial AUC 0.497
+  convae-mil-selected_cross_fitted             TD%  25.0, FDP 0.038, AUC 0.781, partial AUC 0.671
+  convae-mil-selected_bag_loss                 TD%  11.0, FDP 0.000, AUC 0.763, partial AUC 0.674
+  convae-mil-headline-rank_avg                 TD%  11.0, FDP 0.000, AUC 0.856, partial AUC 0.713
+  convae-mil-selected-rank_avg                 TD%   0.0, FDP 0.000, AUC 0.618, partial AUC 0.505
+  dinov2-hitting_time                          TD%  48.0, FDP 0.040, AUC 0.844, partial AUC 0.752
+  dinov2-logistic-in_sample                    TD%  24.0, FDP 0.000, AUC 0.881, partial AUC 0.753
+  dinov2-mil-headline                          TD%  35.0, FDP 0.125, AUC 0.887, partial AUC 0.676
+  dinov2-mil-headline_cross_fitted             TD%  23.0, FDP 0.080, AUC 0.876, partial AUC 0.675
+  dinov2-mil-selected                          TD%  56.0, FDP 0.082, AUC 0.881, partial AUC 0.778
+  dinov2-mil-selected_cross_fitted             TD%  50.0, FDP 0.020, AUC 0.871, partial AUC 0.782
+  dinov2-mil-selected_bag_loss                 TD%  49.0, FDP 0.020, AUC 0.892, partial AUC 0.790
+  dinov2-mil-headline-rank_avg                 TD%  45.0, FDP 0.022, AUC 0.879, partial AUC 0.787
+  dinov2-mil-selected-rank_avg                 TD%  44.0, FDP 0.043, AUC 0.868, partial AUC 0.788
+  [72s]
+Seed 5: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen mlp-n20-max (pauc), mlp-n50-lse (bag loss); logistic C=0.01; held-out membership pAUC logistic 0.5106, default 0.5166, chosen 0.5204 [8s]
+  dinov2: chosen mlp-n50-lse (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5036, default 0.5158, chosen 0.5207 [23s]
+  checked dinov2-hitting_time against 5-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 5-2x2-scores.csv
+  checked convae-hitting_time against 5-2x2-scores.csv
+  checked convae-logistic-in_sample against 5-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 5-scores.csv
+  checked convae-hitting_time against 5-scores.csv
+  checked convae-logistic-in_sample against 5-scores.csv
+  convae-hitting_time                          TD%  37.0, FDP 0.075, AUC 0.855, partial AUC 0.724
+  convae-logistic-in_sample                    TD%  37.0, FDP 0.075, AUC 0.827, partial AUC 0.705
+  convae-mil-headline                          TD%  31.0, FDP 0.000, AUC 0.826, partial AUC 0.696
+  convae-mil-headline_cross_fitted             TD%  37.0, FDP 0.075, AUC 0.833, partial AUC 0.704
+  convae-mil-selected                          TD%  37.0, FDP 0.075, AUC 0.792, partial AUC 0.705
+  convae-mil-selected_cross_fitted             TD%  20.0, FDP 0.000, AUC 0.764, partial AUC 0.649
+  convae-mil-selected_bag_loss                 TD%  24.0, FDP 0.000, AUC 0.846, partial AUC 0.715
+  convae-mil-headline-rank_avg                 TD%  39.0, FDP 0.049, AUC 0.855, partial AUC 0.742
+  convae-mil-selected-rank_avg                 TD%  39.0, FDP 0.071, AUC 0.836, partial AUC 0.727
+  dinov2-hitting_time                          TD%  27.0, FDP 0.000, AUC 0.835, partial AUC 0.728
+  dinov2-logistic-in_sample                    TD%  41.0, FDP 0.024, AUC 0.875, partial AUC 0.727
+  dinov2-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.856, partial AUC 0.640
+  dinov2-mil-headline_cross_fitted             TD%  16.0, FDP 0.000, AUC 0.858, partial AUC 0.655
+  dinov2-mil-selected                          TD%  27.0, FDP 0.129, AUC 0.842, partial AUC 0.632
+  dinov2-mil-selected_cross_fitted             TD%  39.0, FDP 0.071, AUC 0.843, partial AUC 0.701
+  dinov2-mil-selected_bag_loss                 TD%  53.0, FDP 0.117, AUC 0.861, partial AUC 0.740
+  dinov2-mil-headline-rank_avg                 TD%  49.0, FDP 0.109, AUC 0.875, partial AUC 0.738
+  dinov2-mil-selected-rank_avg                 TD%  47.0, FDP 0.060, AUC 0.863, partial AUC 0.741
+  [79s]
+Seed 6: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen linear-n20-lse (pauc), linear-n50-attention (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5267, default 0.5304, chosen 0.5329 [6s]
+  dinov2: chosen linear-n5-max (pauc), mlp-n50-noisy_or (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5105, default 0.5162, chosen 0.5239 [20s]
+  checked dinov2-hitting_time against 6-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 6-2x2-scores.csv
+  checked convae-hitting_time against 6-2x2-scores.csv
+  checked convae-logistic-in_sample against 6-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 6-scores.csv
+  checked convae-hitting_time against 6-scores.csv
+  checked convae-logistic-in_sample against 6-scores.csv
+  convae-hitting_time                          TD%  59.0, FDP 0.157, AUC 0.879, partial AUC 0.741
+  convae-logistic-in_sample                    TD%  17.0, FDP 0.000, AUC 0.885, partial AUC 0.687
+  convae-mil-headline                          TD%  37.0, FDP 0.051, AUC 0.852, partial AUC 0.704
+  convae-mil-headline_cross_fitted             TD%  41.0, FDP 0.068, AUC 0.851, partial AUC 0.718
+  convae-mil-selected                          TD%  38.0, FDP 0.050, AUC 0.875, partial AUC 0.725
+  convae-mil-selected_cross_fitted             TD%  40.0, FDP 0.091, AUC 0.871, partial AUC 0.694
+  convae-mil-selected_bag_loss                 TD%   0.0, FDP 0.000, AUC 0.891, partial AUC 0.552
+  convae-mil-headline-rank_avg                 TD%  49.0, FDP 0.109, AUC 0.872, partial AUC 0.738
+  convae-mil-selected-rank_avg                 TD%  55.0, FDP 0.127, AUC 0.885, partial AUC 0.737
+  dinov2-hitting_time                          TD%  49.0, FDP 0.075, AUC 0.808, partial AUC 0.731
+  dinov2-logistic-in_sample                    TD%  36.0, FDP 0.027, AUC 0.921, partial AUC 0.747
+  dinov2-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.896, partial AUC 0.637
+  dinov2-mil-headline_cross_fitted             TD%  33.0, FDP 0.267, AUC 0.884, partial AUC 0.605
+  dinov2-mil-selected                          TD%  20.0, FDP 0.000, AUC 0.889, partial AUC 0.737
+  dinov2-mil-selected_cross_fitted             TD%  36.0, FDP 0.143, AUC 0.887, partial AUC 0.679
+  dinov2-mil-selected_bag_loss                 TD%  43.0, FDP 0.065, AUC 0.894, partial AUC 0.730
+  dinov2-mil-headline-rank_avg                 TD%  40.0, FDP 0.048, AUC 0.873, partial AUC 0.717
+  dinov2-mil-selected-rank_avg                 TD%  51.0, FDP 0.073, AUC 0.867, partial AUC 0.753
+  [73s]
+Seed 7: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen linear-n10-mean (pauc), mlp-n50-mean (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5174, default 0.5180, chosen 0.5204 [6s]
+  dinov2: chosen mlp-n5-mean (pauc), linear-n50-lse (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5176, default 0.5163, chosen 0.5217 [21s]
+  checked dinov2-hitting_time against 7-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 7-2x2-scores.csv
+  checked convae-hitting_time against 7-2x2-scores.csv
+  checked convae-logistic-in_sample against 7-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 7-scores.csv
+  checked convae-hitting_time against 7-scores.csv
+  checked convae-logistic-in_sample against 7-scores.csv
+  convae-hitting_time                          TD%  43.0, FDP 0.085, AUC 0.832, partial AUC 0.716
+  convae-logistic-in_sample                    TD%  20.0, FDP 0.091, AUC 0.883, partial AUC 0.628
+  convae-mil-headline                          TD%  29.0, FDP 0.121, AUC 0.857, partial AUC 0.643
+  convae-mil-headline_cross_fitted             TD%  36.0, FDP 0.100, AUC 0.851, partial AUC 0.680
+  convae-mil-selected                          TD%  18.0, FDP 0.143, AUC 0.875, partial AUC 0.608
+  convae-mil-selected_cross_fitted             TD%  33.0, FDP 0.195, AUC 0.866, partial AUC 0.648
+  convae-mil-selected_bag_loss                 TD%  27.0, FDP 0.100, AUC 0.880, partial AUC 0.652
+  convae-mil-headline-rank_avg                 TD%  44.0, FDP 0.120, AUC 0.859, partial AUC 0.710
+  convae-mil-selected-rank_avg                 TD%  35.0, FDP 0.125, AUC 0.869, partial AUC 0.682
+  dinov2-hitting_time                          TD%  46.0, FDP 0.115, AUC 0.828, partial AUC 0.720
+  dinov2-logistic-in_sample                    TD%  46.0, FDP 0.080, AUC 0.903, partial AUC 0.727
+  dinov2-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.849, partial AUC 0.636
+  dinov2-mil-headline_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.864, partial AUC 0.655
+  dinov2-mil-selected                          TD%  30.0, FDP 0.091, AUC 0.845, partial AUC 0.652
+  dinov2-mil-selected_cross_fitted             TD%  25.0, FDP 0.000, AUC 0.808, partial AUC 0.666
+  dinov2-mil-selected_bag_loss                 TD%  53.0, FDP 0.054, AUC 0.851, partial AUC 0.757
+  dinov2-mil-headline-rank_avg                 TD%  40.0, FDP 0.091, AUC 0.856, partial AUC 0.704
+  dinov2-mil-selected-rank_avg                 TD%  42.0, FDP 0.045, AUC 0.852, partial AUC 0.720
+  [73s]
+Seed 8: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen linear-n50-lse (pauc), mlp-n50-lse (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5206, default 0.5158, chosen 0.5250 [7s]
+  dinov2: chosen linear-n50-max (pauc), linear-n50-lse (bag loss); logistic C=0.0001; held-out membership pAUC logistic 0.5258, default 0.5221, chosen 0.5269 [24s]
+  checked dinov2-hitting_time against 8-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 8-2x2-scores.csv
+  checked convae-hitting_time against 8-2x2-scores.csv
+  checked convae-logistic-in_sample against 8-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 8-scores.csv
+  checked convae-hitting_time against 8-scores.csv
+  checked convae-logistic-in_sample against 8-scores.csv
+  convae-hitting_time                          TD%  46.0, FDP 0.080, AUC 0.825, partial AUC 0.718
+  convae-logistic-in_sample                    TD%  20.0, FDP 0.091, AUC 0.867, partial AUC 0.635
+  convae-mil-headline                          TD%  40.0, FDP 0.091, AUC 0.847, partial AUC 0.706
+  convae-mil-headline_cross_fitted             TD%  36.0, FDP 0.077, AUC 0.836, partial AUC 0.711
+  convae-mil-selected                          TD%  35.0, FDP 0.054, AUC 0.864, partial AUC 0.693
+  convae-mil-selected_cross_fitted             TD%  18.0, FDP 0.100, AUC 0.851, partial AUC 0.658
+  convae-mil-selected_bag_loss                 TD%  39.0, FDP 0.093, AUC 0.837, partial AUC 0.707
+  convae-mil-headline-rank_avg                 TD%  47.0, FDP 0.078, AUC 0.843, partial AUC 0.726
+  convae-mil-selected-rank_avg                 TD%  46.0, FDP 0.098, AUC 0.852, partial AUC 0.710
+  dinov2-hitting_time                          TD%  43.0, FDP 0.023, AUC 0.866, partial AUC 0.735
+  dinov2-logistic-in_sample                    TD%  43.0, FDP 0.122, AUC 0.898, partial AUC 0.713
+  dinov2-mil-headline                          TD%  30.0, FDP 0.118, AUC 0.889, partial AUC 0.652
+  dinov2-mil-headline_cross_fitted             TD%  11.0, FDP 0.000, AUC 0.882, partial AUC 0.686
+  dinov2-mil-selected                          TD%  48.0, FDP 0.172, AUC 0.855, partial AUC 0.717
+  dinov2-mil-selected_cross_fitted             TD%  24.0, FDP 0.077, AUC 0.745, partial AUC 0.632
+  dinov2-mil-selected_bag_loss                 TD%  40.0, FDP 0.048, AUC 0.878, partial AUC 0.750
+  dinov2-mil-headline-rank_avg                 TD%  46.0, FDP 0.080, AUC 0.895, partial AUC 0.738
+  dinov2-mil-selected-rank_avg                 TD%  49.0, FDP 0.039, AUC 0.878, partial AUC 0.755
+  [77s]
+Seed 9: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  convae: chosen mlp-n50-mean (pauc), linear-n50-lse (bag loss); logistic C=0.001; held-out membership pAUC logistic 0.5208, default 0.5164, chosen 0.5209 [6s]
+  dinov2: chosen mlp-n20-noisy_or (pauc), mlp-n50-noisy_or (bag loss); logistic C=1e-06; held-out membership pAUC logistic 0.5067, default 0.5161, chosen 0.5209 [20s]
+  checked dinov2-hitting_time against 9-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 9-2x2-scores.csv
+  checked convae-hitting_time against 9-2x2-scores.csv
+  checked convae-logistic-in_sample against 9-2x2-scores.csv
+  checked dinov2-logistic-in_sample against 9-scores.csv
+  checked convae-hitting_time against 9-scores.csv
+  checked convae-logistic-in_sample against 9-scores.csv
+  convae-hitting_time                          TD%  51.0, FDP 0.150, AUC 0.820, partial AUC 0.731
+  convae-logistic-in_sample                    TD%  23.0, FDP 0.115, AUC 0.855, partial AUC 0.642
+  convae-mil-headline                          TD%  42.0, FDP 0.106, AUC 0.806, partial AUC 0.697
+  convae-mil-headline_cross_fitted             TD%  42.0, FDP 0.125, AUC 0.814, partial AUC 0.700
+  convae-mil-selected                          TD%  23.0, FDP 0.148, AUC 0.866, partial AUC 0.647
+  convae-mil-selected_cross_fitted             TD%  20.0, FDP 0.091, AUC 0.875, partial AUC 0.637
+  convae-mil-selected_bag_loss                 TD%  38.0, FDP 0.156, AUC 0.842, partial AUC 0.665
+  convae-mil-headline-rank_avg                 TD%  47.0, FDP 0.113, AUC 0.824, partial AUC 0.720
+  convae-mil-selected-rank_avg                 TD%  48.0, FDP 0.111, AUC 0.856, partial AUC 0.701
+  dinov2-hitting_time                          TD%  40.0, FDP 0.070, AUC 0.783, partial AUC 0.710
+  dinov2-logistic-in_sample                    TD%  28.0, FDP 0.034, AUC 0.878, partial AUC 0.700
+  dinov2-mil-headline                          TD%   0.0, FDP 0.000, AUC 0.880, partial AUC 0.571
+  dinov2-mil-headline_cross_fitted             TD%   0.0, FDP 0.000, AUC 0.864, partial AUC 0.639
+  dinov2-mil-selected                          TD%  11.0, FDP 0.000, AUC 0.863, partial AUC 0.616
+  dinov2-mil-selected_cross_fitted             TD%  33.0, FDP 0.250, AUC 0.872, partial AUC 0.645
+  dinov2-mil-selected_bag_loss                 TD%  45.0, FDP 0.118, AUC 0.872, partial AUC 0.701
+  dinov2-mil-headline-rank_avg                 TD%  49.0, FDP 0.093, AUC 0.857, partial AUC 0.741
+  dinov2-mil-selected-rank_avg                 TD%  51.0, FDP 0.121, AUC 0.849, partial AUC 0.737
+  [72s]
+                          method feature               variant  mean_td  seeds_with_discoveries  mean_fdr   auc  partial_auc_fdr td_vs_convae_ht pauc_vs_convae_ht td_vs_dinov2_ht pauc_vs_dinov2_ht
+             convae-hitting_time  convae             reference   46.500                      10     0.100 0.837            0.727          0/10/0               0/0           7/0/3               5/5
+       convae-logistic-in_sample  convae             reference   23.300                       8     0.061 0.857            0.671           1/1/8              0/10           2/0/8              0/10
+             convae-mil-headline  convae              headline   28.200                       9     0.064 0.833            0.687           0/1/9              0/10           3/0/7               1/9
+convae-mil-headline_cross_fitted  convae headline_cross_fitted   33.100                       9     0.074 0.826            0.700           2/1/7              0/10           4/1/5               2/8
+             convae-mil-selected  convae              selected   28.700                       9     0.077 0.782            0.662           1/1/8               1/9           2/0/8               2/8
+convae-mil-selected_cross_fitted  convae selected_cross_fitted   25.100                       9     0.070 0.831            0.671           1/0/9              0/10           1/0/9               2/8
+    convae-mil-selected_bag_loss  convae     selected_bag_loss   17.800                       6     0.040 0.754            0.634          0/0/10              0/10          0/0/10               1/9
+    convae-mil-headline-rank_avg  convae     headline_rank_avg   40.900                      10     0.076 0.844            0.722           5/0/5               3/7           5/1/4               6/4
+    convae-mil-selected-rank_avg  convae     selected_rank_avg   37.200                       9     0.083 0.825            0.686           3/1/6               2/8           5/0/5               3/7
+             dinov2-hitting_time  dinov2             reference   42.700                      10     0.067 0.825            0.723           3/0/7               5/5          0/10/0               0/0
+       dinov2-logistic-in_sample  dinov2             reference   34.600                      10     0.051 0.888            0.710           2/0/8               5/5           1/2/7               4/6
+             dinov2-mil-headline  dinov2              headline   15.600                       5     0.062 0.869            0.642          0/0/10              0/10          0/0/10              0/10
+dinov2-mil-headline_cross_fitted  dinov2 headline_cross_fitted   15.000                       6     0.045 0.864            0.655          0/0/10              0/10          0/0/10              0/10
+             dinov2-mil-selected  dinov2              selected   30.400                      10     0.078 0.842            0.683           3/0/7               2/8           2/1/7               4/6
+dinov2-mil-selected_cross_fitted  dinov2 selected_cross_fitted   32.200                       9     0.107 0.818            0.671           3/0/7               2/8           3/0/7               2/8
+    dinov2-mil-selected_bag_loss  dinov2     selected_bag_loss   43.000                      10     0.070 0.872            0.730           4/0/6               5/5           5/0/5               6/4
+    dinov2-mil-headline-rank_avg  dinov2     headline_rank_avg   44.300                      10     0.084 0.867            0.728           3/1/6               5/5           5/0/5               7/3
+    dinov2-mil-selected-rank_avg  dinov2     selected_rank_avg   44.300                      10     0.053 0.850            0.737           3/2/5               7/3           5/0/5               9/1
