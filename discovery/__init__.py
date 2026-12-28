@@ -12,4 +12,5 @@ Modules:
     knockoffs  - knockoff counting and discovery rates
     graph      - graph scores over a latent space (hitting time, Fiedler vector, label spreading)
     experiment - a single discovery run (run_discovery) and the results CSV format
+    null_probes - extra known nulls inside H1, to find and remove null variation the scores mistake for novelty
 '''
