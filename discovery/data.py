@@ -5,7 +5,7 @@ NOTE: several functions here draw from the global torch RNG (SubsetRandomSampler
 Changing the order of calls changes the samples, and breaks reproducibility of earlier results.
 '''
 import math
-from typing import Any, Callable
+from typing import Any, Callable, TypedDict
 
 import torch
 import torch.utils.data as Data
@@ -70,16 +70,21 @@ def display_and_save_images(images_set: Dataset[Sample], n: int = 4, label: str 
     plt.close(fig)
 
 
-## Generator VAE data (MNIST 4s vs 9s)
+## Generator VAE data (generated data only; originally MNIST 4s vs 9s)
 
-class_map: dict[str, int] = {"null": 4, "positive": 9}
+class_map: dict[str, int] = {"null": 4, "positive": 9} # The original generator's classes (MNIST 4s vs 9s), the defaults below
 
-def get_loader_for_vae(dataset: datasets.MNIST, class_to_load: str | None = None, batch_size: int = 1,
-                       num_samples: int | None = None) -> DataLoader[Sample]:
+def get_loader_for_vae(dataset: Any, class_to_load: str | None = None, batch_size: int = 1, num_samples: int | None = None,
+                       null_class: int = class_map["null"], positive_class: int = class_map["positive"]) -> DataLoader[Sample]:
+    '''
+    A loader over the null and positive class samples of dataset (class_to_load None), or of one of them ('null' / 'positive'),
+    in random order. The targets keep the dataset's original labels.
+    '''
+    classes = {"null": null_class, "positive": positive_class}
     if class_to_load is None:
-        samples_index = torch.logical_or(dataset.targets == class_map["null"] ,dataset.targets == class_map["positive"]).nonzero().reshape(-1)
+        samples_index = torch.logical_or(dataset.targets == null_class, dataset.targets == positive_class).nonzero().reshape(-1)
     else:
-        samples_index = (dataset.targets == class_map[class_to_load]).nonzero().reshape(-1)
+        samples_index = (dataset.targets == classes[class_to_load]).nonzero().reshape(-1)
     if num_samples is not None:
         samples_index = samples_index[:num_samples]
     return DataLoader(dataset,batch_size=batch_size, shuffle=False, sampler=SubsetRandomSampler(samples_index), drop_last=True) # type: ignore[arg-type] # a tensor of indices works too
@@ -185,6 +190,49 @@ def get_datasets_for_discovery(experiment_type: int, add_noise: bool = False, da
     test_set = SimpleDataSet(test_subset_data, test_subset_targets)
 
     return training_set, test_set, benchmark_set, None, None, None, positive_size
+
+
+class DiscoverySetSizes(TypedDict):
+    '''How many nulls / positives each set has (see get_discovery_set_sizes).'''
+    training_size: int # nulls only
+    benchmark_null_size: int
+    benchmark_positive_size: int
+    test_null_size: int
+    test_positive_size: int
+
+
+def get_discovery_set_sizes(experiment_type: int, dataset_name: str = 'mnist', null_class: int = 4, positive_class: int = 9,
+                            max_training_size: int | None = None, max_test_size: int | None = None,
+                            max_test_positives: int | None = None) -> DiscoverySetSizes:
+    '''
+    The set sizes get_datasets_for_discovery builds for these options, out of the dataset's class counts, so generated data can mirror
+    a real setting. Every size is fixed by the options, except the test set's mix of nulls and positives under max_test_size, which on
+    real data is a random subset of the test samples. It is drawn the same way here (a random permutation of the candidates' labels,
+    with the global torch RNG), so it varies between seeds like the real one.
+    '''
+    BENCHMARK_TRAINING_SIZE = 1000 # As in get_datasets_for_discovery
+
+    training_targets = DISCOVERY_DATASETS[dataset_name](root=common.DATA_ROOT, download=True, train=True).targets
+    test_targets = DISCOVERY_DATASETS[dataset_name](root=common.DATA_ROOT, download=True, train=False).targets
+    training_nulls = int((training_targets == null_class).sum())
+    training_size = training_nulls - BENCHMARK_TRAINING_SIZE
+    if max_training_size is not None:
+        training_size = min(training_size, max_training_size)
+
+    test_nulls = int((test_targets == null_class).sum()) if experiment_type == 2 else 0
+    if experiment_type not in (1, 2):
+        raise NotImplementedError("Only 1,2 experiment types are supported")
+    test_positives = int((test_targets == positive_class).sum())
+    if max_test_size is not None and max_test_size < test_nulls + test_positives:
+        is_positive = torch.cat((torch.zeros(test_nulls, dtype=torch.bool), torch.ones(test_positives, dtype=torch.bool)))
+        kept = is_positive[torch.randperm(len(is_positive))[:max_test_size]]
+        test_positives, test_nulls = int(kept.sum()), int((~kept).sum())
+    if max_test_positives is not None:
+        test_positives = min(test_positives, max_test_positives)
+
+    return DiscoverySetSizes(training_size=training_size, benchmark_null_size=min(BENCHMARK_TRAINING_SIZE, training_nulls),
+                             benchmark_positive_size=int((training_targets == positive_class).sum()),
+                             test_null_size=test_nulls, test_positive_size=test_positives)
 
 
 ## AdaDetect H0/H1 split

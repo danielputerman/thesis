@@ -29,7 +29,9 @@ from discovery.analysis import get_mean_roc, get_runs_auc
 METHOD_STYLES: dict[str, dict[str, Any]] = {'VAE Detect': dict(color='#2a78d6', linestyle='-', label='VAE Detect (ConvAE)'),
                  'VAE Detect (hitting time)': dict(color='#eda100', linestyle='-.', label='VAE Detect (hitting time)'),
                  'AdaDetect': dict(color='#eb6834', linestyle='--', label='AdaDetect'),
-                 'Supervised CNN': dict(color='#1baf7a', linestyle=':', label='Supervised CNN (reference)')}
+                 'Supervised CNN': dict(color='#1baf7a', linestyle=':', label='Supervised CNN (reference)'),
+                 # Generated data only
+                 'Likelihood-ratio oracle': dict(color='#e87ba4', linestyle=(0, (6, 2)), label='Likelihood-ratio oracle')}
 SETTING_NAMES: dict[str, str] = {'convae-sparse': 'Sparse: 3000 nulls / test 1000 nulls + 100 positives',
                  'convae-medium': 'Medium: 1000 nulls / test 500 (~250 positives)',
                  'convae-full': 'Full: 5000 nulls / test 2000 (1000 positives)'}

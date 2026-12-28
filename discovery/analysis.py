@@ -16,6 +16,8 @@ from sklearn.metrics import roc_auc_score, roc_curve
 # 'VAE Detect' is the kNN score (the only VAE Detect score of the runs in results/convae-*), kept under that name for them
 SCORE_FILES: dict[str, str] = {'adadetect': 'AdaDetect', 'supervised-cnn': 'Supervised CNN', 'vae-detect-knn': 'VAE Detect',
                                'vae-detect-hitting-time': 'VAE Detect (hitting time)',
+                               # Generated data only: the exact log likelihood ratio of the generating latent normals
+                               'benchmark-lr': 'Likelihood-ratio oracle',
                                # Graph scores over VAE Detect's latent space (see run_graph_scores.py)
                                'graph-hitting-time': 'Graph hitting_time', 'graph-fiedler': 'Graph fiedler',
                                'graph-label-spreading': 'Graph label_spreading'}

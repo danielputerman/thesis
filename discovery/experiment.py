@@ -3,17 +3,17 @@ A single discovery run (run_discovery), and the results CSV / model checkpoint i
 '''
 import random
 import sys
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 import numpy as np
 import pandas as pd
 import torch
+from matplotlib import pyplot as plt
 from sklearn.neighbors import KNeighborsClassifier
-from torch.distributions.multivariate_normal import MultivariateNormal
 from torch.utils.data import DataLoader
 
 from . import common
-from .data import ConcatDataset, display_and_save_images, get_datasets_for_discovery, get_synthetic_h0_h1
+from .data import ConcatDataset, SimpleDataSet, display_and_save_images, get_datasets_for_discovery, get_discovery_set_sizes, get_synthetic_h0_h1
 from .graph import graph_scores
 from .knockoffs import KnockoffResults, calc_discovery_rates, count_knockoffs, perform_knockoffs
 from .models import ConvAE, LatentKNNScoreModel, LikelihoodRatioModel, VAEFC
@@ -28,10 +28,14 @@ DiscoveryResults = dict[str, Any]
 # the share of H1 samples among the nearest codes (kNN classifier). Both use the same number of neighbours.
 VAE_DETECT_SCORES = ('hitting_time', 'knn')
 
+# Generated data's set sizes: those of the real setting the data options give (default), or the original random ones (see run_discovery)
+GENERATED_SET_SIZES = ('real', 'legacy')
+
 
 def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_id: str, alpha: float = 0.1, use_generative: bool = True,
                   knn_neighbors: int = 50, data_config: dict[str, Any] | None = None, latent_model: str = 'conv_ae',
-                  latent_dim: int = 32, supervised_batch_size: int = 32, vae_detect_score: str = 'hitting_time') -> DiscoveryResults:
+                  latent_dim: int = 32, supervised_batch_size: int = 32, vae_detect_score: str = 'hitting_time',
+                  generated_set_sizes: str = 'real', generator_covariance: str = 'shared') -> DiscoveryResults:
     '''
     Runs a single discovery experiment: trains AdaDetect, the supervised CNN and VAE Detect, and performs knockoff counting with each.
     Score CSVs, sample images and codes are saved to the current directory, prefixed with experiment_id.
@@ -39,7 +43,15 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     IMPORTANT: The order of the steps below determines which random numbers each step gets. Reordering them changes the results.
 
     Parameters:
-        data_config: kwargs for get_datasets_for_discovery (real data only, i.e. use_generative=False).
+        use_generative: Run on generated (simulated) images instead of real ones: a generator VAE is trained on data_config's dataset
+                        and classes, new codes are sampled from its null / positive latent normals and decoded into images, and every
+                        method runs on those images. Since each sample's code is known, the exact log likelihood ratio of the generating
+                        normals is the oracle score ("Benchmark LR"), the best any method can do.
+        data_config: kwargs for get_datasets_for_discovery: the dataset, classes and set sizes. With use_generative, the generator is
+                     trained on its dataset and classes (MNIST 4s vs 9s if not given), and generated_set_sizes says how big the sets are.
+        generated_set_sizes: Generated data only. 'real' (default): the sizes data_config's options give on real data (see
+                             data.get_discovery_set_sizes), so a generated run mirrors a real setting. 'legacy': the original random sizes.
+        generator_covariance: Generated data only (see vae.GENERATOR_COVARIANCES): 'shared' (default, the original) or 'per_class'.
         latent_model: VAE Detect's latent space - 'conv_ae' (convolutional autoencoder, latent_dim codes) or 'vae_fc'
                       (the fully connected VAE, LATENT_DIM codes; latent_dim is ignored).
         supervised_batch_size: Batch size of the supervised CNN benchmark. The Fashion-MNIST results in results/convae-* used 1,
@@ -49,7 +61,8 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
                           when chosen; the results' "VAE Detect" columns are the chosen score's.
     '''
 
-    assert not use_generative or common.IMAGE_SIZE == 28, "Generated (simulated) data is 28x28 MNIST only"
+    assert not use_generative or common.IMAGE_SIZE == 28, "Generated (simulated) data is 28x28 only"
+    assert generated_set_sizes in GENERATED_SET_SIZES, F"Unknown generated set sizes: {generated_set_sizes}"
     assert vae_detect_score in VAE_DETECT_SCORES, F"Unknown VAE Detect score: {vae_detect_score}"
 
     # Reproducability :-)
@@ -57,10 +70,13 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     np.random.seed(seed)
     random.seed(seed)
 
-    # Create an image generating VAE based on MNIST data, and respective multivariate normals for VAE codes.
+    # Create an image generating VAE trained on the dataset's null and positive classes, and respective multivariate normals for VAE codes.
+    config = data_config or {}
     if use_generative:
-        generator_vae, generator_vae_optimizer, generator_vae_num_epochs, null_mean, positive_mean, vcov = get_trained_vae_and_stats(F"{experiment_id}-generator-vae")
-        generator_null_mv, generator_positive_mv = MultivariateNormal(null_mean, vcov), MultivariateNormal(positive_mean, vcov)
+        generator_data = dict(dataset_name=config.get('dataset_name', 'mnist'), null_class=config.get('null_class', 4),
+                              positive_class=config.get('positive_class', 9))
+        generator_vae, generator_vae_optimizer, generator_vae_num_epochs, generator_null_mv, generator_positive_mv = get_trained_vae_and_stats(
+            F"{experiment_id}-generator-vae", covariance=generator_covariance, **generator_data)
     else:
         generator_vae, generator_vae_optimizer, generator_vae_num_epochs = None, None, -1
 
@@ -70,14 +86,16 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
     supervised_training_codes: torch.Tensor | None
     if use_generative:
         assert generator_vae is not None
-        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_generated_datasets_from_vae(generator_vae, generator_null_mv, generator_positive_mv)
+        set_sizes = get_discovery_set_sizes(experiment_type, **config) if generated_set_sizes == 'real' else None
+        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_generated_datasets_from_vae(generator_vae, generator_null_mv, generator_positive_mv, set_sizes)
+        save_class_samples(test_set, F"{experiment_id}-generated-classes-sample")
         # Reproducability :-)
         np.savetxt(F"{experiment_id}-training-codes.csv", training_codes.numpy(), delimiter=',', fmt="%f")
         np.savetxt(F"{experiment_id}-test-codes.csv", test_codes.numpy(), delimiter=',', fmt="%f")
         np.savetxt(F"{experiment_id}-supervised-codes.csv", supervised_training_codes.numpy(), delimiter=',', fmt="%f")
     else:
         # Even though codes are not generated, we keep the variables, as they're tested for "None" later.
-        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_datasets_for_discovery(experiment_type, **(data_config or {}))
+        training_set, test_set, supervised_training_set, training_codes, test_codes, supervised_training_codes, test_positive_size = get_datasets_for_discovery(experiment_type, **config)
 
     # Some images for sample
     filename_prefix = F"{experiment_id}-generated" if use_generative else F"{experiment_id}"
@@ -187,6 +205,22 @@ def run_discovery(seed: int, batch_size: int, experiment_type: int, experiment_i
                                       benchmark_lr=calc_discovery_rates(benchmark_lr_knockoff_results["total_discoveries"], benchmark_lr_knockoff_results["false_discoveries"], test_positive_size),
                                       vae_detect=calc_discovery_rates(vae_detect_knockoff_results["total_discoveries"], vae_detect_knockoff_results["false_discoveries"], test_positive_size))
                )
+
+
+def save_class_samples(dataset: SimpleDataSet, path_prefix: str, per_class: int = 8) -> None:
+    '''Saves a grid of the set's first per_class null (top row) and positive (bottom row) images to "{path_prefix}.png".'''
+    fig, axes_grid = plt.subplots(2, per_class, figsize=(1.6 * per_class, 3.8))
+    axes = cast(np.ndarray, axes_grid) # A 2-D array of Axes, as there are several rows and columns
+    for row, (label, name) in enumerate(((0, 'null'), (1, 'positive'))):
+        images = dataset.data[dataset.targets == label][:per_class]
+        for column in range(per_class):
+            axes[row, column].axis('off')
+            if column < len(images):
+                axes[row, column].imshow(images[column].cpu().view(common.IMAGE_SIZE, common.IMAGE_SIZE), cmap='gray')
+        axes[row, 0].set_title(name, loc='left', fontsize=10)
+    fig.tight_layout()
+    fig.savefig(F"{path_prefix}.png")
+    plt.close(fig)
 
 
 ## Results CSV

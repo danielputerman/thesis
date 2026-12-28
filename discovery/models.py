@@ -239,7 +239,8 @@ class LatentKNNScoreModel():
 
 class LikelihoodRatioModel():
     '''
-    The oracle benchmark for generated data: the log likelihood ratio of the (known) generating normals, applied to the generator VAE codes.
+    The oracle benchmark for generated data: the exact log likelihood ratio log p1(z) - log p0(z) of the (known) generating normals, at
+    each sample's generating code z. The images are decoded deterministically from z, so no score of the images can rank them better.
     '''
     def __init__(self, null_mv: MultivariateNormal, positive_mv: MultivariateNormal) -> None:
         self.null_mv = null_mv

@@ -1,0 +1,23 @@
+experiment_id,	experiment_type,	seed,	batch_size,	alpha,	training set size,	test set size,	m,	l,	Positive Sample Size,	AdaDetect num epochs,	AdaDetect final CELoss,	AdaDetect total elements,	AdaDetect total discoveries (ktest),	AdaDetect v,	AdaDetect False Discoveries,	AdaDetect False Discoveries %,	AdaDetect True Discoveries %,	AdaDetect fdp,	AdaDetect scores lower bound index,	Generator VAE num epochs,	Benchmark LR total elements,	Benchmark LR total discoveries (ktest),	Benchmark LR v,	Benchmark LR false discoveries,	Benchmark LR False Discoveries %,	Benchmark LR True Discoveries %,	Benchmark LR fdp,	Benchmark LR scores lower bound index,	Supervised CNN num epochs,	Supervised CNN final CELoss,	Supervised CNN total elements,	Supervised CNN total discoveries (ktest),	Supervised CNN v,	Supervised CNN false discoveries,	Supervised CNN False Discoveries %,	Supervised CNN True Discoveries %,	Supervised CNN fdp,	Supervised CNN scores lower bound index,	VAE Detect num epochs,	VAE Detect total elements,	VAE Detect total discoveries (ktest),	VAE Detect v,	VAE Detect false discoveries,	VAE Detect False Discoveries %,	VAE Detect True Discoveries %,	VAE Detect fdp,	VAE Detect scores lower bound index,	VAE Detect score,
+2-0-2026-12-27-17-54-33,	2,	0,	32,VAE epoch 0: average loss: 65.3642
+VAE epoch 1: average loss: 63.0385
+VAE epoch 2: average loss: 62.6422
+VAE epoch 3: average loss: 62.4453
+VAE epoch 4: average loss: 62.3016
+VAE epoch 5: average loss: 62.1891
+VAE epoch 6: average loss: 62.0710
+VAE epoch 7: average loss: 61.9651
+VAE epoch 8: average loss: 61.8844
+VAE epoch 9: average loss: 61.8266
+VAE epoch 0: average loss: 397.1221
+VAE epoch 1: average loss: 315.3476
+VAE epoch 2: average loss: 303.6073
+VAE epoch 3: average loss: 300.5634
+VAE epoch 4: average loss: 299.1216
+VAE epoch 5: average loss: 298.4236
+VAE epoch 6: average loss: 298.0239
+VAE epoch 7: average loss: 297.7830
+VAE epoch 8: average loss: 297.6116
+VAE epoch 9: average loss: 297.4952
+	0.1,	1000,	500,	500,	667,	255,	10,	0.5174058909416199,	103,	92,	11,	4,	4.35,	34.51,	0.09763082530590991,	1064,	10,	200,	178,	22,	10,	5.62,	65.88,	0.09671667900154747,	967,	20,	0.22112710777350836,	105,	94,	11,	2,	2.13,	36.08,	0.09555357370365651,	1062,	10,	85,	76,	9,	1,	1.32,	29.41,	0.09848723605420737,	1082,	hitting_time,
+*** All done! ***
