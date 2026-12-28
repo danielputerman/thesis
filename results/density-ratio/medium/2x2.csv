@@ -1,0 +1,5 @@
+method,feature,classifier,variant,seeds,mean_td,seeds_with_discoveries,mean_fdr,auc,partial_auc_fdr,td_wins_ties_losses,pauc_wins_losses
+convae-hitting_time,convae,hitting_time,graph,10,59.42,10,0.04907,0.8654,0.7965,0/10/0,0/0
+convae-logistic-in_sample,convae,logistic,in_sample,10,57.47,10,0.04197,0.8731,0.7934,4/2/4,5/5
+dinov2-hitting_time,dinov2,hitting_time,graph,10,64.63,10,0.0571,0.9116,0.831,9/0/1,10/0
+dinov2-logistic-in_sample,dinov2,logistic,in_sample,10,61.24,10,0.04362,0.8954,0.8224,8/0/2,9/1
