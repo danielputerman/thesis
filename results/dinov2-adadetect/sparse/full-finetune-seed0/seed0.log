@@ -1,0 +1,18 @@
+Seed 0: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  33.0, discoveries  33, FDP 0.000, AUC 0.817, partial AUC 0.740
+  DINOv2 hitting time                TD%  36.0, discoveries  37, FDP 0.027, AUC 0.777, partial AUC 0.705
+  DINOv2 AdaDetect (frozen)          TD%  21.0, discoveries  21, FDP 0.000, AUC 0.863, partial AUC 0.673
+  DINOv2 AdaDetect (frozen) logit    TD%  21.0, discoveries  21, FDP 0.000, AUC 0.863, partial AUC 0.673
+    [11s; final loss 0.6132, running train accuracy by epoch 0.512 0.529 0.546 0.566 0.572 0.590 0.597 0.613 0.632 0.645; membership accuracy 0.637]
+  DINOv2 AdaDetect (finetune)        TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (finetune) logit  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [1944s; final loss 0.6906, running train accuracy by epoch 0.523 0.522 0.533 0.529 0.531 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+                           method  seeds  mean_td  seeds_with_discoveries  mean_fdr   auc  partial_auc_fdr td_vs_adadetect pauc_vs_adadetect td_vs_convae_ht pauc_vs_convae_ht
+                        AdaDetect      1    0.000                       0     0.000 0.669            0.535           0/1/0               0/0           0/0/1               0/1
+        DINOv2 AdaDetect (frozen)      1   21.000                       1     0.000 0.863            0.673           1/0/0               1/0           0/0/1               0/1
+  DINOv2 AdaDetect (frozen) logit      1   21.000                       1     0.000 0.863            0.673           1/0/0               1/0           0/0/1               0/1
+      DINOv2 AdaDetect (finetune)      1    0.000                       0     0.000 0.500            0.500           0/1/0               0/1           0/0/1               0/1
+DINOv2 AdaDetect (finetune) logit      1    0.000                       0     0.000 0.500            0.500           0/1/0               0/1           0/0/1               0/1
+        DINOv2 logistic in-sample      1   23.000                       1     0.080 0.851            0.663           1/0/0               1/0           0/0/1               0/1
+              ConvAE hitting time      1   33.000                       1     0.000 0.817            0.740           1/0/0               1/0           0/1/0               0/0
+              DINOv2 hitting time      1   36.000                       1     0.027 0.777            0.705           1/0/0               1/0           1/0/0               0/1

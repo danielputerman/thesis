@@ -1,0 +1,131 @@
+Seed 0: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  33.0, discoveries  33, FDP 0.000, AUC 0.817, partial AUC 0.740
+  DINOv2 hitting time                TD%  36.0, discoveries  37, FDP 0.027, AUC 0.777, partial AUC 0.705
+  DINOv2 AdaDetect (frozen)          TD%  21.0, discoveries  21, FDP 0.000, AUC 0.863, partial AUC 0.673
+  DINOv2 AdaDetect (frozen) logit    TD%  21.0, discoveries  21, FDP 0.000, AUC 0.863, partial AUC 0.673
+    [11s; final loss 0.6132, running train accuracy by epoch 0.512 0.529 0.546 0.566 0.572 0.590 0.597 0.613 0.632 0.645; membership accuracy 0.637]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [155s; final loss 0.6906, running train accuracy by epoch 0.522 0.521 0.535 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.873, partial AUC 0.622
+  DINOv2 AdaDetect (partial_low_lr) logit TD%   0.0, discoveries   0, FDP 0.000, AUC 0.873, partial AUC 0.622
+    [146s; final loss 0.4384, running train accuracy by epoch 0.522 0.518 0.537 0.543 0.559 0.558 0.596 0.640 0.709 0.777; membership accuracy 0.843]
+Seed 1: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  53.0, discoveries  61, FDP 0.131, AUC 0.858, partial AUC 0.742
+  DINOv2 hitting time                TD%  50.0, discoveries  57, FDP 0.123, AUC 0.831, partial AUC 0.736
+  DINOv2 AdaDetect (frozen)          TD%  32.0, discoveries  32, FDP 0.000, AUC 0.888, partial AUC 0.734
+  DINOv2 AdaDetect (frozen) logit    TD%  32.0, discoveries  32, FDP 0.000, AUC 0.888, partial AUC 0.734
+    [9s; final loss 0.6134, running train accuracy by epoch 0.520 0.537 0.544 0.553 0.563 0.582 0.581 0.604 0.623 0.629; membership accuracy 0.656]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [155s; final loss 0.6907, running train accuracy by epoch 0.515 0.533 0.537 0.537 0.537 0.536 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%  52.0, discoveries  60, FDP 0.133, AUC 0.899, partial AUC 0.690
+  DINOv2 AdaDetect (partial_low_lr) logit TD%  52.0, discoveries  60, FDP 0.133, AUC 0.898, partial AUC 0.687
+    [156s; final loss 0.3728, running train accuracy by epoch 0.510 0.532 0.538 0.561 0.582 0.609 0.648 0.709 0.766 0.806; membership accuracy 0.878]
+Seed 2: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  38.0, discoveries  40, FDP 0.050, AUC 0.751, partial AUC 0.700
+  DINOv2 hitting time                TD%  34.0, discoveries  37, FDP 0.081, AUC 0.814, partial AUC 0.670
+  DINOv2 AdaDetect (frozen)          TD%  24.0, discoveries  27, FDP 0.111, AUC 0.807, partial AUC 0.631
+  DINOv2 AdaDetect (frozen) logit    TD%  24.0, discoveries  27, FDP 0.111, AUC 0.807, partial AUC 0.631
+    [11s; final loss 0.6064, running train accuracy by epoch 0.519 0.537 0.543 0.562 0.562 0.580 0.594 0.610 0.627 0.637; membership accuracy 0.659]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [173s; final loss 0.6907, running train accuracy by epoch 0.511 0.531 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.838, partial AUC 0.602
+  DINOv2 AdaDetect (partial_low_lr) logit TD%   0.0, discoveries   0, FDP 0.000, AUC 0.838, partial AUC 0.602
+    [168s; final loss 0.3917, running train accuracy by epoch 0.521 0.531 0.530 0.549 0.563 0.582 0.624 0.684 0.732 0.805; membership accuracy 0.871]
+Seed 3: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  61.0, discoveries  72, FDP 0.153, AUC 0.888, partial AUC 0.733
+  DINOv2 hitting time                TD%  54.0, discoveries  61, FDP 0.115, AUC 0.862, partial AUC 0.743
+  DINOv2 AdaDetect (frozen)          TD%   0.0, discoveries   0, FDP 0.000, AUC 0.867, partial AUC 0.625
+  DINOv2 AdaDetect (frozen) logit    TD%   0.0, discoveries   0, FDP 0.000, AUC 0.867, partial AUC 0.625
+    [10s; final loss 0.5992, running train accuracy by epoch 0.518 0.532 0.534 0.549 0.570 0.573 0.593 0.606 0.632 0.647; membership accuracy 0.674]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [180s; final loss 0.6906, running train accuracy by epoch 0.515 0.533 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.858, partial AUC 0.630
+  DINOv2 AdaDetect (partial_low_lr) logit TD%   0.0, discoveries   0, FDP 0.000, AUC 0.858, partial AUC 0.630
+    [163s; final loss 0.5394, running train accuracy by epoch 0.512 0.527 0.532 0.534 0.534 0.545 0.572 0.608 0.658 0.689; membership accuracy 0.775]
+Seed 4: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  44.0, discoveries  50, FDP 0.120, AUC 0.845, partial AUC 0.719
+  DINOv2 hitting time                TD%  48.0, discoveries  50, FDP 0.040, AUC 0.844, partial AUC 0.752
+  DINOv2 AdaDetect (frozen)          TD%  17.0, discoveries  18, FDP 0.056, AUC 0.898, partial AUC 0.645
+  DINOv2 AdaDetect (frozen) logit    TD%  17.0, discoveries  18, FDP 0.056, AUC 0.898, partial AUC 0.645
+    [11s; final loss 0.6205, running train accuracy by epoch 0.518 0.531 0.549 0.554 0.568 0.582 0.574 0.594 0.600 0.619; membership accuracy 0.633]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [164s; final loss 0.6906, running train accuracy by epoch 0.522 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.880, partial AUC 0.606
+  DINOv2 AdaDetect (partial_low_lr) logit TD%   0.0, discoveries   0, FDP 0.000, AUC 0.880, partial AUC 0.606
+    [149s; final loss 0.3863, running train accuracy by epoch 0.528 0.536 0.534 0.555 0.589 0.612 0.651 0.690 0.748 0.803; membership accuracy 0.852]
+Seed 5: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  37.0, discoveries  40, FDP 0.075, AUC 0.855, partial AUC 0.724
+  DINOv2 hitting time                TD%  27.0, discoveries  27, FDP 0.000, AUC 0.835, partial AUC 0.728
+  DINOv2 AdaDetect (frozen)          TD%  30.0, discoveries  35, FDP 0.143, AUC 0.869, partial AUC 0.633
+  DINOv2 AdaDetect (frozen) logit    TD%  30.0, discoveries  35, FDP 0.143, AUC 0.869, partial AUC 0.633
+    [6s; final loss 0.6178, running train accuracy by epoch 0.534 0.542 0.539 0.553 0.554 0.580 0.586 0.606 0.611 0.632; membership accuracy 0.654]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [160s; final loss 0.6906, running train accuracy by epoch 0.533 0.532 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%  27.0, discoveries  34, FDP 0.206, AUC 0.909, partial AUC 0.617
+  DINOv2 AdaDetect (partial_low_lr) logit TD%  27.0, discoveries  34, FDP 0.206, AUC 0.909, partial AUC 0.615
+    [152s; final loss 0.2518, running train accuracy by epoch 0.527 0.535 0.544 0.561 0.594 0.647 0.714 0.785 0.853 0.886; membership accuracy 0.937]
+Seed 6: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  59.0, discoveries  70, FDP 0.157, AUC 0.879, partial AUC 0.741
+  DINOv2 hitting time                TD%  49.0, discoveries  53, FDP 0.075, AUC 0.808, partial AUC 0.731
+  DINOv2 AdaDetect (frozen)          TD%   0.0, discoveries   0, FDP 0.000, AUC 0.854, partial AUC 0.643
+  DINOv2 AdaDetect (frozen) logit    TD%   0.0, discoveries   0, FDP 0.000, AUC 0.854, partial AUC 0.643
+    [6s; final loss 0.6202, running train accuracy by epoch 0.521 0.540 0.538 0.552 0.550 0.572 0.574 0.599 0.618 0.607; membership accuracy 0.655]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [146s; final loss 0.6906, running train accuracy by epoch 0.523 0.535 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%  51.0, discoveries  55, FDP 0.073, AUC 0.855, partial AUC 0.766
+  DINOv2 AdaDetect (partial_low_lr) logit TD%  51.0, discoveries  55, FDP 0.073, AUC 0.855, partial AUC 0.766
+    [135s; final loss 0.6522, running train accuracy by epoch 0.526 0.532 0.541 0.529 0.537 0.530 0.534 0.531 0.556 0.557; membership accuracy 0.548]
+Seed 7: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  43.0, discoveries  47, FDP 0.085, AUC 0.832, partial AUC 0.716
+  DINOv2 hitting time                TD%  46.0, discoveries  52, FDP 0.115, AUC 0.828, partial AUC 0.720
+  DINOv2 AdaDetect (frozen)          TD%  27.0, discoveries  30, FDP 0.100, AUC 0.861, partial AUC 0.642
+  DINOv2 AdaDetect (frozen) logit    TD%  27.0, discoveries  30, FDP 0.100, AUC 0.861, partial AUC 0.642
+    [6s; final loss 0.6145, running train accuracy by epoch 0.519 0.522 0.542 0.551 0.569 0.584 0.599 0.604 0.620 0.637; membership accuracy 0.660]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [144s; final loss 0.6907, running train accuracy by epoch 0.529 0.532 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%  18.0, discoveries  20, FDP 0.100, AUC 0.894, partial AUC 0.614
+  DINOv2 AdaDetect (partial_low_lr) logit TD%  18.0, discoveries  20, FDP 0.100, AUC 0.894, partial AUC 0.613
+    [135s; final loss 0.4164, running train accuracy by epoch 0.518 0.524 0.526 0.534 0.560 0.588 0.614 0.670 0.725 0.788; membership accuracy 0.873]
+Seed 8: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  46.0, discoveries  50, FDP 0.080, AUC 0.825, partial AUC 0.718
+  DINOv2 hitting time                TD%  43.0, discoveries  44, FDP 0.023, AUC 0.866, partial AUC 0.735
+  DINOv2 AdaDetect (frozen)          TD%  11.0, discoveries  11, FDP 0.000, AUC 0.866, partial AUC 0.670
+  DINOv2 AdaDetect (frozen) logit    TD%  11.0, discoveries  11, FDP 0.000, AUC 0.866, partial AUC 0.670
+    [6s; final loss 0.6012, running train accuracy by epoch 0.527 0.533 0.550 0.559 0.562 0.597 0.592 0.617 0.631 0.645; membership accuracy 0.681]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [147s; final loss 0.6906, running train accuracy by epoch 0.525 0.533 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%  13.0, discoveries  14, FDP 0.071, AUC 0.879, partial AUC 0.669
+  DINOv2 AdaDetect (partial_low_lr) logit TD%  13.0, discoveries  14, FDP 0.071, AUC 0.879, partial AUC 0.669
+    [139s; final loss 0.6482, running train accuracy by epoch 0.524 0.524 0.536 0.530 0.530 0.540 0.542 0.542 0.560 0.565; membership accuracy 0.577]
+Seed 9: H0 1900, H1 2200 (100 positives; l=1100, m=1100)
+  ConvAE hitting time                TD%  51.0, discoveries  60, FDP 0.150, AUC 0.820, partial AUC 0.731
+  DINOv2 hitting time                TD%  40.0, discoveries  43, FDP 0.070, AUC 0.783, partial AUC 0.710
+  DINOv2 AdaDetect (frozen)          TD%  11.0, discoveries  11, FDP 0.000, AUC 0.849, partial AUC 0.635
+  DINOv2 AdaDetect (frozen) logit    TD%  11.0, discoveries  11, FDP 0.000, AUC 0.849, partial AUC 0.635
+    [6s; final loss 0.6066, running train accuracy by epoch 0.523 0.534 0.544 0.544 0.570 0.571 0.591 0.598 0.620 0.634; membership accuracy 0.635]
+  DINOv2 AdaDetect (partial)         TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+  DINOv2 AdaDetect (partial) logit   TD%   0.0, discoveries   0, FDP 0.000, AUC 0.500, partial AUC 0.500
+    [152s; final loss 0.6906, running train accuracy by epoch 0.522 0.528 0.537 0.537 0.537 0.537 0.537 0.537 0.537 0.537; membership accuracy 0.537]
+  DINOv2 AdaDetect (partial_low_lr)  TD%   0.0, discoveries   0, FDP 0.000, AUC 0.805, partial AUC 0.528
+  DINOv2 AdaDetect (partial_low_lr) logit TD%   0.0, discoveries   0, FDP 0.000, AUC 0.805, partial AUC 0.528
+    [321s; final loss 0.3284, running train accuracy by epoch 0.506 0.533 0.532 0.547 0.560 0.597 0.647 0.721 0.796 0.847; membership accuracy 0.887]
+                                 method  seeds  mean_td  seeds_with_discoveries  mean_fdr   auc  partial_auc_fdr td_vs_adadetect pauc_vs_adadetect td_vs_convae_ht pauc_vs_convae_ht
+                              AdaDetect     10    5.700                       3     0.034 0.752            0.569          0/10/0               0/0          0/0/10              0/10
+              DINOv2 AdaDetect (frozen)     10   17.300                       8     0.041 0.862            0.653           8/2/0               8/2          0/0/10              0/10
+        DINOv2 AdaDetect (frozen) logit     10   17.300                       8     0.041 0.862            0.653           8/2/0               8/2          0/0/10              0/10
+             DINOv2 AdaDetect (partial)     10    0.000                       0     0.000 0.500            0.500           0/7/3               1/9          0/0/10              0/10
+       DINOv2 AdaDetect (partial) logit     10    0.000                       0     0.000 0.500            0.500           0/7/3               1/9          0/0/10              0/10
+      DINOv2 AdaDetect (partial_low_lr)     10   16.100                       5     0.058 0.869            0.634           5/4/1               8/2          0/0/10               1/9
+DINOv2 AdaDetect (partial_low_lr) logit     10   16.100                       5     0.058 0.869            0.634           5/4/1               8/2          0/0/10               1/9
+              DINOv2 logistic in-sample     10   34.600                      10     0.051 0.888            0.710          10/0/0              10/0           2/0/8               5/5
+                    ConvAE hitting time     10   46.500                      10     0.100 0.837            0.727          10/0/0              10/0          0/10/0               0/0
+                    DINOv2 hitting time     10   42.700                      10     0.067 0.825            0.723          10/0/0              10/0           3/0/7               5/5

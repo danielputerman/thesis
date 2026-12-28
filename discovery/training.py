@@ -4,7 +4,7 @@ Training loops for the classifiers and the VAE, and the VAE losses.
 NOTE: model construction draws from the global torch RNG (weight init), and so does every iteration over a DataLoader.
 Keep the order of calls as is, or earlier results won't be reproducible.
 '''
-from typing import Callable, TypeVar
+from typing import Any, Callable, TypeVar
 
 import torch
 import torch.nn as nn
@@ -98,17 +98,27 @@ def get_trained_model(train_loader: DataLoader[Sample], test_loader: DataLoader[
     return run_loop(train_loader, test_loader, criterion, model, optimizer, num_epochs=num_epochs) # No normalization needed: ToTensor() already scales the images to [0,1]
 
 
-def get_trained_adadetect_model(train_loader: DataLoader[Sample], num_epochs: int = 10) -> TrainingResult:
+def get_trained_adadetect_model(train_loader: DataLoader[Sample], num_epochs: int = 10, model: nn.Module | None = None,
+                                batch_end: Callable[[torch.Tensor, torch.Tensor], None] | None = None,
+                                param_groups: list[dict[str, Any]] | None = None) -> TrainingResult:
     '''
     Trains the original AdaDetect CNN the same way as the original NNClassifier.fit() (https://github.com/arianemarandon/adadetect/blob/main/mnist.ipynb):
     BCEWithLogitsLoss, Adam with lr=1e-3, 10 epochs, no validation/early stopping (val_dataset=None in the original).
+
+    Parameters:
+        model: Another classifier to train with the same recipe (it must return (logits, probabilities), like BinaryConvNetScoreModel,
+               and be on common.DEVICE). Default: a new BinaryConvNetScoreModel. Only parameters with requires_grad are updated.
+        batch_end: Called after each training step with the batch's (detached) logits and labels, e.g. to track training accuracy.
+        param_groups: Adam parameter groups in place of model.parameters(), e.g. a lower learning rate for a pretrained part
+                      (groups without an 'lr' use the recipe's).
 
     Returns: Same as get_trained_model: (model, optimizer, num_epochs, (train_losses, validation_losses))
     '''
     LEARNING_RATE = 1e-3
 
-    model = BinaryConvNetScoreModel(in_channels=1).to(common.DEVICE) # We create the model from scratch for each experiment
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    if model is None:
+        model = BinaryConvNetScoreModel(in_channels=1).to(common.DEVICE) # We create the model from scratch for each experiment
+    optimizer = torch.optim.Adam(model.parameters() if param_groups is None else param_groups, lr=LEARNING_RATE)
     criterion = nn.BCEWithLogitsLoss()
 
     train_losses: list[float] = []
@@ -125,6 +135,8 @@ def get_trained_adadetect_model(train_loader: DataLoader[Sample], num_epochs: in
             optimizer.step()
             optimizer.zero_grad()
             running_loss += batch_loss.item() * X.size(0)
+            if batch_end is not None:
+                batch_end(Y_logits.detach(), Y_true)
         train_losses.append(running_loss / len(train_loader.dataset)) # type: ignore[arg-type] # our datasets all have __len__
         validation_losses.append(0) # No validation, same as the original
 

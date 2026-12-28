@@ -1,0 +1,9 @@
+method,seeds,mean_td,seeds_with_discoveries,mean_fdr,auc,partial_auc_fdr,td_vs_adadetect,pauc_vs_adadetect,td_vs_convae_ht,pauc_vs_convae_ht
+AdaDetect,1,0,0,0,0.6686,0.5351,0/1/0,0/0,0/0/1,0/1
+DINOv2 AdaDetect (frozen),1,21,1,0,0.8626,0.6729,1/0/0,1/0,0/0/1,0/1
+DINOv2 AdaDetect (frozen) logit,1,21,1,0,0.8626,0.6729,1/0/0,1/0,0/0/1,0/1
+DINOv2 AdaDetect (finetune),1,0,0,0,0.5,0.5,0/1/0,0/1,0/0/1,0/1
+DINOv2 AdaDetect (finetune) logit,1,0,0,0,0.5,0.5,0/1/0,0/1,0/0/1,0/1
+DINOv2 logistic in-sample,1,23,1,0.08,0.8505,0.6626,1/0/0,1/0,0/0/1,0/1
+ConvAE hitting time,1,33,1,0,0.8168,0.7397,1/0/0,1/0,0/1/0,0/0
+DINOv2 hitting time,1,36,1,0.02703,0.7766,0.7052,1/0/0,1/0,1/0/0,0/1

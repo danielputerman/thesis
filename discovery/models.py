@@ -63,6 +63,16 @@ class LeNet5(nn.Module):
         return logits, probabilities
 
 
+def adadetect_head(in_features: int) -> nn.Sequential:
+    '''The original AdaDetect CNN's fully connected layers (BinaryConvNet.fc): in_features -> 128 -> 128 -> one logit.'''
+    return nn.Sequential(
+        nn.Linear(in_features, 128),
+        nn.ReLU(),
+        nn.Linear(128, 128),
+        nn.ReLU(),
+        nn.Linear(128, 1))
+
+
 class BinaryConvNet(nn.Module):
     '''
     The original AdaDetect CNN, as implemented by the AdaDetect team in https://github.com/arianemarandon/adadetect/blob/main/mnist.ipynb
@@ -101,12 +111,7 @@ class BinaryConvNet(nn.Module):
             nn.ReLU(),
             nn.MaxPool2d(kernel_size=2, stride=2))
 
-        self.fc = nn.Sequential(
-            nn.Linear(64 * side * side, 128),
-            nn.ReLU(),
-            nn.Linear(128, 128),
-            nn.ReLU(),
-            nn.Linear(128, 1))
+        self.fc = adadetect_head(64 * side * side)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.layer1(x)

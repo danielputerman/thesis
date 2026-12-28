@@ -89,16 +89,30 @@ def mixture_encoder(state_dict: dict[str, torch.Tensor]) -> nn.Module:
     return encoder.eval()
 
 
+DINOV2_MEAN, DINOV2_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
+
+
+def dinov2_vit() -> nn.Module:
+    '''The pretrained DINOv2 ViT-S/14 (timm), for 224x224 images, without a classification head, in eval mode, on common.DEVICE.'''
+    import timm
+    return timm.create_model('vit_small_patch14_dinov2.lvd142m', pretrained=True, img_size=224, num_classes=0).eval().to(common.DEVICE)
+
+
+def pretrained_input(batch: torch.Tensor, mean: tuple[float, ...], std: tuple[float, ...]) -> torch.Tensor:
+    '''Grayscale images (n, 1, h, w) in [0, 1] -> a pretrained encoder's input: 224x224 (antialiased), 3 channels, normalised.'''
+    batch = nn.functional.interpolate(batch, size=224, mode='bilinear', antialias=True, align_corners=False).repeat(1, 3, 1, 1)
+    return (batch - torch.tensor(mean, device=batch.device).view(1, 3, 1, 1)) / torch.tensor(std, device=batch.device).view(1, 3, 1, 1)
+
+
 def pretrained_model(name: str) -> tuple[Callable[[torch.Tensor], torch.Tensor], tuple[float, ...], tuple[float, ...]]:
     '''A pretrained image encoder (images 224x224x3 in, features out), with its normalisation mean and std.'''
     if name in ('dinov2_cls', 'dinov2_patch_mean'):
-        import timm
-        vit = timm.create_model('vit_small_patch14_dinov2.lvd142m', pretrained=True, img_size=224, num_classes=0).eval().to(common.DEVICE)
+        vit = dinov2_vit()
         prefix = vit.num_prefix_tokens
         def dinov2(x: torch.Tensor) -> torch.Tensor:
             tokens = vit.forward_features(x)
             return torch.cat((tokens[:, 0], tokens[:, prefix:].mean(1)), dim=1) # CLS token, then the mean patch token
-        return dinov2, (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
+        return dinov2, DINOV2_MEAN, DINOV2_STD
     if name == 'clip':
         import open_clip
         clip, _, _ = open_clip.create_model_and_transforms('ViT-B-32', pretrained='openai')
@@ -119,11 +133,7 @@ def pretrained_feature_table(name: str, dataset_name: str, classes: tuple[int, i
         images.append(torch.stack([full[int(i)][0] for i in index]))
     all_images = torch.cat(images)
     model, mean, std = pretrained_model('dinov2_cls' if name.startswith('dinov2') else name)
-    mean_t, std_t = torch.tensor(mean).view(1, 3, 1, 1), torch.tensor(std).view(1, 3, 1, 1)
-    def prepare(batch: torch.Tensor) -> torch.Tensor:
-        batch = nn.functional.interpolate(batch, size=224, mode='bilinear', antialias=True, align_corners=False).repeat(1, 3, 1, 1)
-        return ((batch - mean_t) / std_t).to(common.DEVICE)
-    features = encode(lambda batch: model(prepare(batch)).float(), all_images)
+    features = encode(lambda batch: model(pretrained_input(batch, mean, std).to(common.DEVICE)).float(), all_images)
     keys = np.array(image_keys(all_images))
     np.savez(cache_path, keys=keys, features=features)
     return dict(zip(keys, features))
