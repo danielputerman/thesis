@@ -1,0 +1,13 @@
+experiment_id,	experiment_type,	seed,	batch_size,	alpha,	training set size,	test set size,	m,	l,	Positive Sample Size,	AdaDetect num epochs,	AdaDetect final CELoss,	AdaDetect total elements,	AdaDetect total discoveries (ktest),	AdaDetect v,	AdaDetect False Discoveries,	AdaDetect False Discoveries %,	AdaDetect True Discoveries %,	AdaDetect fdp,	AdaDetect scores lower bound index,	Generator VAE num epochs,	Benchmark LR total elements,	Benchmark LR total discoveries (ktest),	Benchmark LR v,	Benchmark LR false discoveries,	Benchmark LR False Discoveries %,	Benchmark LR True Discoveries %,	Benchmark LR fdp,	Benchmark LR scores lower bound index,	Supervised CNN num epochs,	Supervised CNN final CELoss,	Supervised CNN total elements,	Supervised CNN total discoveries (ktest),	Supervised CNN v,	Supervised CNN false discoveries,	Supervised CNN False Discoveries %,	Supervised CNN True Discoveries %,	Supervised CNN fdp,	Supervised CNN scores lower bound index,	VAE Detect num epochs,	VAE Detect total elements,	VAE Detect total discoveries (ktest),	VAE Detect v,	VAE Detect false discoveries,	VAE Detect False Discoveries %,	VAE Detect True Discoveries %,	VAE Detect fdp,	VAE Detect scores lower bound index,	VAE Detect score,
+2-25-2026-12-28-21-22-28,	2,	25,	32,VAE epoch 0: average loss: 338.1566
+VAE epoch 1: average loss: 272.2367
+VAE epoch 2: average loss: 263.2160
+VAE epoch 3: average loss: 258.5852
+VAE epoch 4: average loss: 255.8142
+VAE epoch 5: average loss: 253.7844
+VAE epoch 6: average loss: 252.3725
+VAE epoch 7: average loss: 251.0235
+VAE epoch 8: average loss: 250.0240
+VAE epoch 9: average loss: 249.1400
+	0.1,	3000,	1100,	1100,	1100,	100,	10,	0.6852627553590914,	0,	0,	0,	0,	0.00,	0.00,	0.9990917347865577,	2200,	-1,	0,	0,	0,	0,	0.00,	0.00,	99999,	99999,	20,	0.16233138793706894,	65,	60,	5,	8,	13.33,	52.00,	0.09990917347865576,	2135,	10,	66,	61,	5,	9,	14.75,	52.00,	0.09827131817572698,	2134,	hitting_time,
+*** All done! ***

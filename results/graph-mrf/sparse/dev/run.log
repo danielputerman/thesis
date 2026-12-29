@@ -1,0 +1,50 @@
+  checked dinov2-mil-headline-rank_avg against 0-scores.csv
+  checked convae-hitting_time against 0-scores.csv
+  checked dinov2-hitting_time against 0-scores.csv
+  checked dinov2-mil-headline against 0-scores.csv
+Seed 0 done [83s]
+  checked dinov2-mil-headline-rank_avg against 1-scores.csv
+  checked convae-hitting_time against 1-scores.csv
+  checked dinov2-hitting_time against 1-scores.csv
+  checked dinov2-mil-headline against 1-scores.csv
+Seed 1 done [79s]
+  checked dinov2-mil-headline-rank_avg against 2-scores.csv
+  checked convae-hitting_time against 2-scores.csv
+  checked dinov2-hitting_time against 2-scores.csv
+  checked dinov2-mil-headline against 2-scores.csv
+Seed 2 done [100s]
+  checked dinov2-mil-headline-rank_avg against 3-scores.csv
+  checked convae-hitting_time against 3-scores.csv
+  checked dinov2-hitting_time against 3-scores.csv
+  checked dinov2-mil-headline against 3-scores.csv
+Seed 3 done [85s]
+  checked dinov2-mil-headline-rank_avg against 4-scores.csv
+  checked convae-hitting_time against 4-scores.csv
+  checked dinov2-hitting_time against 4-scores.csv
+  checked dinov2-mil-headline against 4-scores.csv
+Seed 4 done [126s]
+  checked dinov2-mil-headline-rank_avg against 5-scores.csv
+  checked convae-hitting_time against 5-scores.csv
+  checked dinov2-hitting_time against 5-scores.csv
+  checked dinov2-mil-headline against 5-scores.csv
+Seed 5 done [83s]
+  checked dinov2-mil-headline-rank_avg against 6-scores.csv
+  checked convae-hitting_time against 6-scores.csv
+  checked dinov2-hitting_time against 6-scores.csv
+  checked dinov2-mil-headline against 6-scores.csv
+Seed 6 done [103s]
+  checked dinov2-mil-headline-rank_avg against 7-scores.csv
+  checked convae-hitting_time against 7-scores.csv
+  checked dinov2-hitting_time against 7-scores.csv
+  checked dinov2-mil-headline against 7-scores.csv
+Seed 7 done [76s]
+  checked dinov2-mil-headline-rank_avg against 8-scores.csv
+  checked convae-hitting_time against 8-scores.csv
+  checked dinov2-hitting_time against 8-scores.csv
+  checked dinov2-mil-headline against 8-scores.csv
+Seed 8 done [96s]
+  checked dinov2-mil-headline-rank_avg against 9-scores.csv
+  checked convae-hitting_time against 9-scores.csv
+  checked dinov2-hitting_time against 9-scores.csv
+  checked dinov2-mil-headline against 9-scores.csv
+Seed 9 done [66s]

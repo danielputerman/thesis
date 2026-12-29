@@ -1,0 +1,107 @@
+setting,phase,method,seeds,td,td_sd,seeds_with_discoveries,fdr,auc,partial_auc_fdr
+sparse,dev,ConvAE hitting time,10,46.5,9.384,10,10.01,0.837,0.7266
+sparse,dev,DINOv2 hitting time,10,42.7,8.394,10,6.69,0.8247,0.7232
+sparse,dev,Bags (held-out loss),10,43,9.866,10,7.021,0.8717,0.7304
+sparse,dev,Bags + HT (pre-registered),10,44.3,9.202,10,8.412,0.8671,0.7276
+sparse,dev,evidence-only,10,15.6,19.01,5,6.209,0.8691,0.6417
+sparse,dev,mrf-selected,10,34.5,15.61,10,7.427,0.882,0.7065
+sparse,dev,mrf-default,10,24.9,22.96,7,5.253,0.8863,0.6838
+sparse,dev,graph-only-selected,10,11.9,20.34,3,2.151,0.7,0.5675
+sparse,dev,mrf-J1,10,19.2,19.76,6,6.109,0.8761,0.6509
+sparse,dev,mrf-J2,10,21.6,21.8,6,6.016,0.8812,0.6632
+sparse,dev,mrf-J4,10,24.9,22.96,7,5.253,0.8863,0.6838
+sparse,dev,mrf-J8,10,36.4,14.91,10,6.625,0.8877,0.7098
+sparse,dev,mrf-J16,10,42.1,9.207,10,7.518,0.8825,0.7313
+sparse,dev,mrf-convae-selected,10,43.8,9.886,10,11.27,0.88,0.7076
+sparse,dev,mrf-convae-default,10,40,13.32,10,11.53,0.8853,0.699
+sparse,dev,graph-only-convae-selected,10,7.4,15.85,2,1.712,0.6078,0.5474
+sparse,dev,mrf-convae-J1,10,21.8,21.41,6,6.934,0.8777,0.6583
+sparse,dev,mrf-convae-J2,10,25.1,23.88,6,7.053,0.8829,0.6749
+sparse,dev,mrf-convae-J4,10,40,13.32,10,11.53,0.8853,0.699
+sparse,dev,mrf-convae-J8,10,43.6,10.29,10,9.398,0.8785,0.7208
+sparse,dev,mrf-convae-J16,10,45.3,7.088,10,9.089,0.8622,0.7249
+sparse,dev,v1-mrf-selected,10,14.6,17.2,5,4.384,0.8777,0.6423
+sparse,dev,v1-mrf-default,10,19.9,20.01,6,6.061,0.8806,0.6513
+sparse,confirm,evidence-only,20,23.8,13.57,16,10.79,0.8738,0.651
+sparse,confirm,mrf-selected,20,39.95,10.08,20,10.88,0.8848,0.7035
+sparse,confirm,mrf-default,20,37.85,11.21,20,11.06,0.8862,0.6967
+sparse,confirm,graph-only-selected,20,11.4,18.61,6,1.966,0.7025,0.5639
+sparse,confirm,mrf-J1,20,27,15.06,16,10.94,0.8793,0.6626
+sparse,confirm,mrf-J2,20,29.5,15.42,17,10.45,0.883,0.6738
+sparse,confirm,mrf-J4,20,37.85,11.21,20,11.06,0.8862,0.6967
+sparse,confirm,mrf-J8,20,43.35,11.11,20,9.97,0.8861,0.7228
+sparse,confirm,mrf-J16,20,46.45,8.243,20,8.505,0.8814,0.7401
+sparse,confirm,mrf-convae-selected,20,44.15,8.774,20,8.029,0.8787,0.7222
+sparse,confirm,mrf-convae-default,20,44.35,9.767,20,9.474,0.8875,0.7179
+sparse,confirm,graph-only-convae-selected,20,14.4,21.27,7,3.078,0.6411,0.581
+sparse,confirm,mrf-convae-J1,20,29.3,14.88,17,10.84,0.8815,0.6685
+sparse,confirm,mrf-convae-J2,20,36.3,14.7,19,10.45,0.886,0.6869
+sparse,confirm,mrf-convae-J4,20,44.35,9.767,20,9.474,0.8875,0.7179
+sparse,confirm,mrf-convae-J8,20,44.8,10.16,20,7.156,0.879,0.7349
+sparse,confirm,mrf-convae-J16,20,43.4,10.67,20,7.626,0.8601,0.7302
+sparse,confirm,v1-mrf-selected,20,24.45,13.31,17,10.6,0.8773,0.6559
+sparse,confirm,v1-mrf-default,20,25.4,13.2,17,10.41,0.8785,0.658
+sparse,confirm,ConvAE hitting time,20,45.4,13.08,19,10.33,0.8347,0.7263
+sparse,confirm,DINOv2 hitting time,20,41.5,8.464,20,7.606,0.8231,0.7147
+sparse,confirm,Bags + HT (pre-registered),20,44.2,7.274,20,5.575,0.8672,0.7371
+sparse,confirm,Bags (held-out loss),20,47.95,7.884,20,7.212,0.8831,0.7511
+medium,dev,ConvAE hitting time,10,59.42,2.099,10,4.907,0.8654,0.7965
+medium,dev,DINOv2 hitting time,10,64.63,5.02,10,5.71,0.9116,0.831
+medium,dev,Bags (held-out loss),10,63.86,10.31,10,4.638,0.8995,0.8331
+medium,dev,Bags + HT (pre-registered),10,68.97,4.101,10,4.705,0.9217,0.8513
+medium,dev,evidence-only,10,58.48,4.759,10,4.298,0.9037,0.817
+medium,dev,mrf-selected,10,67.73,3.527,10,4.229,0.9165,0.8413
+medium,dev,mrf-default,10,67.73,3.527,10,4.229,0.9165,0.8413
+medium,dev,graph-only-selected,10,61.25,5.57,10,4.915,0.8766,0.8102
+medium,dev,mrf-J1,10,63.2,3.109,10,4.078,0.9104,0.8277
+medium,dev,mrf-J2,10,65.58,3.241,10,4.1,0.914,0.8347
+medium,dev,mrf-J4,10,67.73,3.527,10,4.229,0.9165,0.8413
+medium,dev,mrf-J8,10,68.21,4.747,10,4.568,0.9155,0.8428
+medium,dev,mrf-J16,10,65.26,4.341,10,4.751,0.9094,0.8347
+medium,dev,v1-mrf-selected,10,66.39,3.744,10,4.022,0.9088,0.834
+medium,dev,v1-mrf-default,10,66.27,3.764,10,3.924,0.911,0.8366
+medium,confirm,evidence-only,10,62.1,6.69,10,4.58,0.9038,0.8261
+medium,confirm,mrf-selected,10,67.55,6.549,10,4.074,0.915,0.847
+medium,confirm,mrf-default,10,67.6,6.542,10,4.303,0.9162,0.846
+medium,confirm,graph-only-selected,10,60.83,5.317,10,5.276,0.8768,0.8058
+medium,confirm,mrf-J1,10,64.68,6.514,10,4.587,0.9101,0.8346
+medium,confirm,mrf-J2,10,65.82,6.143,10,4.422,0.9137,0.8403
+medium,confirm,mrf-J4,10,67.6,6.542,10,4.303,0.9162,0.846
+medium,confirm,mrf-J8,10,67.05,6.806,10,4.244,0.9157,0.8478
+medium,confirm,mrf-J16,10,65.84,8.759,10,4.574,0.9116,0.8439
+medium,confirm,v1-mrf-selected,10,66.61,5.839,10,4.457,0.9119,0.8425
+medium,confirm,v1-mrf-default,10,66.61,5.839,10,4.457,0.9119,0.8425
+medium,confirm,ConvAE hitting time,10,58.98,3.858,10,6.081,0.8575,0.7869
+medium,confirm,DINOv2 hitting time,10,63.55,7.209,10,5.364,0.9105,0.8298
+medium,confirm,Bags + HT (pre-registered),10,69.23,8.07,10,4.557,0.9209,0.8555
+medium,confirm,Bags (held-out loss),10,66.39,10.12,10,4.531,0.9108,0.8402
+full,dev,ConvAE hitting time,10,62.32,1.045,10,6.4,0.8899,0.8044
+full,dev,DINOv2 hitting time,10,71.51,0.8185,10,6.016,0.9325,0.8527
+full,dev,Bags (held-out loss),10,63.18,9.365,10,5.416,0.9051,0.8158
+full,dev,Bags + HT (pre-registered),10,75.96,1.407,10,5.128,0.9342,0.8735
+full,dev,evidence-only,10,73.48,1.321,10,5.045,0.9142,0.8613
+full,dev,mrf-selected,10,74.63,1.302,10,5.185,0.9246,0.8685
+full,dev,mrf-default,10,74.57,1.239,10,5.178,0.9246,0.8685
+full,dev,graph-only-selected,10,69.27,0.9429,10,5.288,0.8935,0.8395
+full,dev,mrf-J1,10,74.07,1.471,10,5.005,0.919,0.8648
+full,dev,mrf-J2,10,74.23,1.442,10,5.104,0.9219,0.8669
+full,dev,mrf-J4,10,74.57,1.239,10,5.178,0.9246,0.8685
+full,dev,mrf-J8,10,74.34,2.138,10,5.124,0.925,0.8678
+full,dev,mrf-J16,10,71.82,1.55,10,5.217,0.92,0.8592
+full,dev,v1-mrf-selected,10,73.68,1.342,10,5.028,0.9183,0.8638
+full,dev,v1-mrf-default,10,73.37,1.35,10,5.309,0.9169,0.8627
+full,confirm,evidence-only,10,72.79,1.652,10,5.31,0.9157,0.8598
+full,confirm,mrf-selected,10,74.56,1.085,10,5.672,0.9243,0.8662
+full,confirm,mrf-default,10,74.69,1.249,10,5.697,0.9245,0.8664
+full,confirm,graph-only-selected,10,62.84,18.22,10,5.268,0.8792,0.8171
+full,confirm,mrf-J1,10,73.76,1.381,10,5.439,0.9203,0.8628
+full,confirm,mrf-J2,10,74.02,1.414,10,5.636,0.9227,0.8646
+full,confirm,mrf-J4,10,74.69,1.249,10,5.697,0.9245,0.8664
+full,confirm,mrf-J8,10,74.44,1.19,10,5.587,0.9235,0.8652
+full,confirm,mrf-J16,10,72.62,1.003,10,5.664,0.9181,0.8583
+full,confirm,v1-mrf-selected,10,73.36,1.294,10,5.69,0.9182,0.8612
+full,confirm,v1-mrf-default,10,73.33,1.281,10,5.859,0.9174,0.861
+full,confirm,ConvAE hitting time,10,61.59,0.9146,10,6.145,0.8922,0.8048
+full,confirm,DINOv2 hitting time,10,71.46,0.9868,10,5.984,0.9326,0.8515
+full,confirm,Bags + HT (pre-registered),10,75.83,1.068,10,5.404,0.9356,0.8715
+full,confirm,Bags (held-out loss),10,63.92,9.468,10,5.016,0.9078,0.8232

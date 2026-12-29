@@ -1,0 +1,141 @@
+seed,a,b,top_overlap,spearman_positives,found_a,found_b,jaccard
+20,ConvAE HT,Bags (held-out loss),0.75,0.7166,36,44,0.5686
+20,ConvAE HT,Bags (pre-registered),0.675,0.5807,36,0,0
+20,ConvAE HT,DINOv2 HT,0.725,0.6904,36,32,0.5111
+20,ConvAE HT,ConvAE kNN,0.95,0.9566,36,18,0.5
+20,Bags (pre-registered),Bags (retrained),0.85,0.9329,0,10,0
+20,Bags (pre-registered),Bags (held-out loss),0.725,0.8548,0,44,0
+20,Bags (pre-registered),DINOv2 HT,0.65,0.7318,0,32,0
+21,ConvAE HT,Bags (held-out loss),0.775,0.7286,50,50,0.7241
+21,ConvAE HT,Bags (pre-registered),0.65,0.5844,50,16,0.2453
+21,ConvAE HT,DINOv2 HT,0.825,0.7278,50,45,0.7925
+21,ConvAE HT,ConvAE kNN,0.95,0.9296,50,47,0.94
+21,Bags (pre-registered),Bags (retrained),0.875,0.9571,16,25,0.64
+21,Bags (pre-registered),Bags (held-out loss),0.75,0.8191,16,50,0.32
+21,Bags (pre-registered),DINOv2 HT,0.6,0.6367,16,45,0.2979
+22,ConvAE HT,Bags (held-out loss),0.75,0.7661,40,40,0.6
+22,ConvAE HT,Bags (pre-registered),0.7,0.6911,40,25,0.413
+22,ConvAE HT,DINOv2 HT,0.825,0.7694,40,36,0.6522
+22,ConvAE HT,ConvAE kNN,0.9,0.9068,40,20,0.5
+22,Bags (pre-registered),Bags (retrained),0.95,0.9649,25,19,0.6296
+22,Bags (pre-registered),Bags (held-out loss),0.85,0.8876,25,40,0.5116
+22,Bags (pre-registered),DINOv2 HT,0.775,0.7558,25,36,0.4186
+23,ConvAE HT,Bags (held-out loss),0.7,0.6567,53,58,0.7344
+23,ConvAE HT,Bags (pre-registered),0.7,0.6019,53,31,0.5273
+23,ConvAE HT,DINOv2 HT,0.725,0.6859,53,39,0.6429
+23,ConvAE HT,ConvAE kNN,0.95,0.9456,53,31,0.5849
+23,Bags (pre-registered),Bags (retrained),0.925,0.9591,31,23,0.7419
+23,Bags (pre-registered),Bags (held-out loss),0.825,0.8855,31,58,0.5345
+23,Bags (pre-registered),DINOv2 HT,0.75,0.7187,31,39,0.5556
+24,ConvAE HT,Bags (held-out loss),0.775,0.7508,55,52,0.7258
+24,ConvAE HT,Bags (pre-registered),0.65,0.6433,55,0,0
+24,ConvAE HT,DINOv2 HT,0.75,0.7259,55,49,0.7333
+24,ConvAE HT,ConvAE kNN,0.925,0.9374,55,48,0.8727
+24,Bags (pre-registered),Bags (retrained),0.9,0.9512,0,0,
+24,Bags (pre-registered),Bags (held-out loss),0.775,0.8656,0,52,0
+24,Bags (pre-registered),DINOv2 HT,0.6,0.6725,0,49,0
+25,ConvAE HT,Bags (held-out loss),0.8,0.7317,52,53,0.8103
+25,ConvAE HT,Bags (pre-registered),0.7,0.6318,52,39,0.625
+25,ConvAE HT,DINOv2 HT,0.775,0.7073,52,51,0.807
+25,ConvAE HT,ConvAE kNN,0.9,0.9018,52,38,0.7308
+25,Bags (pre-registered),Bags (retrained),0.9,0.9658,39,38,0.8333
+25,Bags (pre-registered),Bags (held-out loss),0.75,0.8417,39,53,0.6429
+25,Bags (pre-registered),DINOv2 HT,0.675,0.7543,39,51,0.5517
+26,ConvAE HT,Bags (held-out loss),0.65,0.578,49,35,0.5273
+26,ConvAE HT,Bags (pre-registered),0.6,0.4603,49,30,0.386
+26,ConvAE HT,DINOv2 HT,0.7,0.6187,49,43,0.6429
+26,ConvAE HT,ConvAE kNN,0.9,0.9688,49,39,0.7959
+26,Bags (pre-registered),Bags (retrained),0.925,0.9561,30,33,0.7027
+26,Bags (pre-registered),Bags (held-out loss),0.85,0.8956,30,35,0.625
+26,Bags (pre-registered),DINOv2 HT,0.65,0.6766,30,43,0.4314
+27,ConvAE HT,Bags (held-out loss),0.625,0.6326,48,49,0.5645
+27,ConvAE HT,Bags (pre-registered),0.65,0.5743,48,30,0.3684
+27,ConvAE HT,DINOv2 HT,0.725,0.7224,48,48,0.6842
+27,ConvAE HT,ConvAE kNN,0.9,0.935,48,45,0.9375
+27,Bags (pre-registered),Bags (retrained),0.925,0.9605,30,23,0.7097
+27,Bags (pre-registered),Bags (held-out loss),0.825,0.8804,30,49,0.5192
+27,Bags (pre-registered),DINOv2 HT,0.725,0.7474,30,48,0.4444
+28,ConvAE HT,Bags (held-out loss),0.675,0.6384,0,31,0
+28,ConvAE HT,Bags (pre-registered),0.675,0.515,0,39,0
+28,ConvAE HT,DINOv2 HT,0.75,0.6628,0,20,0
+28,ConvAE HT,ConvAE kNN,0.875,0.9422,0,0,
+28,Bags (pre-registered),Bags (retrained),0.95,0.9658,39,0,0
+28,Bags (pre-registered),Bags (held-out loss),0.8,0.8005,39,31,0.6279
+28,Bags (pre-registered),DINOv2 HT,0.75,0.7249,39,20,0.4048
+29,ConvAE HT,Bags (held-out loss),0.75,0.7185,53,62,0.7692
+29,ConvAE HT,Bags (pre-registered),0.725,0.6482,53,38,0.5965
+29,ConvAE HT,DINOv2 HT,0.825,0.7262,53,54,0.7258
+29,ConvAE HT,ConvAE kNN,0.9,0.9537,53,0,0
+29,Bags (pre-registered),Bags (retrained),0.95,0.959,38,43,0.8837
+29,Bags (pre-registered),Bags (held-out loss),0.875,0.8905,38,62,0.5873
+29,Bags (pre-registered),DINOv2 HT,0.825,0.8529,38,54,0.6727
+30,ConvAE HT,Bags (held-out loss),0.75,0.6981,57,50,0.7833
+30,ConvAE HT,Bags (pre-registered),0.675,0.6558,57,20,0.3509
+30,ConvAE HT,DINOv2 HT,0.725,0.726,57,40,0.6167
+30,ConvAE HT,ConvAE kNN,0.9,0.9398,57,58,0.9828
+30,Bags (pre-registered),Bags (retrained),0.95,0.9726,20,39,0.5128
+30,Bags (pre-registered),Bags (held-out loss),0.85,0.9103,20,50,0.4
+30,Bags (pre-registered),DINOv2 HT,0.725,0.7774,20,40,0.3333
+31,ConvAE HT,Bags (held-out loss),0.775,0.7543,31,49,0.5686
+31,ConvAE HT,Bags (pre-registered),0.6,0.7,31,34,0.3265
+31,ConvAE HT,DINOv2 HT,0.8,0.6925,31,41,0.5319
+31,ConvAE HT,ConvAE kNN,0.925,0.9737,31,40,0.7317
+31,Bags (pre-registered),Bags (retrained),0.85,0.9467,34,28,0.7714
+31,Bags (pre-registered),Bags (held-out loss),0.75,0.8708,34,49,0.566
+31,Bags (pre-registered),DINOv2 HT,0.775,0.7998,34,41,0.6304
+32,ConvAE HT,Bags (held-out loss),0.825,0.7499,36,47,0.66
+32,ConvAE HT,Bags (pre-registered),0.7,0.6608,36,0,0
+32,ConvAE HT,DINOv2 HT,0.825,0.6745,36,40,0.7273
+32,ConvAE HT,ConvAE kNN,0.9,0.9349,36,11,0.3056
+32,Bags (pre-registered),Bags (retrained),0.825,0.9333,0,13,0
+32,Bags (pre-registered),Bags (held-out loss),0.8,0.8751,0,47,0
+32,Bags (pre-registered),DINOv2 HT,0.775,0.794,0,40,0
+33,ConvAE HT,Bags (held-out loss),0.8,0.7524,51,56,0.7541
+33,ConvAE HT,Bags (pre-registered),0.7,0.6818,51,28,0.549
+33,ConvAE HT,DINOv2 HT,0.775,0.6888,51,48,0.7069
+33,ConvAE HT,ConvAE kNN,0.875,0.9465,51,45,0.8824
+33,Bags (pre-registered),Bags (retrained),0.925,0.9666,28,26,0.7419
+33,Bags (pre-registered),Bags (held-out loss),0.875,0.9014,28,56,0.5
+33,Bags (pre-registered),DINOv2 HT,0.725,0.7714,28,48,0.4902
+34,ConvAE HT,Bags (held-out loss),0.725,0.7688,48,41,0.6792
+34,ConvAE HT,Bags (pre-registered),0.75,0.7114,48,33,0.62
+34,ConvAE HT,DINOv2 HT,0.725,0.7686,48,45,0.6909
+34,ConvAE HT,ConvAE kNN,0.925,0.9285,48,0,0
+34,Bags (pre-registered),Bags (retrained),0.9,0.9377,33,35,0.7
+34,Bags (pre-registered),Bags (held-out loss),0.75,0.8329,33,41,0.5745
+34,Bags (pre-registered),DINOv2 HT,0.625,0.7088,33,45,0.4444
+35,ConvAE HT,Bags (held-out loss),0.825,0.7661,48,45,0.7547
+35,ConvAE HT,Bags (pre-registered),0.775,0.7221,48,23,0.449
+35,ConvAE HT,DINOv2 HT,0.85,0.7621,48,25,0.5208
+35,ConvAE HT,ConvAE kNN,0.875,0.9638,48,35,0.7292
+35,Bags (pre-registered),Bags (retrained),0.875,0.963,23,12,0.5217
+35,Bags (pre-registered),Bags (held-out loss),0.825,0.8951,23,45,0.5111
+35,Bags (pre-registered),DINOv2 HT,0.775,0.836,23,25,0.5484
+36,ConvAE HT,Bags (held-out loss),0.7,0.7154,50,43,0.6909
+36,ConvAE HT,Bags (pre-registered),0.625,0.536,50,0,0
+36,ConvAE HT,DINOv2 HT,0.75,0.7331,50,39,0.6182
+36,ConvAE HT,ConvAE kNN,0.925,0.9614,50,29,0.58
+36,Bags (pre-registered),Bags (retrained),0.825,0.8954,0,0,
+36,Bags (pre-registered),Bags (held-out loss),0.75,0.7952,0,43,0
+36,Bags (pre-registered),DINOv2 HT,0.6,0.6242,0,39,0
+37,ConvAE HT,Bags (held-out loss),0.775,0.7082,46,46,0.7358
+37,ConvAE HT,Bags (pre-registered),0.725,0.7006,46,26,0.5
+37,ConvAE HT,DINOv2 HT,0.75,0.74,46,50,0.7455
+37,ConvAE HT,ConvAE kNN,0.875,0.9192,46,39,0.8085
+37,Bags (pre-registered),Bags (retrained),0.9,0.9461,26,15,0.5769
+37,Bags (pre-registered),Bags (held-out loss),0.825,0.9145,26,46,0.5652
+37,Bags (pre-registered),DINOv2 HT,0.8,0.8541,26,50,0.52
+38,ConvAE HT,Bags (held-out loss),0.725,0.7128,43,48,0.625
+38,ConvAE HT,Bags (pre-registered),0.675,0.6502,43,35,0.5
+38,ConvAE HT,DINOv2 HT,0.725,0.6976,43,42,0.6038
+38,ConvAE HT,ConvAE kNN,0.9,0.9126,43,46,0.8542
+38,Bags (pre-registered),Bags (retrained),0.925,0.9424,35,23,0.6111
+38,Bags (pre-registered),Bags (held-out loss),0.85,0.889,35,48,0.66
+38,Bags (pre-registered),DINOv2 HT,0.775,0.7871,35,42,0.6042
+39,ConvAE HT,Bags (held-out loss),0.675,0.709,62,60,0.7681
+39,ConvAE HT,Bags (pre-registered),0.65,0.6602,62,29,0.4219
+39,ConvAE HT,DINOv2 HT,0.675,0.6518,62,43,0.5909
+39,ConvAE HT,ConvAE kNN,0.95,0.9626,62,45,0.7258
+39,Bags (pre-registered),Bags (retrained),0.85,0.9297,29,25,0.7419
+39,Bags (pre-registered),Bags (held-out loss),0.85,0.9042,29,60,0.4833
+39,Bags (pre-registered),DINOv2 HT,0.7,0.7167,29,43,0.4694

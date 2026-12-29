@@ -1,0 +1,1291 @@
+setting,phase,seed,method,discoveries,false_discoveries,fdr,tdr,auc,partial_auc_fdr
+sparse,dev,0,ConvAE hitting time,33,0,0,33,0.81685,0.739654
+sparse,dev,1,ConvAE hitting time,61,8,13.1148,53,0.85816,0.742117
+sparse,dev,2,ConvAE hitting time,40,2,5,38,0.75077,0.700436
+sparse,dev,3,ConvAE hitting time,72,11,15.2778,61,0.88765,0.733318
+sparse,dev,4,ConvAE hitting time,50,6,12,44,0.84516,0.718587
+sparse,dev,5,ConvAE hitting time,40,3,7.5,37,0.85545,0.724419
+sparse,dev,6,ConvAE hitting time,70,11,15.7143,59,0.87885,0.741363
+sparse,dev,7,ConvAE hitting time,47,4,8.51064,43,0.83236,0.716425
+sparse,dev,8,ConvAE hitting time,50,4,8,46,0.82521,0.718436
+sparse,dev,9,ConvAE hitting time,60,9,15,51,0.81978,0.731056
+sparse,dev,0,DINOv2 hitting time,37,1,2.7027,36,0.77661,0.705212
+sparse,dev,0,Bags (held-out loss),28,1,3.57143,27,0.83909,0.677659
+sparse,dev,0,Bags + HT (pre-registered),52,5,9.61538,47,0.818085,0.727511
+sparse,dev,1,DINOv2 hitting time,57,7,12.2807,50,0.83104,0.736436
+sparse,dev,1,Bags (held-out loss),62,8,12.9032,54,0.89896,0.740458
+sparse,dev,1,Bags + HT (pre-registered),47,2,4.25532,45,0.88741,0.740885
+sparse,dev,2,DINOv2 hitting time,37,3,8.10811,34,0.81421,0.670318
+sparse,dev,2,Bags (held-out loss),30,2,6.66667,28,0.84067,0.67952
+sparse,dev,2,Bags + HT (pre-registered),25,2,8,23,0.833435,0.637385
+sparse,dev,3,DINOv2 hitting time,61,7,11.4754,54,0.86202,0.743425
+sparse,dev,3,Bags (held-out loss),40,2,5,38,0.88795,0.738598
+sparse,dev,3,Bags + HT (pre-registered),72,13,18.0556,59,0.898695,0.74624
+sparse,dev,4,DINOv2 hitting time,50,2,4,48,0.84372,0.752475
+sparse,dev,4,Bags (held-out loss),50,1,2,49,0.8923,0.789581
+sparse,dev,4,Bags + HT (pre-registered),46,1,2.17391,45,0.87853,0.78669
+sparse,dev,5,DINOv2 hitting time,27,0,0,27,0.83492,0.728341
+sparse,dev,5,Bags (held-out loss),60,7,11.6667,53,0.86139,0.739905
+sparse,dev,5,Bags + HT (pre-registered),55,6,10.9091,49,0.874625,0.738045
+sparse,dev,6,DINOv2 hitting time,53,4,7.54717,49,0.80799,0.731358
+sparse,dev,6,Bags (held-out loss),46,3,6.52174,43,0.89448,0.729899
+sparse,dev,6,Bags + HT (pre-registered),42,2,4.7619,40,0.87264,0.716802
+sparse,dev,7,DINOv2 hitting time,52,6,11.5385,46,0.82832,0.719542
+sparse,dev,7,Bags (held-out loss),56,3,5.35714,53,0.85119,0.757
+sparse,dev,7,Bags + HT (pre-registered),44,4,9.09091,40,0.85647,0.704006
+sparse,dev,8,DINOv2 hitting time,44,1,2.27273,43,0.86555,0.735128
+sparse,dev,8,Bags (held-out loss),42,2,4.7619,40,0.87831,0.749559
+sparse,dev,8,Bags + HT (pre-registered),50,4,8,46,0.894545,0.738296
+sparse,dev,9,DINOv2 hitting time,43,3,6.97674,40,0.78297,0.709536
+sparse,dev,9,Bags (held-out loss),51,6,11.7647,45,0.87229,0.701391
+sparse,dev,9,Bags + HT (pre-registered),54,5,9.25926,49,0.856635,0.740559
+sparse,dev,0,evidence-only,12,2,16.6667,10,0.82188,0.609732
+sparse,dev,0,mrf-selected,21,2,9.52381,19,0.85977,0.641207
+sparse,dev,0,mrf-default,21,2,9.52381,19,0.85977,0.641207
+sparse,dev,0,graph-only-selected,0,0,0,0,0.65574,0.498162
+sparse,dev,0,mrf-J1,14,2,14.2857,12,0.83676,0.613955
+sparse,dev,0,mrf-J2,15,2,13.3333,13,0.84766,0.621849
+sparse,dev,0,mrf-J4,21,2,9.52381,19,0.85977,0.641207
+sparse,dev,0,mrf-J8,44,6,13.6364,38,0.87041,0.671777
+sparse,dev,0,mrf-J16,45,5,11.1111,40,0.87353,0.695559
+sparse,dev,0,mrf-convae-selected,30,4,13.3333,26,0.86506,0.638542
+sparse,dev,0,mrf-convae-default,30,4,13.3333,26,0.86506,0.638542
+sparse,dev,0,graph-only-convae-selected,0,0,0,0,0.54297,0.500978
+sparse,dev,0,mrf-convae-J1,13,2,15.3846,11,0.84027,0.614207
+sparse,dev,0,mrf-convae-J2,20,3,15,17,0.85246,0.621045
+sparse,dev,0,mrf-convae-J4,30,4,13.3333,26,0.86506,0.638542
+sparse,dev,0,mrf-convae-J8,40,5,12.5,35,0.87069,0.684095
+sparse,dev,0,mrf-convae-J16,41,4,9.7561,37,0.86613,0.699581
+sparse,dev,1,evidence-only,32,1,3.125,31,0.90758,0.706067
+sparse,dev,1,mrf-selected,45,2,4.44444,43,0.91153,0.754838
+sparse,dev,1,mrf-default,44,2,4.54545,42,0.91592,0.741162
+sparse,dev,1,graph-only-selected,0,0,0,0,0.63927,0.497207
+sparse,dev,1,mrf-J1,35,1,2.85714,34,0.91151,0.714765
+sparse,dev,1,mrf-J2,42,2,4.7619,40,0.91363,0.727034
+sparse,dev,1,mrf-J4,44,2,4.54545,42,0.91592,0.741162
+sparse,dev,1,mrf-J8,45,2,4.44444,43,0.91153,0.754838
+sparse,dev,1,mrf-J16,48,2,4.16667,46,0.89939,0.753531
+sparse,dev,1,mrf-convae-selected,68,10,14.7059,58,0.91108,0.754888
+sparse,dev,1,mrf-convae-default,68,10,14.7059,58,0.91108,0.754888
+sparse,dev,1,graph-only-convae-selected,0,0,0,0,0.51873,0.50867
+sparse,dev,1,mrf-convae-J1,41,3,7.31707,38,0.91185,0.716223
+sparse,dev,1,mrf-convae-J2,52,5,9.61538,47,0.91387,0.732715
+sparse,dev,1,mrf-convae-J4,68,10,14.7059,58,0.91108,0.754888
+sparse,dev,1,mrf-convae-J8,64,8,12.5,56,0.89601,0.754385
+sparse,dev,1,mrf-convae-J16,56,6,10.7143,50,0.86669,0.732916
+sparse,dev,2,evidence-only,0,0,0,0,0.80632,0.576698
+sparse,dev,2,mrf-selected,35,5,14.2857,30,0.81051,0.656492
+sparse,dev,2,mrf-default,0,0,0,0,0.82006,0.593341
+sparse,dev,2,graph-only-selected,26,1,3.84615,25,0.77704,0.662425
+sparse,dev,2,mrf-J1,0,0,0,0,0.81296,0.578961
+sparse,dev,2,mrf-J2,0,0,0,0,0.81716,0.581777
+sparse,dev,2,mrf-J4,0,0,0,0,0.82006,0.593341
+sparse,dev,2,mrf-J8,30,6,20,24,0.81928,0.620592
+sparse,dev,2,mrf-J16,35,5,14.2857,30,0.81051,0.656492
+sparse,dev,2,mrf-convae-selected,40,3,7.5,37,0.80785,0.683592
+sparse,dev,2,mrf-convae-default,42,10,23.8095,32,0.83185,0.609279
+sparse,dev,2,graph-only-convae-selected,0,0,0,0,0.67778,0.58233
+sparse,dev,2,mrf-convae-J1,0,0,0,0,0.81724,0.583637
+sparse,dev,2,mrf-convae-J2,0,0,0,0,0.82609,0.589721
+sparse,dev,2,mrf-convae-J4,42,10,23.8095,32,0.83185,0.609279
+sparse,dev,2,mrf-convae-J8,23,1,4.34783,22,0.82366,0.642162
+sparse,dev,2,mrf-convae-J16,40,3,7.5,37,0.80785,0.683592
+sparse,dev,3,evidence-only,61,11,18.0328,50,0.89649,0.711799
+sparse,dev,3,mrf-selected,68,9,13.2353,59,0.89443,0.764492
+sparse,dev,3,mrf-default,70,12,17.1429,58,0.90528,0.746743
+sparse,dev,3,graph-only-selected,62,8,12.9032,54,0.86344,0.751771
+sparse,dev,3,mrf-J1,65,11,16.9231,54,0.90113,0.723112
+sparse,dev,3,mrf-J2,65,11,16.9231,54,0.90351,0.734777
+sparse,dev,3,mrf-J4,70,12,17.1429,58,0.90528,0.746743
+sparse,dev,3,mrf-J8,64,8,12.5,56,0.90251,0.761324
+sparse,dev,3,mrf-J16,68,9,13.2353,59,0.89443,0.764492
+sparse,dev,3,mrf-convae-selected,59,3,5.08475,56,0.90241,0.772235
+sparse,dev,3,mrf-convae-default,59,3,5.08475,56,0.90241,0.772235
+sparse,dev,3,graph-only-convae-selected,0,0,0,0,0.5152,0.499067
+sparse,dev,3,mrf-convae-J1,59,6,10.1695,53,0.90174,0.742218
+sparse,dev,3,mrf-convae-J2,65,7,10.7692,58,0.90443,0.761777
+sparse,dev,3,mrf-convae-J4,59,3,5.08475,56,0.90241,0.772235
+sparse,dev,3,mrf-convae-J8,60,4,6.66667,56,0.89237,0.775453
+sparse,dev,3,mrf-convae-J16,71,10,14.0845,61,0.87664,0.777665
+sparse,dev,4,evidence-only,40,5,12.5,35,0.887,0.67605
+sparse,dev,4,mrf-selected,55,3,5.45455,52,0.90268,0.768715
+sparse,dev,4,mrf-default,55,3,5.45455,52,0.90268,0.768715
+sparse,dev,4,graph-only-selected,0,0,0,0,0.66316,0.510581
+sparse,dev,4,mrf-J1,44,5,11.3636,39,0.89039,0.693799
+sparse,dev,4,mrf-J2,52,5,9.61538,47,0.8953,0.721804
+sparse,dev,4,mrf-J4,55,3,5.45455,52,0.90268,0.768715
+sparse,dev,4,mrf-J8,60,3,5,57,0.90944,0.796972
+sparse,dev,4,mrf-J16,48,1,2.08333,47,0.91248,0.802855
+sparse,dev,4,mrf-convae-selected,52,5,9.61538,47,0.8912,0.730453
+sparse,dev,4,mrf-convae-default,44,2,4.54545,42,0.89066,0.75167
+sparse,dev,4,graph-only-convae-selected,0,0,0,0,0.55826,0.510078
+sparse,dev,4,mrf-convae-J1,47,5,10.6383,42,0.88993,0.698525
+sparse,dev,4,mrf-convae-J2,52,5,9.61538,47,0.8912,0.730453
+sparse,dev,4,mrf-convae-J4,44,2,4.54545,42,0.89066,0.75167
+sparse,dev,4,mrf-convae-J8,42,1,2.38095,41,0.88726,0.745737
+sparse,dev,4,mrf-convae-J16,43,1,2.32558,42,0.87604,0.725073
+sparse,dev,5,evidence-only,0,0,0,0,0.85636,0.640251
+sparse,dev,5,mrf-selected,22,1,4.54545,21,0.89469,0.68852
+sparse,dev,5,mrf-default,22,1,4.54545,21,0.89469,0.68852
+sparse,dev,5,graph-only-selected,0,0,0,0,0.67802,0.50133
+sparse,dev,5,mrf-J1,22,1,4.54545,21,0.86965,0.651564
+sparse,dev,5,mrf-J2,24,1,4.16667,23,0.88054,0.665291
+sparse,dev,5,mrf-J4,22,1,4.54545,21,0.89469,0.68852
+sparse,dev,5,mrf-J8,31,0,0,31,0.90711,0.71743
+sparse,dev,5,mrf-J16,31,0,0,31,0.91187,0.743073
+sparse,dev,5,mrf-convae-selected,51,5,9.80392,46,0.87698,0.738447
+sparse,dev,5,mrf-convae-default,54,7,12.963,47,0.88023,0.71733
+sparse,dev,5,graph-only-convae-selected,32,1,3.125,31,0.78429,0.665642
+sparse,dev,5,mrf-convae-J1,44,6,13.6364,38,0.86847,0.665291
+sparse,dev,5,mrf-convae-J2,47,6,12.766,41,0.87482,0.685905
+sparse,dev,5,mrf-convae-J4,54,7,12.963,47,0.88023,0.71733
+sparse,dev,5,mrf-convae-J8,51,5,9.80392,46,0.87698,0.738447
+sparse,dev,5,mrf-convae-J16,42,1,2.38095,41,0.86369,0.741061
+sparse,dev,6,evidence-only,0,0,0,0,0.89637,0.637084
+sparse,dev,6,mrf-selected,32,1,3.125,31,0.89757,0.715821
+sparse,dev,6,mrf-default,0,0,0,0,0.90454,0.67781
+sparse,dev,6,graph-only-selected,0,0,0,0,0.64684,0.508318
+sparse,dev,6,mrf-J1,0,0,0,0,0.90197,0.644827
+sparse,dev,6,mrf-J2,0,0,0,0,0.90459,0.653475
+sparse,dev,6,mrf-J4,0,0,0,0,0.90454,0.67781
+sparse,dev,6,mrf-J8,32,1,3.125,31,0.89757,0.715821
+sparse,dev,6,mrf-J16,41,2,4.87805,39,0.88464,0.739
+sparse,dev,6,mrf-convae-selected,42,4,9.52381,38,0.90268,0.690682
+sparse,dev,6,mrf-convae-default,42,4,9.52381,38,0.90268,0.690682
+sparse,dev,6,graph-only-convae-selected,0,0,0,0,0.56083,0.497207
+sparse,dev,6,mrf-convae-J1,0,0,0,0,0.90167,0.652419
+sparse,dev,6,mrf-convae-J2,0,0,0,0,0.90446,0.667453
+sparse,dev,6,mrf-convae-J4,42,4,9.52381,38,0.90268,0.690682
+sparse,dev,6,mrf-convae-J8,42,4,9.52381,38,0.89139,0.704408
+sparse,dev,6,mrf-convae-J16,53,9,16.9811,44,0.87412,0.699229
+sparse,dev,7,evidence-only,0,0,0,0,0.8492,0.635827
+sparse,dev,7,mrf-selected,10,0,0,10,0.88254,0.679469
+sparse,dev,7,mrf-default,10,0,0,10,0.88254,0.679469
+sparse,dev,7,graph-only-selected,0,0,0,0,0.63601,0.517872
+sparse,dev,7,mrf-J1,0,0,0,0,0.86193,0.64719
+sparse,dev,7,mrf-J2,0,0,0,0,0.8721,0.665291
+sparse,dev,7,mrf-J4,10,0,0,10,0.88254,0.679469
+sparse,dev,7,mrf-J8,23,0,0,23,0.88751,0.702849
+sparse,dev,7,mrf-J16,53,6,11.3208,47,0.88549,0.725173
+sparse,dev,7,mrf-convae-selected,51,6,11.7647,45,0.85061,0.720598
+sparse,dev,7,mrf-convae-default,16,0,0,16,0.87661,0.70843
+sparse,dev,7,graph-only-convae-selected,50,7,14,43,0.80229,0.704559
+sparse,dev,7,mrf-convae-J1,0,0,0,0,0.86275,0.655335
+sparse,dev,7,mrf-convae-J2,0,0,0,0,0.87169,0.672229
+sparse,dev,7,mrf-convae-J4,16,0,0,16,0.87661,0.70843
+sparse,dev,7,mrf-convae-J8,49,5,10.2041,44,0.86981,0.722911
+sparse,dev,7,mrf-convae-J16,51,6,11.7647,45,0.85061,0.720598
+sparse,dev,8,evidence-only,34,4,11.7647,30,0.88932,0.651966
+sparse,dev,8,mrf-selected,53,6,11.3208,47,0.90226,0.713559
+sparse,dev,8,mrf-default,53,6,11.3208,47,0.90226,0.713559
+sparse,dev,8,graph-only-selected,0,0,0,0,0.60715,0.501832
+sparse,dev,8,mrf-J1,36,4,11.1111,32,0.89367,0.667402
+sparse,dev,8,mrf-J2,44,5,11.3636,39,0.89783,0.683391
+sparse,dev,8,mrf-J4,53,6,11.3208,47,0.90226,0.713559
+sparse,dev,8,mrf-J8,53,4,7.54717,49,0.90124,0.739
+sparse,dev,8,mrf-J16,52,3,5.76923,49,0.88903,0.750263
+sparse,dev,8,mrf-convae-selected,54,4,7.40741,50,0.90365,0.73538
+sparse,dev,8,mrf-convae-default,54,4,7.40741,50,0.90365,0.73538
+sparse,dev,8,graph-only-convae-selected,0,0,0,0,0.57971,0.507765
+sparse,dev,8,mrf-convae-J1,41,5,12.1951,36,0.89591,0.681581
+sparse,dev,8,mrf-convae-J2,47,6,12.766,41,0.89977,0.706419
+sparse,dev,8,mrf-convae-J4,54,4,7.40741,50,0.90365,0.73538
+sparse,dev,8,mrf-convae-J8,54,4,7.40741,50,0.90004,0.741564
+sparse,dev,8,mrf-convae-J16,52,4,7.69231,48,0.8854,0.737844
+sparse,dev,9,evidence-only,0,0,0,0,0.88022,0.571218
+sparse,dev,9,mrf-selected,36,3,8.33333,33,0.86412,0.682385
+sparse,dev,9,mrf-default,0,0,0,0,0.87555,0.587056
+sparse,dev,9,graph-only-selected,42,2,4.7619,40,0.83377,0.725978
+sparse,dev,9,mrf-J1,0,0,0,0,0.88141,0.573531
+sparse,dev,9,mrf-J2,0,0,0,0,0.88002,0.577704
+sparse,dev,9,mrf-J4,0,0,0,0,0.87555,0.587056
+sparse,dev,9,mrf-J8,12,0,0,12,0.87033,0.616922
+sparse,dev,9,mrf-J16,36,3,8.33333,33,0.86412,0.682385
+sparse,dev,9,mrf-convae-selected,46,11,23.913,35,0.88853,0.611391
+sparse,dev,9,mrf-convae-default,46,11,23.913,35,0.88853,0.611391
+sparse,dev,9,graph-only-convae-selected,0,0,0,0,0.53833,0.497207
+sparse,dev,9,mrf-convae-J1,0,0,0,0,0.88724,0.573983
+sparse,dev,9,mrf-convae-J2,0,0,0,0,0.89029,0.581777
+sparse,dev,9,mrf-convae-J4,46,11,23.913,35,0.88853,0.611391
+sparse,dev,9,mrf-convae-J8,59,11,18.6441,48,0.87642,0.699179
+sparse,dev,9,mrf-convae-J16,52,4,7.69231,48,0.85446,0.731006
+sparse,dev,0,v1-mrf-selected,15,2,13.3333,13,0.84525,0.614006
+sparse,dev,0,v1-mrf-default,14,2,14.2857,12,0.85148,0.603447
+sparse,dev,1,v1-mrf-selected,37,1,2.7027,36,0.91377,0.716173
+sparse,dev,1,v1-mrf-default,37,1,2.7027,36,0.91377,0.716173
+sparse,dev,2,v1-mrf-selected,0,0,0,0,0.81343,0.573682
+sparse,dev,2,v1-mrf-default,0,0,0,0,0.81343,0.573682
+sparse,dev,3,v1-mrf-selected,0,0,0,0,0.88331,0.626123
+sparse,dev,3,v1-mrf-default,58,10,17.2414,48,0.8993,0.710291
+sparse,dev,4,v1-mrf-selected,43,5,11.6279,38,0.88975,0.690631
+sparse,dev,4,v1-mrf-default,49,5,10.2041,44,0.89676,0.706419
+sparse,dev,5,v1-mrf-selected,22,1,4.54545,21,0.88683,0.64533
+sparse,dev,5,v1-mrf-default,22,1,4.54545,21,0.88683,0.64533
+sparse,dev,6,v1-mrf-selected,0,0,0,0,0.89674,0.633212
+sparse,dev,6,v1-mrf-default,0,0,0,0,0.89674,0.633212
+sparse,dev,7,v1-mrf-selected,0,0,0,0,0.8791,0.664838
+sparse,dev,7,v1-mrf-default,0,0,0,0,0.8791,0.664838
+sparse,dev,8,v1-mrf-selected,43,5,11.6279,38,0.89699,0.676151
+sparse,dev,8,v1-mrf-default,43,5,11.6279,38,0.89699,0.676151
+sparse,dev,9,v1-mrf-selected,0,0,0,0,0.87194,0.583235
+sparse,dev,9,v1-mrf-default,0,0,0,0,0.87194,0.583235
+sparse,confirm,20,evidence-only,0,0,0,0,0.83904,0.645832
+sparse,confirm,20,mrf-selected,32,1,3.125,31,0.84578,0.718536
+sparse,confirm,20,mrf-default,11,0,0,11,0.84341,0.688469
+sparse,confirm,20,graph-only-selected,31,1,3.22581,30,0.81466,0.700436
+sparse,confirm,20,mrf-J1,0,0,0,0,0.8407,0.65433
+sparse,confirm,20,mrf-J2,0,0,0,0,0.84224,0.663028
+sparse,confirm,20,mrf-J4,11,0,0,11,0.84341,0.688469
+sparse,confirm,20,mrf-J8,11,0,0,11,0.84658,0.710341
+sparse,confirm,20,mrf-J16,32,1,3.125,31,0.84578,0.718536
+sparse,confirm,20,mrf-convae-selected,42,2,4.7619,40,0.83305,0.714162
+sparse,confirm,20,mrf-convae-default,38,2,5.26316,36,0.85198,0.713257
+sparse,confirm,20,graph-only-convae-selected,25,2,8,23,0.70471,0.625771
+sparse,confirm,20,mrf-convae-J1,0,0,0,0,0.84487,0.663832
+sparse,confirm,20,mrf-convae-J2,11,0,0,11,0.84867,0.684397
+sparse,confirm,20,mrf-convae-J4,38,2,5.26316,36,0.85198,0.713257
+sparse,confirm,20,mrf-convae-J8,42,2,4.7619,40,0.84735,0.732816
+sparse,confirm,20,mrf-convae-J16,42,2,4.7619,40,0.83305,0.714162
+sparse,confirm,21,evidence-only,20,4,20,16,0.84377,0.583687
+sparse,confirm,21,mrf-selected,44,8,18.1818,36,0.86434,0.640453
+sparse,confirm,21,mrf-default,44,8,18.1818,36,0.86434,0.640453
+sparse,confirm,21,graph-only-selected,0,0,0,0,0.67591,0.500425
+sparse,confirm,21,mrf-J1,31,7,22.5806,24,0.8509,0.591078
+sparse,confirm,21,mrf-J2,32,7,21.875,25,0.85614,0.599777
+sparse,confirm,21,mrf-J4,44,8,18.1818,36,0.86434,0.640453
+sparse,confirm,21,mrf-J8,61,12,19.6721,49,0.86943,0.680626
+sparse,confirm,21,mrf-J16,58,8,13.7931,50,0.86855,0.716978
+sparse,confirm,21,mrf-convae-selected,52,4,7.69231,48,0.86804,0.718536
+sparse,confirm,21,mrf-convae-default,55,8,14.5455,47,0.86756,0.682084
+sparse,confirm,21,graph-only-convae-selected,58,10,17.2414,48,0.8259,0.722709
+sparse,confirm,21,mrf-convae-J1,31,6,19.3548,25,0.85296,0.599324
+sparse,confirm,21,mrf-convae-J2,43,8,18.6047,35,0.86046,0.623609
+sparse,confirm,21,mrf-convae-J4,55,8,14.5455,47,0.86756,0.682084
+sparse,confirm,21,mrf-convae-J8,52,4,7.69231,48,0.86804,0.718536
+sparse,confirm,21,mrf-convae-J16,53,3,5.66038,50,0.85977,0.740659
+sparse,confirm,22,evidence-only,31,6,19.3548,25,0.81601,0.609883
+sparse,confirm,22,mrf-selected,50,9,18,41,0.85099,0.663128
+sparse,confirm,22,mrf-default,50,9,18,41,0.85099,0.663128
+sparse,confirm,22,graph-only-selected,0,0,0,0,0.68094,0.506961
+sparse,confirm,22,mrf-J1,40,7,17.5,33,0.82957,0.619385
+sparse,confirm,22,mrf-J2,42,7,16.6667,35,0.83966,0.631251
+sparse,confirm,22,mrf-J4,50,9,18,41,0.85099,0.663128
+sparse,confirm,22,mrf-J8,55,8,14.5455,47,0.85944,0.703251
+sparse,confirm,22,mrf-J16,55,7,12.7273,48,0.86372,0.723715
+sparse,confirm,22,mrf-convae-selected,51,8,15.6863,43,0.85017,0.680123
+sparse,confirm,22,mrf-convae-default,51,8,15.6863,43,0.85017,0.680123
+sparse,confirm,22,graph-only-convae-selected,0,0,0,0,0.56254,0.508721
+sparse,confirm,22,mrf-convae-J1,38,6,15.7895,32,0.83208,0.622101
+sparse,confirm,22,mrf-convae-J2,40,7,17.5,33,0.84213,0.631905
+sparse,confirm,22,mrf-convae-J4,51,8,15.6863,43,0.85017,0.680123
+sparse,confirm,22,mrf-convae-J8,48,4,8.33333,44,0.8497,0.719291
+sparse,confirm,22,mrf-convae-J16,51,5,9.80392,46,0.84204,0.729246
+sparse,confirm,23,evidence-only,50,19,38,31,0.84954,0.565184
+sparse,confirm,23,mrf-selected,63,20,31.746,43,0.86952,0.631
+sparse,confirm,23,mrf-default,56,19,33.9286,37,0.86734,0.595905
+sparse,confirm,23,graph-only-selected,34,2,5.88235,32,0.8115,0.667905
+sparse,confirm,23,mrf-J1,53,20,37.7358,33,0.85712,0.570715
+sparse,confirm,23,mrf-J2,55,21,38.1818,34,0.86207,0.577503
+sparse,confirm,23,mrf-J4,56,19,33.9286,37,0.86734,0.595905
+sparse,confirm,23,mrf-J8,63,20,31.746,43,0.86952,0.631
+sparse,confirm,23,mrf-J16,54,11,20.3704,43,0.86898,0.678615
+sparse,confirm,23,mrf-convae-selected,63,15,23.8095,48,0.87041,0.628436
+sparse,confirm,23,mrf-convae-default,63,15,23.8095,48,0.87041,0.628436
+sparse,confirm,23,graph-only-convae-selected,0,0,0,0,0.52877,0.50133
+sparse,confirm,23,mrf-convae-J1,62,23,37.0968,39,0.85802,0.57157
+sparse,confirm,23,mrf-convae-J2,63,22,34.9206,41,0.86469,0.582631
+sparse,confirm,23,mrf-convae-J4,63,15,23.8095,48,0.87041,0.628436
+sparse,confirm,23,mrf-convae-J8,65,17,26.1538,48,0.86684,0.713106
+sparse,confirm,23,mrf-convae-J16,66,16,24.2424,50,0.85151,0.735933
+sparse,confirm,24,evidence-only,0,0,0,0,0.90316,0.736335
+sparse,confirm,24,mrf-selected,51,2,3.92157,49,0.911,0.789179
+sparse,confirm,24,mrf-default,44,1,2.27273,43,0.91646,0.773743
+sparse,confirm,24,graph-only-selected,50,4,8,46,0.86943,0.728693
+sparse,confirm,24,mrf-J1,0,0,0,0,0.90856,0.747698
+sparse,confirm,24,mrf-J2,0,0,0,0,0.91267,0.752223
+sparse,confirm,24,mrf-J4,44,1,2.27273,43,0.91646,0.773743
+sparse,confirm,24,mrf-J8,45,1,2.22222,44,0.9166,0.785559
+sparse,confirm,24,mrf-J16,51,2,3.92157,49,0.911,0.789179
+sparse,confirm,24,mrf-convae-selected,53,3,5.66038,50,0.87263,0.767559
+sparse,confirm,24,mrf-convae-default,58,3,5.17241,55,0.91154,0.774497
+sparse,confirm,24,graph-only-convae-selected,55,6,10.9091,49,0.82479,0.742419
+sparse,confirm,24,mrf-convae-J1,21,1,4.7619,20,0.9102,0.754587
+sparse,confirm,24,mrf-convae-J2,50,2,4,48,0.91293,0.76957
+sparse,confirm,24,mrf-convae-J4,58,3,5.17241,55,0.91154,0.774497
+sparse,confirm,24,mrf-convae-J8,59,4,6.77966,55,0.89686,0.773492
+sparse,confirm,24,mrf-convae-J16,53,3,5.66038,50,0.87263,0.767559
+sparse,confirm,25,evidence-only,42,3,7.14286,39,0.91378,0.696011
+sparse,confirm,25,mrf-selected,50,4,8,46,0.90875,0.724872
+sparse,confirm,25,mrf-default,50,4,8,46,0.90875,0.724872
+sparse,confirm,25,graph-only-selected,0,0,0,0,0.59081,0.497207
+sparse,confirm,25,mrf-J1,50,5,10,45,0.91385,0.705162
+sparse,confirm,25,mrf-J2,46,3,6.52174,43,0.91288,0.70838
+sparse,confirm,25,mrf-J4,50,4,8,46,0.90875,0.724872
+sparse,confirm,25,mrf-J8,62,9,14.5161,53,0.89705,0.740207
+sparse,confirm,25,mrf-J16,57,6,10.5263,51,0.88133,0.74257
+sparse,confirm,25,mrf-convae-selected,57,7,12.2807,50,0.90433,0.73352
+sparse,confirm,25,mrf-convae-default,57,7,12.2807,50,0.90433,0.73352
+sparse,confirm,25,graph-only-convae-selected,0,0,0,0,0.48532,0.503642
+sparse,confirm,25,mrf-convae-J1,52,6,11.5385,46,0.91459,0.705212
+sparse,confirm,25,mrf-convae-J2,57,7,12.2807,50,0.91323,0.713559
+sparse,confirm,25,mrf-convae-J4,57,7,12.2807,50,0.90433,0.73352
+sparse,confirm,25,mrf-convae-J8,53,5,9.43396,48,0.88044,0.736436
+sparse,confirm,25,mrf-convae-J16,62,11,17.7419,51,0.84353,0.734626
+sparse,confirm,26,evidence-only,34,4,11.7647,30,0.880815,0.651313
+sparse,confirm,26,mrf-selected,46,5,10.8696,41,0.89437,0.698877
+sparse,confirm,26,mrf-default,41,5,12.1951,36,0.89716,0.664888
+sparse,confirm,26,graph-only-selected,28,1,3.57143,27,0.86162,0.68133
+sparse,confirm,26,mrf-J1,45,7,15.5556,38,0.88774,0.655385
+sparse,confirm,26,mrf-J2,42,6,14.2857,36,0.89292,0.660011
+sparse,confirm,26,mrf-J4,41,5,12.1951,36,0.89716,0.664888
+sparse,confirm,26,mrf-J8,46,7,15.2174,39,0.89771,0.676955
+sparse,confirm,26,mrf-J16,46,5,10.8696,41,0.89437,0.698877
+sparse,confirm,26,mrf-convae-selected,46,3,6.52174,43,0.86636,0.711849
+sparse,confirm,26,mrf-convae-default,48,5,10.4167,43,0.89949,0.698073
+sparse,confirm,26,graph-only-convae-selected,28,2,7.14286,26,0.76401,0.654682
+sparse,confirm,26,mrf-convae-J1,37,4,10.8108,33,0.89053,0.657346
+sparse,confirm,26,mrf-convae-J2,39,4,10.2564,35,0.89667,0.66876
+sparse,confirm,26,mrf-convae-J4,48,5,10.4167,43,0.89949,0.698073
+sparse,confirm,26,mrf-convae-J8,50,5,10,45,0.88998,0.708631
+sparse,confirm,26,mrf-convae-J16,46,3,6.52174,43,0.86636,0.711849
+sparse,confirm,27,evidence-only,33,3,9.09091,30,0.86442,0.673838
+sparse,confirm,27,mrf-selected,44,4,9.09091,40,0.88168,0.698626
+sparse,confirm,27,mrf-default,44,4,9.09091,40,0.88168,0.698626
+sparse,confirm,27,graph-only-selected,0,0,0,0,0.63703,0.508218
+sparse,confirm,27,mrf-J1,40,4,10,36,0.87012,0.678413
+sparse,confirm,27,mrf-J2,43,5,11.6279,38,0.87538,0.686156
+sparse,confirm,27,mrf-J4,44,4,9.09091,40,0.88168,0.698626
+sparse,confirm,27,mrf-J8,50,4,8,46,0.88743,0.732413
+sparse,confirm,27,mrf-J16,44,2,4.54545,42,0.88565,0.747547
+sparse,confirm,27,mrf-convae-selected,44,5,11.3636,39,0.88345,0.689676
+sparse,confirm,27,mrf-convae-default,44,5,11.3636,39,0.88345,0.689676
+sparse,confirm,27,graph-only-convae-selected,0,0,0,0,0.52408,0.502335
+sparse,confirm,27,mrf-convae-J1,42,4,9.52381,38,0.87255,0.679369
+sparse,confirm,27,mrf-convae-J2,42,3,7.14286,39,0.87869,0.685302
+sparse,confirm,27,mrf-convae-J4,44,5,11.3636,39,0.88345,0.689676
+sparse,confirm,27,mrf-convae-J8,47,5,10.6383,42,0.8781,0.700134
+sparse,confirm,27,mrf-convae-J16,37,4,10.8108,33,0.85226,0.664034
+sparse,confirm,28,evidence-only,43,4,9.30233,39,0.91136,0.705162
+sparse,confirm,28,mrf-selected,43,1,2.32558,42,0.92658,0.737089
+sparse,confirm,28,mrf-default,43,1,2.32558,42,0.92658,0.737089
+sparse,confirm,28,graph-only-selected,0,0,0,0,0.701,0.504547
+sparse,confirm,28,mrf-J1,43,4,9.30233,39,0.91718,0.712855
+sparse,confirm,28,mrf-J2,41,2,4.87805,39,0.92202,0.720196
+sparse,confirm,28,mrf-J4,43,1,2.32558,42,0.92658,0.737089
+sparse,confirm,28,mrf-J8,46,1,2.17391,45,0.92427,0.740659
+sparse,confirm,28,mrf-J16,32,0,0,32,0.91249,0.742218
+sparse,confirm,28,mrf-convae-selected,37,0,0,37,0.92947,0.72648
+sparse,confirm,28,mrf-convae-default,37,0,0,37,0.92947,0.72648
+sparse,confirm,28,graph-only-convae-selected,0,0,0,0,0.58674,0.504547
+sparse,confirm,28,mrf-convae-J1,40,2,5,38,0.91925,0.712855
+sparse,confirm,28,mrf-convae-J2,39,1,2.5641,38,0.9245,0.720447
+sparse,confirm,28,mrf-convae-J4,37,0,0,37,0.92947,0.72648
+sparse,confirm,28,mrf-convae-J8,14,0,0,14,0.92305,0.717883
+sparse,confirm,28,mrf-convae-J16,13,0,0,13,0.9008,0.694804
+sparse,confirm,29,evidence-only,50,12,24,38,0.83694,0.631704
+sparse,confirm,29,mrf-selected,48,10,20.8333,38,0.84577,0.643922
+sparse,confirm,29,mrf-default,62,16,25.8065,46,0.85996,0.671173
+sparse,confirm,29,graph-only-selected,0,0,0,0,0.6095,0.500475
+sparse,confirm,29,mrf-J1,48,10,20.8333,38,0.84577,0.643922
+sparse,confirm,29,mrf-J2,55,13,23.6364,42,0.85214,0.657145
+sparse,confirm,29,mrf-J4,62,16,25.8065,46,0.85996,0.671173
+sparse,confirm,29,mrf-J8,61,13,21.3115,48,0.86398,0.701894
+sparse,confirm,29,mrf-J16,54,7,12.963,47,0.8659,0.720095
+sparse,confirm,29,mrf-convae-selected,34,3,8.82353,31,0.84213,0.669816
+sparse,confirm,29,mrf-convae-default,56,10,17.8571,46,0.8644,0.681028
+sparse,confirm,29,graph-only-convae-selected,50,3,6,47,0.81712,0.742318
+sparse,confirm,29,mrf-convae-J1,52,11,21.1538,41,0.84866,0.646335
+sparse,confirm,29,mrf-convae-J2,56,11,19.6429,45,0.85704,0.656039
+sparse,confirm,29,mrf-convae-J4,56,10,17.8571,46,0.8644,0.681028
+sparse,confirm,29,mrf-convae-J8,52,7,13.4615,45,0.86197,0.70838
+sparse,confirm,29,mrf-convae-J16,34,3,8.82353,31,0.84213,0.669816
+sparse,confirm,30,evidence-only,21,1,4.7619,20,0.86478,0.680223
+sparse,confirm,30,mrf-selected,44,2,4.54545,42,0.88463,0.74976
+sparse,confirm,30,mrf-default,44,2,4.54545,42,0.88463,0.74976
+sparse,confirm,30,graph-only-selected,0,0,0,0,0.63177,0.497207
+sparse,confirm,30,mrf-J1,22,1,4.54545,21,0.87269,0.707877
+sparse,confirm,30,mrf-J2,33,1,3.0303,32,0.87832,0.726128
+sparse,confirm,30,mrf-J4,44,2,4.54545,42,0.88463,0.74976
+sparse,confirm,30,mrf-J8,56,2,3.57143,54,0.88881,0.761978
+sparse,confirm,30,mrf-J16,56,3,5.35714,53,0.88774,0.765196
+sparse,confirm,30,mrf-convae-selected,55,2,3.63636,53,0.88132,0.770726
+sparse,confirm,30,mrf-convae-default,55,2,3.63636,53,0.88132,0.770726
+sparse,confirm,30,graph-only-convae-selected,0,0,0,0,0.5444,0.50138
+sparse,confirm,30,mrf-convae-J1,22,1,4.54545,21,0.8732,0.71919
+sparse,confirm,30,mrf-convae-J2,51,3,5.88235,48,0.87842,0.744682
+sparse,confirm,30,mrf-convae-J4,55,2,3.63636,53,0.88132,0.770726
+sparse,confirm,30,mrf-convae-J8,60,3,5,57,0.87756,0.777061
+sparse,confirm,30,mrf-convae-J16,63,7,11.1111,56,0.86792,0.772989
+sparse,confirm,31,evidence-only,36,2,5.55556,34,0.90313,0.697017
+sparse,confirm,31,mrf-selected,43,2,4.65116,41,0.91015,0.743626
+sparse,confirm,31,mrf-default,43,2,4.65116,41,0.91015,0.743626
+sparse,confirm,31,graph-only-selected,0,0,0,0,0.63415,0.512793
+sparse,confirm,31,mrf-J1,35,1,2.85714,34,0.90699,0.710793
+sparse,confirm,31,mrf-J2,36,1,2.77778,35,0.90923,0.724922
+sparse,confirm,31,mrf-J4,43,2,4.65116,41,0.91015,0.743626
+sparse,confirm,31,mrf-J8,34,0,0,34,0.90908,0.758659
+sparse,confirm,31,mrf-J16,37,0,0,37,0.90403,0.767408
+sparse,confirm,31,mrf-convae-selected,55,5,9.09091,50,0.90629,0.750514
+sparse,confirm,31,mrf-convae-default,55,5,9.09091,50,0.90629,0.750514
+sparse,confirm,31,graph-only-convae-selected,0,0,0,0,0.53952,0.507765
+sparse,confirm,31,mrf-convae-J1,40,4,10,36,0.90919,0.714564
+sparse,confirm,31,mrf-convae-J2,43,4,9.30233,39,0.91021,0.731458
+sparse,confirm,31,mrf-convae-J4,55,5,9.09091,50,0.90629,0.750514
+sparse,confirm,31,mrf-convae-J8,53,4,7.54717,49,0.89409,0.745285
+sparse,confirm,31,mrf-convae-J16,45,3,6.66667,42,0.87557,0.743827
+sparse,confirm,32,evidence-only,0,0,0,0,0.87447,0.629693
+sparse,confirm,32,mrf-selected,23,1,4.34783,22,0.87387,0.673184
+sparse,confirm,32,mrf-default,23,1,4.34783,22,0.87387,0.673184
+sparse,confirm,32,graph-only-selected,0,0,0,0,0.65797,0.500877
+sparse,confirm,32,mrf-J1,0,0,0,0,0.87578,0.636581
+sparse,confirm,32,mrf-J2,11,0,0,11,0.87563,0.650307
+sparse,confirm,32,mrf-J4,23,1,4.34783,22,0.87387,0.673184
+sparse,confirm,32,mrf-J8,23,0,0,23,0.86835,0.700637
+sparse,confirm,32,mrf-J16,41,2,4.87805,39,0.85884,0.714665
+sparse,confirm,32,mrf-convae-selected,26,0,0,26,0.8745,0.697318
+sparse,confirm,32,mrf-convae-default,26,0,0,26,0.8745,0.697318
+sparse,confirm,32,graph-only-convae-selected,0,0,0,0,0.55798,0.500877
+sparse,confirm,32,mrf-convae-J1,0,0,0,0,0.87798,0.637888
+sparse,confirm,32,mrf-convae-J2,13,0,0,13,0.87896,0.667201
+sparse,confirm,32,mrf-convae-J4,26,0,0,26,0.8745,0.697318
+sparse,confirm,32,mrf-convae-J8,33,0,0,33,0.85842,0.696715
+sparse,confirm,32,mrf-convae-J16,40,2,5,38,0.83189,0.691536
+sparse,confirm,33,evidence-only,32,4,12.5,28,0.86842,0.651363
+sparse,confirm,33,mrf-selected,53,7,13.2075,46,0.8618,0.71738
+sparse,confirm,33,mrf-default,41,4,9.7561,37,0.87484,0.691888
+sparse,confirm,33,graph-only-selected,43,3,6.97674,40,0.83211,0.710642
+sparse,confirm,33,mrf-J1,34,4,11.7647,30,0.87349,0.659659
+sparse,confirm,33,mrf-J2,34,4,11.7647,30,0.87597,0.669162
+sparse,confirm,33,mrf-J4,41,4,9.7561,37,0.87484,0.691888
+sparse,confirm,33,mrf-J8,45,4,8.88889,41,0.87077,0.707425
+sparse,confirm,33,mrf-J16,53,7,13.2075,46,0.8618,0.71738
+sparse,confirm,33,mrf-convae-selected,51,6,11.7647,45,0.87496,0.714061
+sparse,confirm,33,mrf-convae-default,51,6,11.7647,45,0.87496,0.714061
+sparse,confirm,33,graph-only-convae-selected,0,0,0,0,0.52045,0.500877
+sparse,confirm,33,mrf-convae-J1,28,2,7.14286,26,0.87445,0.670469
+sparse,confirm,33,mrf-convae-J2,34,2,5.88235,32,0.87694,0.690883
+sparse,confirm,33,mrf-convae-J4,51,6,11.7647,45,0.87496,0.714061
+sparse,confirm,33,mrf-convae-J8,53,3,5.66038,50,0.86195,0.737793
+sparse,confirm,33,mrf-convae-J16,55,4,7.27273,51,0.84139,0.738296
+sparse,confirm,34,evidence-only,36,3,8.33333,33,0.86284,0.669765
+sparse,confirm,34,mrf-selected,51,7,13.7255,44,0.87428,0.709939
+sparse,confirm,34,mrf-default,51,7,13.7255,44,0.87428,0.709939
+sparse,confirm,34,graph-only-selected,0,0,0,0,0.61165,0.50133
+sparse,confirm,34,mrf-J1,40,5,12.5,35,0.86853,0.680274
+sparse,confirm,34,mrf-J2,40,4,10,36,0.8715,0.691184
+sparse,confirm,34,mrf-J4,51,7,13.7255,44,0.87428,0.709939
+sparse,confirm,34,mrf-J8,44,2,4.54545,42,0.87644,0.740006
+sparse,confirm,34,mrf-J16,56,3,5.35714,53,0.87368,0.763536
+sparse,confirm,34,mrf-convae-selected,41,1,2.43902,40,0.83949,0.733821
+sparse,confirm,34,mrf-convae-default,44,2,4.54545,42,0.8663,0.723765
+sparse,confirm,34,graph-only-convae-selected,41,1,2.43902,40,0.8091,0.70838
+sparse,confirm,34,mrf-convae-J1,40,5,12.5,35,0.86738,0.681078
+sparse,confirm,34,mrf-convae-J2,40,4,10,36,0.86875,0.697972
+sparse,confirm,34,mrf-convae-J4,44,2,4.54545,42,0.8663,0.723765
+sparse,confirm,34,mrf-convae-J8,41,1,2.43902,40,0.85607,0.742469
+sparse,confirm,34,mrf-convae-J16,41,1,2.43902,40,0.83949,0.733821
+sparse,confirm,35,evidence-only,26,3,11.5385,23,0.85951,0.639598
+sparse,confirm,35,mrf-selected,24,1,4.16667,23,0.86905,0.682939
+sparse,confirm,35,mrf-default,24,1,4.16667,23,0.86905,0.682939
+sparse,confirm,35,graph-only-selected,0,0,0,0,0.60589,0.50324
+sparse,confirm,35,mrf-J1,26,2,7.69231,24,0.86392,0.648296
+sparse,confirm,35,mrf-J2,25,2,8,23,0.86621,0.660665
+sparse,confirm,35,mrf-J4,24,1,4.16667,23,0.86905,0.682939
+sparse,confirm,35,mrf-J8,42,4,9.52381,38,0.86603,0.705162
+sparse,confirm,35,mrf-J16,43,2,4.65116,41,0.85401,0.724721
+sparse,confirm,35,mrf-convae-selected,45,4,8.88889,41,0.87892,0.689575
+sparse,confirm,35,mrf-convae-default,45,4,8.88889,41,0.87892,0.689575
+sparse,confirm,35,graph-only-convae-selected,0,0,0,0,0.52956,0.500475
+sparse,confirm,35,mrf-convae-J1,30,4,13.3333,26,0.86961,0.653274
+sparse,confirm,35,mrf-convae-J2,33,4,12.1212,29,0.87583,0.671475
+sparse,confirm,35,mrf-convae-J4,45,4,8.88889,41,0.87892,0.689575
+sparse,confirm,35,mrf-convae-J8,51,6,11.7647,45,0.87126,0.710944
+sparse,confirm,35,mrf-convae-J16,50,5,10,45,0.85309,0.719089
+sparse,confirm,36,evidence-only,0,0,0,0,0.8824,0.563374
+sparse,confirm,36,mrf-selected,23,3,13.0435,20,0.89132,0.606966
+sparse,confirm,36,mrf-default,23,3,13.0435,20,0.89132,0.606966
+sparse,confirm,36,graph-only-selected,0,0,0,0,0.64595,0.506458
+sparse,confirm,36,mrf-J1,0,0,0,0,0.8862,0.568503
+sparse,confirm,36,mrf-J2,0,0,0,0,0.88848,0.575844
+sparse,confirm,36,mrf-J4,23,3,13.0435,20,0.89132,0.606966
+sparse,confirm,36,mrf-J8,61,13,21.3115,48,0.89157,0.686458
+sparse,confirm,36,mrf-J16,71,13,18.3099,58,0.89041,0.742972
+sparse,confirm,36,mrf-convae-selected,35,0,0,35,0.90326,0.73
+sparse,confirm,36,mrf-convae-default,24,2,8.33333,22,0.90481,0.68867
+sparse,confirm,36,graph-only-convae-selected,0,0,0,0,0.74242,0.60757
+sparse,confirm,36,mrf-convae-J1,0,0,0,0,0.89012,0.572073
+sparse,confirm,36,mrf-convae-J2,0,0,0,0,0.89653,0.581173
+sparse,confirm,36,mrf-convae-J4,24,2,8.33333,22,0.90481,0.68867
+sparse,confirm,36,mrf-convae-J8,35,0,0,35,0.90326,0.73
+sparse,confirm,36,mrf-convae-J16,32,0,0,32,0.89257,0.735631
+sparse,confirm,37,evidence-only,30,4,13.3333,26,0.89516,0.654983
+sparse,confirm,37,mrf-selected,44,4,9.09091,40,0.89429,0.714011
+sparse,confirm,37,mrf-default,44,4,9.09091,40,0.89429,0.714011
+sparse,confirm,37,graph-only-selected,0,0,0,0,0.63535,0.508821
+sparse,confirm,37,mrf-J1,34,4,11.7647,30,0.89681,0.667855
+sparse,confirm,37,mrf-J2,36,4,11.1111,32,0.89717,0.687816
+sparse,confirm,37,mrf-J4,44,4,9.09091,40,0.89429,0.714011
+sparse,confirm,37,mrf-J8,51,2,3.92157,49,0.88839,0.754134
+sparse,confirm,37,mrf-J16,60,4,6.66667,56,0.88176,0.775503
+sparse,confirm,37,mrf-convae-selected,43,0,0,43,0.90781,0.741112
+sparse,confirm,37,mrf-convae-default,43,0,0,43,0.90781,0.741112
+sparse,confirm,37,graph-only-convae-selected,0,0,0,0,0.57979,0.510933
+sparse,confirm,37,mrf-convae-J1,40,4,10,36,0.90315,0.684547
+sparse,confirm,37,mrf-convae-J2,41,3,7.31707,38,0.90772,0.717883
+sparse,confirm,37,mrf-convae-J4,43,0,0,43,0.90781,0.741112
+sparse,confirm,37,mrf-convae-J8,42,1,2.38095,41,0.8972,0.746492
+sparse,confirm,37,mrf-convae-J16,44,1,2.27273,43,0.87854,0.737391
+sparse,confirm,38,evidence-only,41,6,14.6341,35,0.90036,0.657296
+sparse,confirm,38,mrf-selected,60,8,13.3333,52,0.91728,0.746542
+sparse,confirm,38,mrf-default,60,8,13.3333,52,0.91728,0.746542
+sparse,confirm,38,graph-only-selected,0,0,0,0,0.65492,0.497207
+sparse,confirm,38,mrf-J1,48,6,12.5,42,0.91034,0.688268
+sparse,confirm,38,mrf-J2,52,6,11.5385,46,0.91573,0.710894
+sparse,confirm,38,mrf-J4,60,8,13.3333,52,0.91728,0.746542
+sparse,confirm,38,mrf-J8,54,3,5.55556,51,0.90944,0.766251
+sparse,confirm,38,mrf-J16,54,4,7.40741,50,0.89837,0.771832
+sparse,confirm,38,mrf-convae-selected,74,12,16.2162,62,0.91177,0.790385
+sparse,confirm,38,mrf-convae-default,74,12,16.2162,62,0.91177,0.790385
+sparse,confirm,38,graph-only-convae-selected,0,0,0,0,0.54206,0.501832
+sparse,confirm,38,mrf-convae-J1,52,6,11.5385,46,0.90958,0.709134
+sparse,confirm,38,mrf-convae-J2,72,14,19.4444,58,0.91353,0.744883
+sparse,confirm,38,mrf-convae-J4,74,12,16.2162,62,0.91177,0.790385
+sparse,confirm,38,mrf-convae-J8,59,2,3.38983,57,0.89972,0.793603
+sparse,confirm,38,mrf-convae-J16,56,1,1.78571,55,0.88029,0.783547
+sparse,confirm,39,evidence-only,31,2,6.45161,29,0.90528,0.678665
+sparse,confirm,39,mrf-selected,70,8,11.4286,62,0.92006,0.780581
+sparse,confirm,39,mrf-default,68,10,14.7059,58,0.91816,0.756397
+sparse,confirm,39,graph-only-selected,60,7,11.6667,53,0.88719,0.743374
+sparse,confirm,39,mrf-J1,43,5,11.6279,38,0.91025,0.705162
+sparse,confirm,39,mrf-J2,61,8,13.1148,53,0.91355,0.723363
+sparse,confirm,39,mrf-J4,68,10,14.7059,58,0.91816,0.756397
+sparse,confirm,39,mrf-J8,71,9,12.6761,62,0.92137,0.772385
+sparse,confirm,39,mrf-J16,70,8,11.4286,62,0.92006,0.780581
+sparse,confirm,39,mrf-convae-selected,67,8,11.9403,59,0.87631,0.78576
+sparse,confirm,39,mrf-convae-default,66,7,10.6061,59,0.9112,0.785458
+sparse,confirm,39,graph-only-convae-selected,61,6,9.83607,55,0.8332,0.771179
+sparse,confirm,39,mrf-convae-J1,55,7,12.7273,48,0.91103,0.715117
+sparse,confirm,39,mrf-convae-J2,66,8,12.1212,58,0.9145,0.754235
+sparse,confirm,39,mrf-convae-J4,66,7,10.6061,59,0.9112,0.785458
+sparse,confirm,39,mrf-convae-J8,65,5,7.69231,60,0.89793,0.788525
+sparse,confirm,39,mrf-convae-J16,67,8,11.9403,59,0.87631,0.78576
+sparse,confirm,20,v1-mrf-selected,0,0,0,0,0.83385,0.648095
+sparse,confirm,20,v1-mrf-default,0,0,0,0,0.83385,0.648095
+sparse,confirm,21,v1-mrf-selected,12,2,16.6667,10,0.85391,0.596961
+sparse,confirm,21,v1-mrf-default,12,2,16.6667,10,0.85391,0.596961
+sparse,confirm,22,v1-mrf-selected,40,7,17.5,33,0.83813,0.621196
+sparse,confirm,22,v1-mrf-default,41,8,19.5122,33,0.8458,0.61486
+sparse,confirm,23,v1-mrf-selected,54,20,37.037,34,0.86007,0.580268
+sparse,confirm,23,v1-mrf-default,54,20,37.037,34,0.86007,0.580268
+sparse,confirm,24,v1-mrf-selected,0,0,0,0,0.90726,0.734927
+sparse,confirm,24,v1-mrf-default,0,0,0,0,0.90726,0.734927
+sparse,confirm,25,v1-mrf-selected,36,3,8.33333,33,0.90191,0.687413
+sparse,confirm,25,v1-mrf-default,36,3,8.33333,33,0.90191,0.687413
+sparse,confirm,26,v1-mrf-selected,34,5,14.7059,29,0.88894,0.644022
+sparse,confirm,26,v1-mrf-default,34,5,14.7059,29,0.88894,0.644022
+sparse,confirm,27,v1-mrf-selected,33,3,9.09091,30,0.86641,0.657547
+sparse,confirm,27,v1-mrf-default,33,3,9.09091,30,0.86641,0.657547
+sparse,confirm,28,v1-mrf-selected,36,1,2.77778,35,0.92116,0.705464
+sparse,confirm,28,v1-mrf-default,36,1,2.77778,35,0.92116,0.705464
+sparse,confirm,29,v1-mrf-selected,48,10,20.8333,38,0.84539,0.643017
+sparse,confirm,29,v1-mrf-default,56,15,26.7857,41,0.85585,0.659307
+sparse,confirm,30,v1-mrf-selected,31,1,3.22581,30,0.87884,0.712855
+sparse,confirm,30,v1-mrf-default,31,1,3.22581,30,0.87884,0.712855
+sparse,confirm,31,v1-mrf-selected,34,1,2.94118,33,0.90744,0.727285
+sparse,confirm,31,v1-mrf-default,34,1,2.94118,33,0.90744,0.727285
+sparse,confirm,32,v1-mrf-selected,12,0,0,12,0.86836,0.649804
+sparse,confirm,32,v1-mrf-default,12,0,0,12,0.86836,0.649804
+sparse,confirm,33,v1-mrf-selected,31,4,12.9032,27,0.86816,0.645883
+sparse,confirm,33,v1-mrf-default,31,4,12.9032,27,0.86816,0.645883
+sparse,confirm,34,v1-mrf-selected,37,3,8.10811,34,0.86757,0.68143
+sparse,confirm,34,v1-mrf-default,37,3,8.10811,34,0.86757,0.68143
+sparse,confirm,35,v1-mrf-selected,25,1,4,24,0.8657,0.670168
+sparse,confirm,35,v1-mrf-default,25,1,4,24,0.8657,0.670168
+sparse,confirm,36,v1-mrf-selected,0,0,0,0,0.87789,0.559704
+sparse,confirm,36,v1-mrf-default,0,0,0,0,0.87789,0.559704
+sparse,confirm,37,v1-mrf-selected,37,4,10.8108,33,0.88628,0.682385
+sparse,confirm,37,v1-mrf-default,37,4,10.8108,33,0.88628,0.682385
+sparse,confirm,38,v1-mrf-selected,46,6,13.0435,40,0.91299,0.69048
+sparse,confirm,38,v1-mrf-default,40,6,15,34,0.90641,0.654581
+sparse,confirm,39,v1-mrf-selected,20,6,30,14,0.89522,0.579363
+sparse,confirm,39,v1-mrf-default,43,7,16.2791,36,0.90809,0.647743
+sparse,confirm,20,ConvAE hitting time,37,1,2.7027,36,0.82047,0.729447
+sparse,confirm,20,DINOv2 hitting time,33,1,3.0303,32,0.80259,0.691134
+sparse,confirm,20,Bags + HT (pre-registered),40,2,5,38,0.8324,0.738774
+sparse,confirm,20,Bags (held-out loss),45,1,2.22222,44,0.83695,0.768464
+sparse,confirm,21,ConvAE hitting time,58,8,13.7931,50,0.83694,0.720547
+sparse,confirm,21,DINOv2 hitting time,53,8,15.0943,45,0.81489,0.703603
+sparse,confirm,21,Bags + HT (pre-registered),40,3,7.5,37,0.85408,0.704156
+sparse,confirm,21,Bags (held-out loss),54,4,7.40741,50,0.88448,0.74262
+sparse,confirm,22,ConvAE hitting time,43,3,6.97674,40,0.81272,0.695156
+sparse,confirm,22,DINOv2 hitting time,40,4,10,36,0.729315,0.682989
+sparse,confirm,22,Bags + HT (pre-registered),43,4,9.30233,39,0.78336,0.701894
+sparse,confirm,22,Bags (held-out loss),41,1,2.43902,40,0.82481,0.718737
+sparse,confirm,23,ConvAE hitting time,63,10,15.873,53,0.86219,0.728441
+sparse,confirm,23,DINOv2 hitting time,44,5,11.3636,39,0.82171,0.69581
+sparse,confirm,23,Bags + HT (pre-registered),42,2,4.7619,40,0.862375,0.72736
+sparse,confirm,23,Bags (held-out loss),75,17,22.6667,58,0.8915,0.740408
+sparse,confirm,24,ConvAE hitting time,61,6,9.83607,55,0.87215,0.744933
+sparse,confirm,24,DINOv2 hitting time,54,5,9.25926,49,0.85851,0.745637
+sparse,confirm,24,Bags + HT (pre-registered),53,2,3.77358,51,0.89675,0.781888
+sparse,confirm,24,Bags (held-out loss),53,1,1.88679,52,0.90149,0.802855
+sparse,confirm,25,ConvAE hitting time,61,9,14.7541,52,0.81874,0.738749
+sparse,confirm,25,DINOv2 hitting time,53,2,3.77358,51,0.81876,0.743676
+sparse,confirm,25,Bags + HT (pre-registered),54,3,5.55556,51,0.888125,0.749709
+sparse,confirm,25,Bags (held-out loss),58,5,8.62069,53,0.89481,0.769017
+sparse,confirm,26,ConvAE hitting time,55,6,10.9091,49,0.8493,0.723413
+sparse,confirm,26,DINOv2 hitting time,50,7,14,43,0.84889,0.68676
+sparse,confirm,26,Bags + HT (pre-registered),43,4,9.30233,39,0.889835,0.710039
+sparse,confirm,26,Bags (held-out loss),37,2,5.40541,35,0.90022,0.731156
+sparse,confirm,27,ConvAE hitting time,53,5,9.43396,48,0.82646,0.73357
+sparse,confirm,27,DINOv2 hitting time,51,3,5.88235,48,0.85697,0.764492
+sparse,confirm,27,Bags + HT (pre-registered),53,3,5.66038,50,0.87245,0.744279
+sparse,confirm,27,Bags (held-out loss),54,5,9.25926,49,0.89405,0.736184
+sparse,confirm,28,ConvAE hitting time,0,0,0,0,0.80356,0.689777
+sparse,confirm,28,DINOv2 hitting time,20,0,0,20,0.819515,0.647894
+sparse,confirm,28,Bags + HT (pre-registered),43,2,4.65116,41,0.890625,0.718411
+sparse,confirm,28,Bags (held-out loss),31,0,0,31,0.90293,0.752676
+sparse,confirm,29,ConvAE hitting time,60,7,11.6667,53,0.8217,0.752575
+sparse,confirm,29,DINOv2 hitting time,64,10,15.625,54,0.81227,0.747899
+sparse,confirm,29,Bags + HT (pre-registered),62,10,16.129,52,0.836295,0.725726
+sparse,confirm,29,Bags (held-out loss),73,11,15.0685,62,0.86997,0.77319
+sparse,confirm,30,ConvAE hitting time,71,14,19.7183,57,0.83989,0.765246
+sparse,confirm,30,DINOv2 hitting time,41,1,2.43902,40,0.825075,0.737844
+sparse,confirm,30,Bags + HT (pre-registered),46,1,2.17391,45,0.859285,0.746693
+sparse,confirm,30,Bags (held-out loss),53,3,5.66038,50,0.87433,0.757603
+sparse,confirm,31,ConvAE hitting time,33,2,6.06061,31,0.81522,0.725022
+sparse,confirm,31,DINOv2 hitting time,43,2,4.65116,41,0.82193,0.726933
+sparse,confirm,31,Bags + HT (pre-registered),40,1,2.5,39,0.88118,0.745838
+sparse,confirm,31,Bags (held-out loss),51,2,3.92157,49,0.91489,0.792346
+sparse,confirm,32,ConvAE hitting time,39,3,7.69231,36,0.8305,0.684497
+sparse,confirm,32,DINOv2 hitting time,42,2,4.7619,40,0.75074,0.693045
+sparse,confirm,32,Bags + HT (pre-registered),30,0,0,30,0.83275,0.740659
+sparse,confirm,32,Bags (held-out loss),54,7,12.963,47,0.8763,0.703855
+sparse,confirm,33,ConvAE hitting time,58,7,12.069,51,0.80746,0.722961
+sparse,confirm,33,DINOv2 hitting time,60,12,20,48,0.78817,0.689676
+sparse,confirm,33,Bags + HT (pre-registered),41,1,2.43902,40,0.853115,0.723439
+sparse,confirm,33,Bags (held-out loss),61,5,8.19672,56,0.87708,0.76957
+sparse,confirm,34,ConvAE hitting time,54,6,11.1111,48,0.85532,0.722659
+sparse,confirm,34,DINOv2 hitting time,47,2,4.25532,45,0.84906,0.741112
+sparse,confirm,34,Bags + HT (pre-registered),50,1,2,49,0.87526,0.775578
+sparse,confirm,34,Bags (held-out loss),42,1,2.38095,41,0.86247,0.744782
+sparse,confirm,35,ConvAE hitting time,55,7,12.7273,48,0.82279,0.68852
+sparse,confirm,35,DINOv2 hitting time,25,0,0,25,0.81809,0.701291
+sparse,confirm,35,Bags + HT (pre-registered),34,0,0,34,0.85707,0.708078
+sparse,confirm,35,Bags (held-out loss),51,6,11.7647,45,0.85289,0.723866
+sparse,confirm,36,ConvAE hitting time,56,6,10.7143,50,0.83914,0.714011
+sparse,confirm,36,DINOv2 hitting time,42,3,7.14286,39,0.83295,0.688922
+sparse,confirm,36,Bags + HT (pre-registered),63,9,14.2857,54,0.883765,0.720497
+sparse,confirm,36,Bags (held-out loss),47,4,8.51064,43,0.90268,0.729598
+sparse,confirm,37,ConvAE hitting time,51,5,9.80392,46,0.82818,0.717983
+sparse,confirm,37,DINOv2 hitting time,53,3,5.66038,50,0.87289,0.739804
+sparse,confirm,37,Bags + HT (pre-registered),55,5,9.09091,50,0.89928,0.746416
+sparse,confirm,37,Bags (held-out loss),48,2,4.16667,46,0.91417,0.73186
+sparse,confirm,38,ConvAE hitting time,44,1,2.27273,43,0.87035,0.768061
+sparse,confirm,38,DINOv2 hitting time,45,3,6.66667,42,0.87764,0.74443
+sparse,confirm,38,Bags + HT (pre-registered),54,3,5.55556,51,0.907385,0.749911
+sparse,confirm,38,Bags (held-out loss),50,2,4,48,0.88321,0.757151
+sparse,confirm,39,ConvAE hitting time,76,14,18.4211,62,0.86079,0.760017
+sparse,confirm,39,DINOv2 hitting time,47,4,8.51064,43,0.84154,0.721955
+sparse,confirm,39,Bags + HT (pre-registered),55,1,1.81818,54,0.88764,0.783145
+sparse,confirm,39,Bags (held-out loss),65,5,7.69231,60,0.90231,0.775101
+medium,dev,0,ConvAE hitting time,144,3,2.08333,57.7869,0.872358,0.800544
+medium,dev,1,ConvAE hitting time,159,8,5.03145,60.4,0.879248,0.804084
+medium,dev,2,ConvAE hitting time,158,6,3.79747,59.8425,0.861549,0.806627
+medium,dev,3,ConvAE hitting time,146,6,4.10959,59.5745,0.890213,0.789912
+medium,dev,4,ConvAE hitting time,164,5,3.04878,62.5984,0.871215,0.819864
+medium,dev,5,ConvAE hitting time,157,8,5.09554,60.5691,0.895653,0.804313
+medium,dev,6,ConvAE hitting time,169,4,2.36686,61.7978,0.857244,0.829125
+medium,dev,7,ConvAE hitting time,162,19,11.7284,58.1301,0.840695,0.755614
+medium,dev,8,ConvAE hitting time,144,9,6.25,55.5556,0.865302,0.764331
+medium,dev,9,ConvAE hitting time,162,9,5.55556,57.9545,0.820654,0.790276
+medium,dev,0,DINOv2 hitting time,153,9,5.88235,59.0164,0.925829,0.8258
+medium,dev,0,Bags (held-out loss),103,2,1.94175,41.3934,0.882732,0.77849
+medium,dev,0,Bags + HT (pre-registered),165,6,3.63636,65.1639,0.935731,0.845141
+medium,dev,1,DINOv2 hitting time,189,11,5.82011,71.2,0.92104,0.836314
+medium,dev,1,Bags (held-out loss),183,8,4.37158,70,0.91088,0.852536
+medium,dev,1,Bags + HT (pre-registered),188,8,4.25532,72,0.933016,0.868096
+medium,dev,2,DINOv2 hitting time,167,10,5.98802,61.811,0.885475,0.811453
+medium,dev,2,Bags (held-out loss),193,10,5.18135,72.0472,0.91561,0.853787
+medium,dev,2,Bags + HT (pre-registered),177,6,3.38983,67.3228,0.911233,0.860138
+medium,dev,3,DINOv2 hitting time,164,10,6.09756,65.5319,0.91719,0.82071
+medium,dev,3,Bags (held-out loss),176,12,6.81818,69.7872,0.92159,0.83927
+medium,dev,3,Bags + HT (pre-registered),160,6,3.75,65.5319,0.917375,0.840027
+medium,dev,4,DINOv2 hitting time,191,12,6.28272,70.4724,0.89671,0.848475
+medium,dev,4,Bags (held-out loss),171,3,1.75439,66.1417,0.887747,0.871044
+medium,dev,4,Bags + HT (pre-registered),193,8,4.14508,72.8346,0.910969,0.864943
+medium,dev,5,DINOv2 hitting time,156,8,5.12821,60.1626,0.92971,0.849607
+medium,dev,5,Bags (held-out loss),175,6,3.42857,68.6992,0.932175,0.869306
+medium,dev,5,Bags + HT (pre-registered),182,7,3.84615,71.1382,0.933399,0.875292
+medium,dev,6,DINOv2 hitting time,195,6,3.07692,70.7865,0.916751,0.869192
+medium,dev,6,Bags (held-out loss),210,13,6.19048,73.7828,0.913673,0.857642
+medium,dev,6,Bags + HT (pre-registered),205,12,5.85366,72.2846,0.912829,0.858664
+medium,dev,7,DINOv2 hitting time,159,15,9.43396,58.5366,0.895829,0.772039
+medium,dev,7,Bags (held-out loss),137,8,5.83942,52.439,0.836918,0.767403
+medium,dev,7,Bags + HT (pre-registered),164,15,9.14634,60.5691,0.898022,0.785439
+medium,dev,8,DINOv2 hitting time,158,8,5.06329,61.7284,0.92061,0.82908
+medium,dev,8,Bags (held-out loss),172,9,5.23256,67.0782,0.902275,0.851279
+medium,dev,8,Bags + HT (pre-registered),184,10,5.43478,71.6049,0.943652,0.852245
+medium,dev,9,DINOv2 hitting time,185,8,4.32432,67.0455,0.906362,0.847578
+medium,dev,9,Bags (held-out loss),160,9,5.625,57.197,0.891692,0.789978
+medium,dev,9,Bags + HT (pre-registered),195,7,3.58974,71.2121,0.920535,0.863298
+medium,dev,0,evidence-only,145,4,2.75862,57.7869,0.915087,0.824319
+medium,dev,0,mrf-selected,161,7,4.34783,63.1148,0.922691,0.828753
+medium,dev,0,mrf-default,161,7,4.34783,63.1148,0.922691,0.828753
+medium,dev,0,graph-only-selected,150,8,5.33333,58.1967,0.886142,0.798904
+medium,dev,0,mrf-J1,151,4,2.64901,60.2459,0.920338,0.82815
+medium,dev,0,mrf-J2,152,3,1.97368,61.0656,0.922451,0.829542
+medium,dev,0,mrf-J4,161,7,4.34783,63.1148,0.922691,0.828753
+medium,dev,0,mrf-J8,160,8,5,62.2951,0.919922,0.82337
+medium,dev,0,mrf-J16,154,8,5.19481,59.8361,0.90918,0.819362
+medium,dev,1,evidence-only,158,8,5.06329,60,0.905648,0.815799
+medium,dev,1,mrf-selected,178,6,3.37079,68.8,0.913728,0.84293
+medium,dev,1,mrf-default,178,6,3.37079,68.8,0.913728,0.84293
+medium,dev,1,graph-only-selected,182,11,6.04396,68.4,0.88712,0.827937
+medium,dev,1,mrf-J1,160,6,3.75,61.6,0.90888,0.825514
+medium,dev,1,mrf-J2,167,6,3.59281,64.4,0.911568,0.833544
+medium,dev,1,mrf-J4,178,6,3.37079,68.8,0.913728,0.84293
+medium,dev,1,mrf-J8,185,8,4.32432,70.8,0.915104,0.850401
+medium,dev,1,mrf-J16,167,9,5.38922,63.2,0.898384,0.817755
+medium,dev,2,evidence-only,140,6,4.28571,52.7559,0.902951,0.81378
+medium,dev,2,mrf-selected,180,8,4.44444,67.7165,0.916107,0.853844
+medium,dev,2,mrf-default,180,8,4.44444,67.7165,0.916107,0.853844
+medium,dev,2,graph-only-selected,152,11,7.23684,55.5118,0.855371,0.785843
+medium,dev,2,mrf-J1,162,6,3.7037,61.4173,0.909897,0.831851
+medium,dev,2,mrf-J2,170,6,3.52941,64.5669,0.914138,0.84406
+medium,dev,2,mrf-J4,180,8,4.44444,67.7165,0.916107,0.853844
+medium,dev,2,mrf-J8,177,9,5.08475,66.1417,0.911641,0.841216
+medium,dev,2,mrf-J16,173,12,6.93642,63.3858,0.908969,0.82474
+medium,dev,3,evidence-only,136,3,2.20588,56.5957,0.88509,0.785475
+medium,dev,3,mrf-selected,158,4,2.53165,65.5319,0.900281,0.824052
+medium,dev,3,mrf-default,158,4,2.53165,65.5319,0.900281,0.824052
+medium,dev,3,graph-only-selected,138,7,5.07246,55.7447,0.849827,0.784703
+medium,dev,3,mrf-J1,148,4,2.7027,61.2766,0.893778,0.803759
+medium,dev,3,mrf-J2,158,5,3.16456,65.1064,0.897134,0.811939
+medium,dev,3,mrf-J4,158,4,2.53165,65.5319,0.900281,0.824052
+medium,dev,3,mrf-J8,162,7,4.32099,65.9574,0.901421,0.832471
+medium,dev,3,mrf-J16,155,5,3.22581,63.8298,0.907957,0.826633
+medium,dev,4,evidence-only,172,6,3.48837,65.3543,0.909465,0.83773
+medium,dev,4,mrf-selected,189,5,2.6455,72.4409,0.922316,0.862839
+medium,dev,4,mrf-default,189,5,2.6455,72.4409,0.922316,0.862839
+medium,dev,4,graph-only-selected,195,11,5.64103,72.4409,0.911705,0.848582
+medium,dev,4,mrf-J1,181,6,3.31492,68.8976,0.915146,0.847629
+medium,dev,4,mrf-J2,184,6,3.26087,70.0787,0.918715,0.854847
+medium,dev,4,mrf-J4,189,5,2.6455,72.4409,0.922316,0.862839
+medium,dev,4,mrf-J8,200,9,4.5,75.1969,0.923644,0.867303
+medium,dev,4,mrf-J16,191,9,4.71204,71.6535,0.92046,0.861482
+medium,dev,5,evidence-only,159,7,4.40252,61.7886,0.909833,0.837111
+medium,dev,5,mrf-selected,183,8,4.37158,71.1382,0.934687,0.868049
+medium,dev,5,mrf-default,183,8,4.37158,71.1382,0.934687,0.868049
+medium,dev,5,graph-only-selected,151,7,4.63576,58.5366,0.909593,0.821341
+medium,dev,5,mrf-J1,170,7,4.11765,66.2602,0.920604,0.850157
+medium,dev,5,mrf-J2,175,7,4,68.2927,0.927677,0.860033
+medium,dev,5,mrf-J4,183,8,4.37158,71.1382,0.934687,0.868049
+medium,dev,5,mrf-J8,177,4,2.25989,70.3252,0.935183,0.861159
+medium,dev,5,mrf-J16,165,5,3.0303,65.0407,0.934015,0.852646
+medium,dev,6,evidence-only,136,5,3.67647,49.0637,0.888267,0.798923
+medium,dev,6,mrf-selected,197,11,5.58376,69.6629,0.914404,0.837619
+medium,dev,6,mrf-default,197,11,5.58376,69.6629,0.914404,0.837619
+medium,dev,6,graph-only-selected,166,3,1.80723,61.0487,0.895629,0.836541
+medium,dev,6,mrf-J1,189,11,5.82011,66.6667,0.899198,0.81508
+medium,dev,6,mrf-J2,195,11,5.64103,68.9139,0.906496,0.82499
+medium,dev,6,mrf-J4,197,11,5.58376,69.6629,0.914404,0.837619
+medium,dev,6,mrf-J8,208,12,5.76923,73.4082,0.921606,0.855507
+medium,dev,6,mrf-J16,197,7,3.5533,71.161,0.925303,0.868248
+medium,dev,7,evidence-only,166,17,10.241,60.5691,0.86899,0.777357
+medium,dev,7,mrf-selected,165,13,7.87879,61.7886,0.877313,0.779898
+medium,dev,7,mrf-default,165,13,7.87879,61.7886,0.877313,0.779898
+medium,dev,7,graph-only-selected,154,12,7.79221,57.7236,0.829492,0.764495
+medium,dev,7,mrf-J1,158,12,7.59494,59.3496,0.875408,0.77775
+medium,dev,7,mrf-J2,163,14,8.58896,60.5691,0.877313,0.779689
+medium,dev,7,mrf-J4,165,13,7.87879,61.7886,0.877313,0.779898
+medium,dev,7,mrf-J8,165,13,7.87879,61.7886,0.872415,0.774135
+medium,dev,7,mrf-J16,160,14,8.75,59.3496,0.860252,0.766407
+medium,dev,8,evidence-only,154,3,1.94805,62.1399,0.939585,0.850395
+medium,dev,8,mrf-selected,166,5,3.01205,66.2551,0.942163,0.855221
+medium,dev,8,mrf-default,166,5,3.01205,66.2551,0.942163,0.855221
+medium,dev,8,graph-only-selected,152,5,3.28947,60.4938,0.857264,0.799963
+medium,dev,8,mrf-J1,158,4,2.53165,63.3745,0.943075,0.85514
+medium,dev,8,mrf-J2,161,4,2.48447,64.6091,0.944148,0.857473
+medium,dev,8,mrf-J4,166,5,3.01205,66.2551,0.942163,0.855221
+medium,dev,8,mrf-J8,160,4,2.5,64.1975,0.933708,0.853532
+medium,dev,8,mrf-J16,164,5,3.04878,65.4321,0.918736,0.848062
+medium,dev,9,evidence-only,163,8,4.90798,58.7121,0.912189,0.829151
+medium,dev,9,mrf-selected,195,8,4.10256,70.8333,0.921353,0.8602
+medium,dev,9,mrf-default,195,8,4.10256,70.8333,0.921353,0.8602
+medium,dev,9,graph-only-selected,174,4,2.29885,64.3939,0.884133,0.833304
+medium,dev,9,mrf-J1,174,8,4.5977,62.8788,0.917582,0.841841
+medium,dev,9,mrf-J2,189,9,4.7619,68.1818,0.920262,0.850883
+medium,dev,9,mrf-J4,195,8,4.10256,70.8333,0.921353,0.8602
+medium,dev,9,mrf-J8,198,8,4.0404,71.9697,0.920727,0.869103
+medium,dev,9,mrf-J16,191,7,3.66492,69.697,0.910856,0.861599
+medium,dev,0,v1-mrf-selected,156,3,1.92308,62.7049,0.917761,0.830003
+medium,dev,0,v1-mrf-default,156,3,1.92308,62.7049,0.917761,0.830003
+medium,dev,1,v1-mrf-selected,176,6,3.40909,68,0.908432,0.839313
+medium,dev,1,v1-mrf-default,176,6,3.40909,68,0.908432,0.839313
+medium,dev,2,v1-mrf-selected,171,7,4.09357,64.5669,0.89695,0.835337
+medium,dev,2,v1-mrf-default,170,6,3.52941,64.5669,0.908857,0.844545
+medium,dev,3,v1-mrf-selected,155,4,2.58065,64.2553,0.89161,0.81592
+medium,dev,3,v1-mrf-default,155,4,2.58065,64.2553,0.89161,0.81592
+medium,dev,4,v1-mrf-selected,189,6,3.1746,72.0472,0.921356,0.86223
+medium,dev,4,v1-mrf-default,189,6,3.1746,72.0472,0.921356,0.86223
+medium,dev,5,v1-mrf-selected,179,7,3.91061,69.9187,0.926061,0.860897
+medium,dev,5,v1-mrf-default,179,7,3.91061,69.9187,0.926061,0.860897
+medium,dev,6,v1-mrf-selected,188,11,5.85106,66.2921,0.898635,0.814496
+medium,dev,6,v1-mrf-default,184,10,5.43478,65.1685,0.909276,0.831058
+medium,dev,7,v1-mrf-selected,160,13,8.125,59.7561,0.873392,0.775916
+medium,dev,7,v1-mrf-default,160,13,8.125,59.7561,0.873392,0.775916
+medium,dev,8,v1-mrf-selected,166,5,3.01205,66.2551,0.938624,0.854577
+medium,dev,8,v1-mrf-default,166,5,3.01205,66.2551,0.938624,0.854577
+medium,dev,9,v1-mrf-selected,193,8,4.14508,70.0758,0.914773,0.851686
+medium,dev,9,v1-mrf-default,193,8,4.14508,70.0758,0.914773,0.851686
+medium,confirm,20,evidence-only,132,5,3.78788,50.1976,0.900722,0.808561
+medium,confirm,20,mrf-selected,146,4,2.73973,56.1265,0.91386,0.83336
+medium,confirm,20,mrf-default,146,4,2.73973,56.1265,0.91386,0.83336
+medium,confirm,20,graph-only-selected,129,3,2.32558,49.8024,0.878719,0.803144
+medium,confirm,20,mrf-J1,144,5,3.47222,54.9407,0.907299,0.817167
+medium,confirm,20,mrf-J2,147,5,3.40136,56.1265,0.911875,0.826005
+medium,confirm,20,mrf-J4,146,4,2.73973,56.1265,0.91386,0.83336
+medium,confirm,20,mrf-J8,138,3,2.17391,53.3597,0.911411,0.834254
+medium,confirm,20,mrf-J16,128,2,1.5625,49.8024,0.907219,0.827777
+medium,confirm,21,evidence-only,197,11,5.58376,71.5385,0.918269,0.850822
+medium,confirm,21,mrf-selected,197,10,5.07614,71.9231,0.92508,0.858566
+medium,confirm,21,mrf-default,197,10,5.07614,71.9231,0.92508,0.858566
+medium,confirm,21,graph-only-selected,184,15,8.15217,65,0.869327,0.799839
+medium,confirm,21,mrf-J1,195,10,5.12821,71.1538,0.921715,0.853026
+medium,confirm,21,mrf-J2,194,10,5.15464,70.7692,0.923237,0.855434
+medium,confirm,21,mrf-J4,197,10,5.07614,71.9231,0.92508,0.858566
+medium,confirm,21,mrf-J8,189,8,4.2328,69.6154,0.924135,0.860628
+medium,confirm,21,mrf-J16,195,9,4.61538,71.5385,0.922019,0.859495
+medium,confirm,22,evidence-only,146,8,5.47945,60,0.896296,0.798111
+medium,confirm,22,mrf-selected,160,7,4.375,66.5217,0.890097,0.827786
+medium,confirm,22,mrf-default,165,11,6.66667,66.9565,0.901594,0.817467
+medium,confirm,22,graph-only-selected,146,6,4.10959,60.8696,0.862834,0.813013
+medium,confirm,22,mrf-J1,159,10,6.28931,64.7826,0.899324,0.804937
+medium,confirm,22,mrf-J2,161,10,6.21118,65.6522,0.901546,0.810324
+medium,confirm,22,mrf-J4,165,11,6.66667,66.9565,0.901594,0.817467
+medium,confirm,22,mrf-J8,160,6,3.75,66.9565,0.897955,0.82347
+medium,confirm,22,mrf-J16,160,7,4.375,66.5217,0.890097,0.827786
+medium,confirm,23,evidence-only,181,14,7.73481,69.8745,0.907838,0.79941
+medium,confirm,23,mrf-selected,189,13,6.87831,73.6402,0.921849,0.842166
+medium,confirm,23,mrf-default,189,13,6.87831,73.6402,0.921849,0.842166
+medium,confirm,23,graph-only-selected,166,8,4.81928,66.1088,0.876978,0.825445
+medium,confirm,23,mrf-J1,181,13,7.18232,70.2929,0.914939,0.816841
+medium,confirm,23,mrf-J2,183,12,6.55738,71.5481,0.918851,0.829623
+medium,confirm,23,mrf-J4,189,13,6.87831,73.6402,0.921849,0.842166
+medium,confirm,23,mrf-J8,189,14,7.40741,73.2218,0.923628,0.851084
+medium,confirm,23,mrf-J16,185,12,6.48649,72.3849,0.91542,0.851785
+medium,confirm,24,evidence-only,173,10,5.78035,64.6825,0.886809,0.829595
+medium,confirm,24,mrf-selected,192,12,6.25,71.4286,0.908602,0.842513
+medium,confirm,24,mrf-default,192,12,6.25,71.4286,0.908602,0.842513
+medium,confirm,24,graph-only-selected,167,11,6.58683,61.9048,0.871192,0.797978
+medium,confirm,24,mrf-J1,180,10,5.55556,67.4603,0.896537,0.834852
+medium,confirm,24,mrf-J2,186,10,5.37634,69.8413,0.902858,0.838232
+medium,confirm,24,mrf-J4,192,12,6.25,71.4286,0.908602,0.842513
+medium,confirm,24,mrf-J8,198,15,7.57576,72.619,0.912186,0.845216
+medium,confirm,24,mrf-J16,198,17,8.58586,71.8254,0.909146,0.838607
+medium,confirm,25,evidence-only,171,2,1.16959,64.2586,0.922238,0.89644
+medium,confirm,25,mrf-selected,186,2,1.07527,69.962,0.93427,0.901872
+medium,confirm,25,mrf-default,186,2,1.07527,69.962,0.93427,0.901872
+medium,confirm,25,graph-only-selected,185,10,5.40541,66.5399,0.902681,0.831823
+medium,confirm,25,mrf-J1,181,2,1.10497,68.0608,0.927532,0.899853
+medium,confirm,25,mrf-J2,180,2,1.11111,67.6806,0.930853,0.900169
+medium,confirm,25,mrf-J4,186,2,1.07527,69.962,0.93427,0.901872
+medium,confirm,25,mrf-J8,187,2,1.06952,70.3422,0.934591,0.896864
+medium,confirm,25,mrf-J16,192,6,3.125,70.7224,0.932345,0.887574
+medium,confirm,26,evidence-only,151,6,3.97351,55.7692,0.892324,0.806883
+medium,confirm,26,mrf-selected,148,2,1.35135,56.1538,0.904375,0.831603
+medium,confirm,26,mrf-default,148,2,1.35135,56.1538,0.904375,0.831603
+medium,confirm,26,graph-only-selected,151,7,4.63576,55.3846,0.848846,0.777032
+medium,confirm,26,mrf-J1,150,6,4,55.3846,0.898734,0.821899
+medium,confirm,26,mrf-J2,153,6,3.92157,56.5385,0.902837,0.830399
+medium,confirm,26,mrf-J4,148,2,1.35135,56.1538,0.904375,0.831603
+medium,confirm,26,mrf-J8,151,4,2.64901,56.5385,0.900385,0.822623
+medium,confirm,26,mrf-J16,135,3,2.22222,50.7692,0.897051,0.814895
+medium,confirm,27,evidence-only,173,10,5.78035,62.9344,0.876945,0.799226
+medium,confirm,27,mrf-selected,184,10,5.43478,67.1815,0.898076,0.818195
+medium,confirm,27,mrf-default,184,10,5.43478,67.1815,0.898076,0.818195
+medium,confirm,27,graph-only-selected,173,8,4.62428,63.7066,0.883545,0.808041
+medium,confirm,27,mrf-J1,174,9,5.17241,63.7066,0.886941,0.805615
+medium,confirm,27,mrf-J2,178,9,5.05618,65.251,0.893077,0.811006
+medium,confirm,27,mrf-J4,184,10,5.43478,67.1815,0.898076,0.818195
+medium,confirm,27,mrf-J8,191,12,6.28272,69.112,0.900383,0.827042
+medium,confirm,27,mrf-J16,198,12,6.06061,71.8147,0.899149,0.8324
+medium,confirm,28,evidence-only,140,5,3.57143,55.7851,0.918108,0.823597
+medium,confirm,28,mrf-selected,170,5,2.94118,68.1818,0.925075,0.852672
+medium,confirm,28,mrf-default,170,5,2.94118,68.1818,0.925075,0.852672
+medium,confirm,28,graph-only-selected,146,8,5.47945,57.0248,0.872141,0.792595
+medium,confirm,28,mrf-J1,145,4,2.75862,58.2645,0.922064,0.83328
+medium,confirm,28,mrf-J2,153,5,3.26797,61.157,0.923714,0.840873
+medium,confirm,28,mrf-J4,170,5,2.94118,68.1818,0.925075,0.852672
+medium,confirm,28,mrf-J8,183,8,4.37158,72.314,0.923698,0.860229
+medium,confirm,28,mrf-J16,180,9,5,70.6612,0.916811,0.851015
+medium,confirm,29,evidence-only,170,5,2.94118,66,0.918912,0.848478
+medium,confirm,29,mrf-selected,195,9,4.61538,74.4,0.929088,0.861489
+medium,confirm,29,mrf-default,195,9,4.61538,74.4,0.929088,0.861489
+medium,confirm,29,graph-only-selected,166,11,6.62651,62,0.901456,0.809496
+medium,confirm,29,mrf-J1,192,10,5.20833,72.8,0.925888,0.859024
+medium,confirm,29,mrf-J2,192,8,4.16667,73.6,0.928064,0.86126
+medium,confirm,29,mrf-J4,195,9,4.61538,74.4,0.929088,0.861489
+medium,confirm,29,mrf-J8,171,5,2.92398,66.4,0.928544,0.856889
+medium,confirm,29,mrf-J16,162,6,3.7037,62.4,0.926992,0.847784
+medium,confirm,20,v1-mrf-selected,145,4,2.75862,55.7312,0.906963,0.827048
+medium,confirm,20,v1-mrf-default,145,4,2.75862,55.7312,0.906963,0.827048
+medium,confirm,21,v1-mrf-selected,196,10,5.10204,71.5385,0.923526,0.858645
+medium,confirm,21,v1-mrf-default,196,10,5.10204,71.5385,0.923526,0.858645
+medium,confirm,22,v1-mrf-selected,165,11,6.66667,66.9565,0.900145,0.814878
+medium,confirm,22,v1-mrf-default,165,11,6.66667,66.9565,0.900145,0.814878
+medium,confirm,23,v1-mrf-selected,180,12,6.66667,70.2929,0.910354,0.834612
+medium,confirm,23,v1-mrf-default,180,12,6.66667,70.2929,0.910354,0.834612
+medium,confirm,24,v1-mrf-selected,190,11,5.78947,71.0317,0.905722,0.842287
+medium,confirm,24,v1-mrf-default,190,11,5.78947,71.0317,0.905722,0.842287
+medium,confirm,25,v1-mrf-selected,182,2,1.0989,68.4411,0.930452,0.896726
+medium,confirm,25,v1-mrf-default,182,2,1.0989,68.4411,0.930452,0.896726
+medium,confirm,26,v1-mrf-selected,155,5,3.22581,57.6923,0.896074,0.831422
+medium,confirm,26,v1-mrf-default,155,5,3.22581,57.6923,0.896074,0.831422
+medium,confirm,27,v1-mrf-selected,183,10,5.46448,66.7954,0.89657,0.815857
+medium,confirm,27,v1-mrf-default,183,10,5.46448,66.7954,0.89657,0.815857
+medium,confirm,28,v1-mrf-selected,161,5,3.10559,64.4628,0.920799,0.846439
+medium,confirm,28,v1-mrf-default,161,5,3.10559,64.4628,0.920799,0.846439
+medium,confirm,29,v1-mrf-selected,192,9,4.6875,73.2,0.928128,0.856669
+medium,confirm,29,v1-mrf-default,192,9,4.6875,73.2,0.928128,0.856669
+medium,confirm,20,ConvAE hitting time,135,6,4.44444,50.9881,0.83316,0.767023
+medium,confirm,20,DINOv2 hitting time,119,1,0.840336,46.6403,0.93159,0.829525
+medium,confirm,20,Bags + HT (pre-registered),143,3,2.0979,55.336,0.930606,0.850691
+medium,confirm,20,Bags (held-out loss),103,3,2.91262,39.5257,0.90421,0.788906
+medium,confirm,21,ConvAE hitting time,187,19,10.1604,64.6154,0.862163,0.793583
+medium,confirm,21,DINOv2 hitting time,190,12,6.31579,68.4615,0.926394,0.839135
+medium,confirm,21,Bags + HT (pre-registered),201,8,3.9801,74.2308,0.93254,0.870753
+medium,confirm,21,Bags (held-out loss),194,11,5.6701,70.3846,0.935881,0.843652
+medium,confirm,22,ConvAE hitting time,142,6,4.22535,59.1304,0.893961,0.80583
+medium,confirm,22,DINOv2 hitting time,161,8,4.96894,66.5217,0.928969,0.835514
+medium,confirm,22,Bags + HT (pre-registered),161,7,4.34783,66.9565,0.926747,0.839655
+medium,confirm,22,Bags (held-out loss),148,6,4.05405,61.7391,0.858502,0.81714
+medium,confirm,23,ConvAE hitting time,149,10,6.71141,58.159,0.865435,0.779886
+medium,confirm,23,DINOv2 hitting time,167,7,4.19162,66.9456,0.897033,0.846546
+medium,confirm,23,Bags + HT (pre-registered),188,12,6.38298,73.6402,0.922282,0.845739
+medium,confirm,23,Bags (held-out loss),184,7,3.80435,74.0586,0.938361,0.871447
+medium,confirm,24,ConvAE hitting time,155,9,5.80645,57.9365,0.852807,0.782357
+medium,confirm,24,DINOv2 hitting time,170,13,7.64706,62.3016,0.881016,0.805863
+medium,confirm,24,Bags + HT (pre-registered),204,16,7.84314,74.6032,0.896257,0.843864
+medium,confirm,24,Bags (held-out loss),192,16,8.33333,69.8413,0.895145,0.827793
+medium,confirm,25,ConvAE hitting time,177,13,7.34463,62.3574,0.871236,0.799968
+medium,confirm,25,DINOv2 hitting time,183,9,4.91803,66.1597,0.914521,0.850589
+medium,confirm,25,Bags + HT (pre-registered),201,3,1.49254,75.2852,0.927644,0.903328
+medium,confirm,25,Bags (held-out loss),188,3,1.59574,70.3422,0.91359,0.875402
+medium,confirm,26,ConvAE hitting time,152,8,5.26316,55.3846,0.800224,0.772483
+medium,confirm,26,DINOv2 hitting time,153,8,5.22876,55.7692,0.891362,0.803436
+medium,confirm,26,Bags + HT (pre-registered),141,1,0.70922,53.8462,0.909928,0.840469
+medium,confirm,26,Bags (held-out loss),176,9,5.11364,64.2308,0.906234,0.831603
+medium,confirm,27,ConvAE hitting time,169,8,4.73373,62.1622,0.867749,0.802627
+medium,confirm,27,DINOv2 hitting time,201,17,8.45771,71.0425,0.912094,0.82307
+medium,confirm,27,Bags + HT (pre-registered),208,18,8.65385,73.3591,0.906014,0.826653
+medium,confirm,27,Bags (held-out loss),195,12,6.15385,70.6564,0.898172,0.83045
+medium,confirm,28,ConvAE hitting time,150,8,5.33333,58.6777,0.845105,0.773023
+medium,confirm,28,DINOv2 hitting time,166,9,5.42169,64.876,0.912871,0.826336
+medium,confirm,28,Bags + HT (pre-registered),181,8,4.41989,71.4876,0.93209,0.865633
+medium,confirm,28,Bags (held-out loss),180,8,4.44444,71.0744,0.924146,0.852546
+medium,confirm,29,ConvAE hitting time,162,11,6.79012,60.4,0.882688,0.792149
+medium,confirm,29,DINOv2 hitting time,177,10,5.64972,66.8,0.9092,0.837687
+medium,confirm,29,Bags + HT (pre-registered),195,11,5.64103,73.6,0.924632,0.867778
+medium,confirm,29,Bags (held-out loss),186,6,3.22581,72,0.934008,0.863251
+full,dev,0,ConvAE hitting time,661,38,5.74887,62.3,0.888878,0.807758
+full,dev,1,ConvAE hitting time,663,45,6.78733,61.8,0.891723,0.802583
+full,dev,2,ConvAE hitting time,689,50,7.25689,63.9,0.886232,0.801674
+full,dev,3,ConvAE hitting time,675,46,6.81481,62.9,0.887507,0.801841
+full,dev,4,ConvAE hitting time,642,34,5.29595,60.8,0.886599,0.802108
+full,dev,5,ConvAE hitting time,682,49,7.18475,63.3,0.896201,0.807268
+full,dev,6,ConvAE hitting time,650,38,5.84615,61.2,0.893083,0.804623
+full,dev,7,ConvAE hitting time,665,42,6.31579,62.3,0.886737,0.80412
+full,dev,8,ConvAE hitting time,680,46,6.76471,63.4,0.891561,0.806661
+full,dev,9,ConvAE hitting time,652,39,5.9816,61.3,0.890634,0.805179
+full,dev,0,DINOv2 hitting time,754,45,5.96817,70.9,0.929462,0.852506
+full,dev,0,Bags (held-out loss),557,30,5.386,52.7,0.888605,0.771277
+full,dev,0,Bags + HT (pre-registered),820,45,5.4878,77.5,0.930918,0.875485
+full,dev,1,DINOv2 hitting time,761,46,6.04468,71.5,0.933985,0.8537
+full,dev,1,Bags (held-out loss),552,31,5.61594,52.1,0.885401,0.765936
+full,dev,1,Bags + HT (pre-registered),827,49,5.92503,77.8,0.931377,0.875889
+full,dev,2,DINOv2 hitting time,777,51,6.56371,72.6,0.933928,0.856464
+full,dev,2,Bags (held-out loss),583,37,6.34648,54.6,0.90304,0.776311
+full,dev,2,Bags + HT (pre-registered),807,40,4.95663,76.7,0.938419,0.878114
+full,dev,3,DINOv2 hitting time,772,50,6.47668,72.2,0.931322,0.849546
+full,dev,3,Bags (held-out loss),753,39,5.17928,71.4,0.932657,0.85016
+full,dev,3,Bags + HT (pre-registered),796,42,5.27638,75.4,0.934459,0.870449
+full,dev,4,DINOv2 hitting time,753,44,5.84329,70.9,0.926014,0.850981
+full,dev,4,Bags (held-out loss),527,24,4.55408,50.3,0.896303,0.774486
+full,dev,4,Bags + HT (pre-registered),812,44,5.41872,76.8,0.931979,0.875974
+full,dev,5,DINOv2 hitting time,775,46,5.93548,72.9,0.93327,0.856041
+full,dev,5,Bags (held-out loss),743,45,6.05653,69.8,0.884256,0.837188
+full,dev,5,Bags + HT (pre-registered),803,35,4.35866,76.8,0.934766,0.876711
+full,dev,6,DINOv2 hitting time,755,42,5.56291,71.3,0.934965,0.853166
+full,dev,6,Bags (held-out loss),766,43,5.61358,72.3,0.932274,0.852583
+full,dev,6,Bags + HT (pre-registered),791,42,5.30973,74.9,0.93565,0.869443
+full,dev,7,DINOv2 hitting time,748,45,6.01604,70.3,0.937388,0.850371
+full,dev,7,Bags (held-out loss),745,42,5.63758,70.3,0.914886,0.84527
+full,dev,7,Bags + HT (pre-registered),791,40,5.05689,75.1,0.939393,0.870802
+full,dev,8,DINOv2 hitting time,763,49,6.42202,71.4,0.933198,0.853456
+full,dev,8,Bags (held-out loss),728,31,4.25824,69.7,0.915316,0.843766
+full,dev,8,Bags + HT (pre-registered),792,38,4.79798,75.4,0.937288,0.875295
+full,dev,9,DINOv2 hitting time,751,40,5.32623,71.1,0.931399,0.851253
+full,dev,9,Bags (held-out loss),726,40,5.50964,68.6,0.897801,0.840694
+full,dev,9,Bags + HT (pre-registered),768,36,4.6875,73.2,0.928009,0.86643
+full,dev,0,evidence-only,780,36,4.61538,74.4,0.911724,0.865296
+full,dev,0,mrf-selected,801,44,5.49313,75.7,0.92255,0.871999
+full,dev,0,mrf-default,801,44,5.49313,75.7,0.92255,0.871999
+full,dev,0,graph-only-selected,718,34,4.73538,68.4,0.889244,0.834644
+full,dev,0,mrf-J1,782,36,4.60358,74.6,0.916714,0.86949
+full,dev,0,mrf-J2,790,39,4.93671,75.1,0.919595,0.871061
+full,dev,0,mrf-J4,801,44,5.49313,75.7,0.92255,0.871999
+full,dev,0,mrf-J8,806,45,5.58313,76.1,0.92322,0.869989
+full,dev,0,mrf-J16,761,46,6.04468,71.5,0.916105,0.854396
+full,dev,1,evidence-only,781,38,4.86556,74.3,0.910225,0.862387
+full,dev,1,mrf-selected,802,43,5.3616,75.9,0.923364,0.871512
+full,dev,1,mrf-default,802,43,5.3616,75.9,0.923364,0.871512
+full,dev,1,graph-only-selected,744,42,5.64516,70.2,0.895973,0.843027
+full,dev,1,mrf-J1,787,37,4.7014,75,0.915863,0.866666
+full,dev,1,mrf-J2,799,40,5.00626,75.9,0.919553,0.86906
+full,dev,1,mrf-J4,802,43,5.3616,75.9,0.923364,0.871512
+full,dev,1,mrf-J8,806,46,5.7072,76,0.925453,0.870855
+full,dev,1,mrf-J16,781,45,5.76184,73.6,0.921818,0.863277
+full,dev,2,evidence-only,780,34,4.35897,74.6,0.918659,0.86956
+full,dev,2,mrf-selected,777,32,4.1184,74.5,0.928697,0.87434
+full,dev,2,mrf-default,777,32,4.1184,74.5,0.928697,0.87434
+full,dev,2,graph-only-selected,741,40,5.39811,70.1,0.899644,0.84626
+full,dev,2,mrf-J1,783,32,4.08685,75.1,0.923223,0.872574
+full,dev,2,mrf-J2,785,33,4.20382,75.2,0.92609,0.873856
+full,dev,2,mrf-J4,777,32,4.1184,74.5,0.928697,0.87434
+full,dev,2,mrf-J8,770,34,4.41558,73.6,0.92867,0.873371
+full,dev,2,mrf-J16,753,31,4.11687,72.2,0.924901,0.866885
+full,dev,3,evidence-only,761,39,5.12484,72.2,0.91592,0.861767
+full,dev,3,mrf-selected,783,44,5.61941,73.9,0.923221,0.864765
+full,dev,3,mrf-default,783,44,5.61941,73.9,0.923221,0.864765
+full,dev,3,graph-only-selected,726,42,5.78512,68.4,0.88269,0.83138
+full,dev,3,mrf-J1,770,42,5.45455,72.8,0.919836,0.864269
+full,dev,3,mrf-J2,773,44,5.69211,72.9,0.922014,0.86535
+full,dev,3,mrf-J4,783,44,5.61941,73.9,0.923221,0.864765
+full,dev,3,mrf-J8,782,41,5.24297,74.1,0.922044,0.863821
+full,dev,3,mrf-J16,780,52,6.66667,72.8,0.914154,0.852649
+full,dev,4,evidence-only,786,46,5.85242,74,0.916466,0.858548
+full,dev,4,mrf-selected,812,51,6.28079,76.1,0.925663,0.867868
+full,dev,4,mrf-default,805,50,6.21118,75.5,0.925818,0.867368
+full,dev,4,graph-only-selected,743,46,6.19112,69.7,0.894961,0.83528
+full,dev,4,mrf-J1,791,49,6.19469,74.2,0.920729,0.862401
+full,dev,4,mrf-J2,793,49,6.17907,74.4,0.923394,0.865377
+full,dev,4,mrf-J4,805,50,6.21118,75.5,0.925818,0.867368
+full,dev,4,mrf-J8,812,51,6.28079,76.1,0.925663,0.867868
+full,dev,4,mrf-J16,780,49,6.28205,73.1,0.916875,0.855027
+full,dev,5,evidence-only,808,50,6.18812,75.8,0.915276,0.865595
+full,dev,5,mrf-selected,800,41,5.125,75.9,0.924301,0.872124
+full,dev,5,mrf-default,800,41,5.125,75.9,0.924301,0.872124
+full,dev,5,graph-only-selected,733,40,5.45703,69.3,0.893102,0.841373
+full,dev,5,mrf-J1,815,48,5.88957,76.7,0.91927,0.868775
+full,dev,5,mrf-J2,813,50,6.15006,76.3,0.92187,0.871088
+full,dev,5,mrf-J4,800,41,5.125,75.9,0.924301,0.872124
+full,dev,5,mrf-J8,814,47,5.77396,76.7,0.924709,0.871162
+full,dev,5,mrf-J16,758,39,5.14512,71.9,0.921524,0.8616
+full,dev,6,evidence-only,762,42,5.51181,72,0.911551,0.852148
+full,dev,6,mrf-selected,780,40,5.12821,74,0.92562,0.866556
+full,dev,6,mrf-default,780,40,5.12821,74,0.92562,0.866556
+full,dev,6,graph-only-selected,735,35,4.7619,70,0.902802,0.846982
+full,dev,6,mrf-J1,756,35,4.62963,72.1,0.917571,0.857055
+full,dev,6,mrf-J2,764,36,4.71204,72.8,0.921259,0.860763
+full,dev,6,mrf-J4,780,40,5.12821,74,0.92562,0.866556
+full,dev,6,mrf-J8,774,36,4.65116,73.8,0.92839,0.868838
+full,dev,6,mrf-J16,751,31,4.12783,72,0.924917,0.863062
+full,dev,7,evidence-only,761,38,4.99343,72.3,0.915282,0.855849
+full,dev,7,mrf-selected,782,45,5.75448,73.7,0.923948,0.863607
+full,dev,7,mrf-default,782,45,5.75448,73.7,0.923948,0.863607
+full,dev,7,graph-only-selected,733,38,5.18417,69.5,0.893323,0.840056
+full,dev,7,mrf-J1,767,38,4.95437,72.9,0.919872,0.859598
+full,dev,7,mrf-J2,772,40,5.18135,73.2,0.922466,0.862248
+full,dev,7,mrf-J4,782,45,5.75448,73.7,0.923948,0.863607
+full,dev,7,mrf-J8,776,44,5.6701,73.2,0.922302,0.861292
+full,dev,7,mrf-J16,747,43,5.75636,70.4,0.916492,0.850891
+full,dev,8,evidence-only,768,37,4.81771,73.1,0.920925,0.865829
+full,dev,8,mrf-selected,785,39,4.96815,74.6,0.929728,0.869231
+full,dev,8,mrf-default,785,39,4.96815,74.6,0.929728,0.869231
+full,dev,8,graph-only-selected,708,35,4.9435,67.3,0.88387,0.830953
+full,dev,8,mrf-J1,792,43,5.42929,74.9,0.925374,0.867828
+full,dev,8,mrf-J2,784,39,4.97449,74.5,0.927908,0.869042
+full,dev,8,mrf-J4,785,39,4.96815,74.6,0.929728,0.869231
+full,dev,8,mrf-J8,783,39,4.98084,74.4,0.92888,0.868523
+full,dev,8,mrf-J16,761,36,4.73062,72.5,0.924741,0.866032
+full,dev,9,evidence-only,752,31,4.12234,72.1,0.905538,0.856096
+full,dev,9,mrf-selected,750,30,4,72,0.919123,0.863359
+full,dev,9,mrf-default,750,30,4,72,0.919123,0.863359
+full,dev,9,graph-only-selected,733,35,4.7749,69.8,0.898935,0.844601
+full,dev,9,mrf-J1,755,31,4.10596,72.4,0.91135,0.858929
+full,dev,9,mrf-J2,750,30,4,72,0.915069,0.860908
+full,dev,9,mrf-J4,750,30,4,72,0.919123,0.863359
+full,dev,9,mrf-J8,715,21,2.93706,69.4,0.920753,0.862108
+full,dev,9,mrf-J16,707,25,3.53607,68.2,0.918818,0.857688
+full,dev,0,v1-mrf-selected,782,35,4.4757,74.7,0.916881,0.868991
+full,dev,0,v1-mrf-default,781,38,4.86556,74.3,0.91484,0.866735
+full,dev,1,v1-mrf-selected,792,39,4.92424,75.3,0.915178,0.866061
+full,dev,1,v1-mrf-default,782,41,5.24297,74.1,0.915434,0.865533
+full,dev,2,v1-mrf-selected,762,31,4.06824,73.1,0.921077,0.869202
+full,dev,2,v1-mrf-default,762,31,4.06824,73.1,0.921077,0.869202
+full,dev,3,v1-mrf-selected,770,42,5.45455,72.8,0.919378,0.862989
+full,dev,3,v1-mrf-default,757,41,5.41612,71.6,0.915893,0.859358
+full,dev,4,v1-mrf-selected,782,46,5.88235,73.6,0.919027,0.860741
+full,dev,4,v1-mrf-default,782,46,5.88235,73.6,0.919027,0.860741
+full,dev,5,v1-mrf-selected,812,52,6.40394,76,0.91686,0.866911
+full,dev,5,v1-mrf-default,812,52,6.40394,76,0.91686,0.866911
+full,dev,6,v1-mrf-selected,755,34,4.50331,72.1,0.917943,0.857849
+full,dev,6,v1-mrf-default,761,41,5.38765,72,0.915224,0.856994
+full,dev,7,v1-mrf-selected,768,38,4.94792,73,0.919168,0.858968
+full,dev,7,v1-mrf-default,779,42,5.39153,73.7,0.917216,0.859664
+full,dev,8,v1-mrf-selected,782,40,5.11509,74.2,0.925167,0.866742
+full,dev,8,v1-mrf-default,777,41,5.27671,73.6,0.921606,0.863622
+full,dev,9,v1-mrf-selected,754,34,4.50928,72,0.912818,0.859271
+full,dev,9,v1-mrf-default,756,39,5.15873,71.7,0.91196,0.858091
+full,confirm,20,evidence-only,791,51,6.44753,74,0.912712,0.858894
+full,confirm,20,mrf-selected,817,54,6.60955,76.3,0.921356,0.865732
+full,confirm,20,mrf-default,817,54,6.60955,76.3,0.921356,0.865732
+full,confirm,20,graph-only-selected,728,43,5.90659,68.5,0.884129,0.83084
+full,confirm,20,mrf-J1,807,54,6.69145,75.3,0.91748,0.86183
+full,confirm,20,mrf-J2,817,57,6.97674,76,0.919788,0.863643
+full,confirm,20,mrf-J4,817,54,6.60955,76.3,0.921356,0.865732
+full,confirm,20,mrf-J8,800,46,5.75,75.4,0.920099,0.86405
+full,confirm,20,mrf-J16,789,57,7.22433,73.2,0.91203,0.851256
+full,confirm,21,evidence-only,752,42,5.58511,71,0.915133,0.854005
+full,confirm,21,mrf-selected,772,41,5.31088,73.1,0.926004,0.865562
+full,confirm,21,mrf-default,772,41,5.31088,73.1,0.926004,0.865562
+full,confirm,21,graph-only-selected,744,37,4.97312,70.7,0.900281,0.845235
+full,confirm,21,mrf-J1,763,41,5.37353,72.2,0.920069,0.859017
+full,confirm,21,mrf-J2,760,38,5,72.2,0.922874,0.86179
+full,confirm,21,mrf-J4,772,41,5.31088,73.1,0.926004,0.865562
+full,confirm,21,mrf-J8,764,38,4.97382,72.6,0.926671,0.865044
+full,confirm,21,mrf-J16,746,34,4.55764,71.2,0.921624,0.857187
+full,confirm,22,evidence-only,787,43,5.46379,74.4,0.922741,0.863936
+full,confirm,22,mrf-selected,798,45,5.6391,75.3,0.927278,0.866309
+full,confirm,22,mrf-default,814,48,5.89681,76.6,0.929871,0.868747
+full,confirm,22,graph-only-selected,120,8,6.66667,11.2,0.801938,0.659003
+full,confirm,22,mrf-J1,798,45,5.6391,75.3,0.927278,0.866309
+full,confirm,22,mrf-J2,804,47,5.84577,75.7,0.929217,0.868118
+full,confirm,22,mrf-J4,814,48,5.89681,76.6,0.929871,0.868747
+full,confirm,22,mrf-J8,816,50,6.12745,76.6,0.926989,0.865076
+full,confirm,22,mrf-J16,789,53,6.71736,73.6,0.919741,0.854644
+full,confirm,23,evidence-only,746,43,5.76408,70.3,0.920704,0.853694
+full,confirm,23,mrf-selected,770,40,5.19481,73,0.929866,0.863329
+full,confirm,23,mrf-default,770,40,5.19481,73,0.929866,0.863329
+full,confirm,23,graph-only-selected,742,41,5.52561,70.1,0.894241,0.841532
+full,confirm,23,mrf-J1,766,45,5.87467,72.1,0.925206,0.857219
+full,confirm,23,mrf-J2,757,39,5.15192,71.8,0.927646,0.859738
+full,confirm,23,mrf-J4,770,40,5.19481,73,0.929866,0.863329
+full,confirm,23,mrf-J8,774,39,5.03876,73.5,0.929583,0.865058
+full,confirm,23,mrf-J16,767,37,4.82399,73,0.926521,0.863966
+full,confirm,24,evidence-only,756,33,4.36508,72.3,0.914361,0.859884
+full,confirm,24,mrf-selected,785,39,4.96815,74.6,0.923365,0.868667
+full,confirm,24,mrf-default,785,39,4.96815,74.6,0.923365,0.868667
+full,confirm,24,graph-only-selected,716,34,4.7486,68.2,0.887298,0.83417
+full,confirm,24,mrf-J1,777,39,5.01931,73.8,0.918582,0.863368
+full,confirm,24,mrf-J2,787,43,5.46379,74.4,0.921031,0.865762
+full,confirm,24,mrf-J4,785,39,4.96815,74.6,0.923365,0.868667
+full,confirm,24,mrf-J8,797,43,5.39523,75.4,0.923703,0.870171
+full,confirm,24,mrf-J16,752,35,4.65426,71.7,0.921488,0.866672
+full,confirm,25,evidence-only,762,42,5.51181,72,0.921923,0.856542
+full,confirm,25,mrf-selected,801,50,6.2422,75.1,0.929326,0.862391
+full,confirm,25,mrf-default,801,50,6.2422,75.1,0.929326,0.862391
+full,confirm,25,graph-only-selected,713,35,4.90884,67.8,0.884943,0.830908
+full,confirm,25,mrf-J1,775,44,5.67742,73.1,0.926362,0.859359
+full,confirm,25,mrf-J2,786,47,5.97964,73.9,0.92836,0.860939
+full,confirm,25,mrf-J4,801,50,6.2422,75.1,0.929326,0.862391
+full,confirm,25,mrf-J8,790,49,6.20253,74.1,0.925599,0.858373
+full,confirm,25,mrf-J16,759,43,5.66535,71.6,0.917748,0.849303
+full,confirm,26,evidence-only,783,43,5.4917,74,0.914404,0.863447
+full,confirm,26,mrf-selected,795,46,5.78616,74.9,0.918982,0.865624
+full,confirm,26,mrf-default,795,46,5.78616,74.9,0.918982,0.865624
+full,confirm,26,graph-only-selected,680,31,4.55882,64.9,0.868834,0.819004
+full,confirm,26,mrf-J1,793,45,5.67465,74.8,0.917715,0.865003
+full,confirm,26,mrf-J2,790,45,5.6962,74.5,0.918983,0.865463
+full,confirm,26,mrf-J4,795,46,5.78616,74.9,0.918982,0.865624
+full,confirm,26,mrf-J8,784,42,5.35714,74.2,0.916147,0.864907
+full,confirm,26,mrf-J16,774,42,5.42636,73.2,0.91115,0.861232
+full,confirm,27,evidence-only,754,34,4.50928,72,0.904119,0.85867
+full,confirm,27,mrf-selected,796,51,6.40704,74.5,0.916132,0.864888
+full,confirm,27,mrf-default,796,51,6.40704,74.5,0.916132,0.864888
+full,confirm,27,graph-only-selected,711,37,5.20394,67.4,0.877553,0.825262
+full,confirm,27,mrf-J1,767,38,4.95437,72.9,0.909757,0.861523
+full,confirm,27,mrf-J2,775,44,5.67742,73.1,0.91329,0.863202
+full,confirm,27,mrf-J4,796,51,6.40704,74.5,0.916132,0.864888
+full,confirm,27,mrf-J8,791,49,6.19469,74.2,0.916199,0.864949
+full,confirm,27,mrf-J16,786,45,5.72519,74.1,0.913134,0.862839
+full,confirm,28,evidence-only,803,47,5.85305,75.6,0.913471,0.865829
+full,confirm,28,mrf-selected,798,44,5.51378,75.4,0.923955,0.870907
+full,confirm,28,mrf-default,798,44,5.51378,75.4,0.923955,0.870907
+full,confirm,28,graph-only-selected,742,40,5.39084,70.2,0.896758,0.843902
+full,confirm,28,mrf-J1,799,43,5.38173,75.6,0.918118,0.868413
+full,confirm,28,mrf-J2,796,44,5.52764,75.2,0.921194,0.8701
+full,confirm,28,mrf-J4,798,44,5.51378,75.4,0.923955,0.870907
+full,confirm,28,mrf-J8,795,44,5.53459,75.1,0.924632,0.86977
+full,confirm,28,mrf-J16,762,46,6.03675,71.6,0.916136,0.856042
+full,confirm,29,evidence-only,754,31,4.11141,72.3,0.917681,0.862678
+full,confirm,29,mrf-selected,773,39,5.04528,73.4,0.926236,0.868393
+full,confirm,29,mrf-default,773,39,5.04528,73.4,0.926236,0.868393
+full,confirm,29,graph-only-selected,729,35,4.8011,69.4,0.895779,0.841567
+full,confirm,29,mrf-J1,756,31,4.10053,72.5,0.922004,0.865962
+full,confirm,29,mrf-J2,773,39,5.04528,73.4,0.9244,0.86747
+full,confirm,29,mrf-J4,773,39,5.04528,73.4,0.926236,0.868393
+full,confirm,29,mrf-J8,774,41,5.29716,73.3,0.925204,0.864687
+full,confirm,29,mrf-J16,775,45,5.80645,73,0.92166,0.859572
+full,confirm,20,v1-mrf-selected,803,54,6.72478,74.9,0.916829,0.861434
+full,confirm,20,v1-mrf-default,802,53,6.60848,74.9,0.914546,0.860628
+full,confirm,21,v1-mrf-selected,764,42,5.49738,72.2,0.919424,0.858484
+full,confirm,21,v1-mrf-default,763,43,5.63565,72,0.918848,0.860202
+full,confirm,22,v1-mrf-selected,797,44,5.5207,75.3,0.926612,0.865561
+full,confirm,22,v1-mrf-default,804,53,6.59204,75.1,0.923051,0.863205
+full,confirm,23,v1-mrf-selected,772,46,5.95855,72.6,0.921707,0.857478
+full,confirm,23,v1-mrf-default,772,46,5.95855,72.6,0.921707,0.857478
+full,confirm,24,v1-mrf-selected,772,41,5.31088,73.1,0.915028,0.861188
+full,confirm,24,v1-mrf-default,772,41,5.31088,73.1,0.915028,0.861188
+full,confirm,25,v1-mrf-selected,764,46,6.02094,71.8,0.920832,0.85585
+full,confirm,25,v1-mrf-default,764,46,6.02094,71.8,0.920832,0.85585
+full,confirm,26,v1-mrf-selected,786,44,5.59796,74.2,0.914635,0.86222
+full,confirm,26,v1-mrf-default,786,44,5.59796,74.2,0.914635,0.86222
+full,confirm,27,v1-mrf-selected,772,42,5.44041,73,0.911204,0.861655
+full,confirm,27,v1-mrf-default,778,47,6.04113,73.1,0.909964,0.860583
+full,confirm,28,v1-mrf-selected,792,46,5.80808,74.6,0.916508,0.865381
+full,confirm,28,v1-mrf-default,792,46,5.80808,74.6,0.916508,0.865381
+full,confirm,29,v1-mrf-selected,757,38,5.01982,71.9,0.918857,0.863163
+full,confirm,29,v1-mrf-default,757,38,5.01982,71.9,0.918857,0.863163
+full,confirm,20,ConvAE hitting time,684,50,7.30994,63.4,0.891261,0.803567
+full,confirm,20,DINOv2 hitting time,767,48,6.25815,71.9,0.934015,0.848509
+full,confirm,20,Bags + HT (pre-registered),823,55,6.68287,76.8,0.93509,0.869502
+full,confirm,20,Bags (held-out loss),765,55,7.18954,71,0.928936,0.84335
+full,confirm,21,ConvAE hitting time,653,39,5.97243,61.4,0.893417,0.803608
+full,confirm,21,DINOv2 hitting time,740,41,5.54054,69.9,0.93444,0.849292
+full,confirm,21,Bags + HT (pre-registered),789,38,4.81622,75.1,0.936323,0.871474
+full,confirm,21,Bags (held-out loss),726,34,4.6832,69.2,0.921325,0.850647
+full,confirm,22,ConvAE hitting time,654,39,5.9633,61.5,0.889765,0.806364
+full,confirm,22,DINOv2 hitting time,774,49,6.33075,72.5,0.937313,0.854381
+full,confirm,22,Bags + HT (pre-registered),824,48,5.82524,77.6,0.941124,0.871362
+full,confirm,22,Bags (held-out loss),762,40,5.24934,72.2,0.937647,0.858424
+full,confirm,23,ConvAE hitting time,654,39,5.9633,61.5,0.890209,0.804051
+full,confirm,23,DINOv2 hitting time,775,46,5.93548,72.9,0.931651,0.854347
+full,confirm,23,Bags + HT (pre-registered),787,39,4.95553,74.8,0.937394,0.872036
+full,confirm,23,Bags (held-out loss),724,34,4.69613,69,0.927947,0.842355
+full,confirm,24,ConvAE hitting time,649,41,6.31741,60.8,0.892059,0.802849
+full,confirm,24,DINOv2 hitting time,763,47,6.1599,71.6,0.934615,0.852891
+full,confirm,24,Bags + HT (pre-registered),797,35,4.39147,76.2,0.936746,0.87562
+full,confirm,24,Bags (held-out loss),615,32,5.20325,58.3,0.91175,0.805796
+full,confirm,25,ConvAE hitting time,660,41,6.21212,61.9,0.892568,0.805625
+full,confirm,25,DINOv2 hitting time,756,45,5.95238,71.1,0.932077,0.849532
+full,confirm,25,Bags + HT (pre-registered),806,48,5.95533,75.8,0.93787,0.864911
+full,confirm,25,Bags (held-out loss),525,26,4.95238,49.9,0.88822,0.766408
+full,confirm,26,ConvAE hitting time,643,38,5.9098,60.5,0.8963,0.80306
+full,confirm,26,DINOv2 hitting time,752,45,5.98404,70.7,0.924712,0.848065
+full,confirm,26,Bags + HT (pre-registered),802,46,5.73566,75.6,0.931486,0.869294
+full,confirm,26,Bags (held-out loss),674,26,3.85757,64.8,0.862217,0.829199
+full,confirm,27,ConvAE hitting time,667,45,6.74663,62.2,0.884252,0.806573
+full,confirm,27,DINOv2 hitting time,756,43,5.68783,71.3,0.929456,0.854076
+full,confirm,27,Bags + HT (pre-registered),786,39,4.96183,74.7,0.929223,0.87249
+full,confirm,27,Bags (held-out loss),746,44,5.89812,70.2,0.918089,0.846805
+full,confirm,28,ConvAE hitting time,664,41,6.1747,62.3,0.898394,0.806286
+full,confirm,28,DINOv2 hitting time,771,47,6.09598,72.4,0.935035,0.85411
+full,confirm,28,Bags + HT (pre-registered),817,46,5.63035,77.1,0.935799,0.877601
+full,confirm,28,Bags (held-out loss),723,32,4.426,69.1,0.918948,0.842112
+full,confirm,29,ConvAE hitting time,635,31,4.88189,60.4,0.893871,0.806263
+full,confirm,29,DINOv2 hitting time,747,44,5.89023,70.3,0.932236,0.849508
+full,confirm,29,Bags + HT (pre-registered),786,40,5.08906,74.6,0.935239,0.871019
+full,confirm,29,Bags (held-out loss),474,19,4.00844,45.5,0.863291,0.746898
