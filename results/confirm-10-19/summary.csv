@@ -1,0 +1,73 @@
+setting,method,td,td_sd,seeds_with_discoveries,fdr,auc,partial_auc_fdr,seeds
+full,AdaDetect,59.89,4.662,10,4.888,0.8894,0.8082,0-9
+full,ConvAE hitting time,62.32,1.045,10,6.4,0.8899,0.8044,0-9
+full,ConvAE kNN,61.81,2.369,10,5.155,0.8668,0.8083,0-9
+full,DINOv2 bags (held-out loss),63.18,9.365,10,5.416,0.9051,0.8158,0-9
+full,DINOv2 bags + HT (held-out pAUC),76.22,1.544,10,5.362,0.9387,0.8738,0-9
+full,DINOv2 bags + HT (pre-registered),75.96,1.407,10,5.128,0.9342,0.8735,0-9
+full,DINOv2 hitting time,71.51,0.8185,10,6.016,0.9325,0.8527,0-9
+full,Supervised CNN (uses labels),65.61,4.566,10,6.145,0.9288,0.8163,0-9
+medium,AdaDetect,17.93,18.96,6,3.166,0.7696,0.6569,0-9
+medium,ConvAE hitting time,59.42,2.099,10,4.907,0.8654,0.7965,0-9
+medium,ConvAE kNN,56.52,3.451,10,3.227,0.8368,0.7927,0-9
+medium,DINOv2 bags (held-out loss),63.86,10.31,10,4.638,0.8995,0.8331,0-9
+medium,DINOv2 bags + HT (held-out pAUC),69.4,2.984,10,5.322,0.9209,0.8497,0-9
+medium,DINOv2 bags + HT (pre-registered),68.97,4.101,10,4.705,0.9217,0.8513,0-9
+medium,DINOv2 hitting time,64.63,5.02,10,5.71,0.9116,0.831,0-9
+medium,Supervised CNN (uses labels),66.63,4.12,10,6.307,0.9283,0.8187,0-9
+sparse,AdaDetect,5.7,9.604,3,3.433,0.7525,0.569,0-9
+sparse,ConvAE hitting time,46.5,9.384,10,10.01,0.837,0.7266,0-9
+sparse,ConvAE kNN,34.8,13.64,9,5.125,0.8088,0.7073,0-9
+sparse,DINOv2 bags (held-out loss),43,9.866,10,7.021,0.8717,0.7304,0-9
+sparse,DINOv2 bags + HT (held-out pAUC),44.3,6.165,10,5.298,0.8505,0.7375,0-9
+sparse,DINOv2 bags + HT (pre-registered),44.3,9.202,10,8.412,0.8671,0.7276,0-9
+sparse,DINOv2 hitting time,42.7,8.394,10,6.69,0.8247,0.7232,0-9
+sparse,Supervised CNN (uses labels),13.5,22.46,3,3.602,0.9245,0.6529,0-9
+full,AdaDetect,60.99,2.934,10,5.593,0.8879,0.8086,10-19
+full,ConvAE hitting time,62.32,0.7871,10,6.445,0.89,0.8046,10-19
+full,ConvAE kNN,61.53,1.181,10,5.37,0.866,0.8062,10-19
+full,DINOv2 bags (held-out loss),63.2,10.54,10,5.683,0.8955,0.8138,10-19
+full,DINOv2 bags + HT (held-out pAUC),76.54,1.664,10,5.439,0.9405,0.8743,10-19
+full,DINOv2 bags + HT (pre-registered),76.67,1.357,10,5.442,0.9355,0.8735,10-19
+full,DINOv2 hitting time,72.34,1.753,10,6.174,0.933,0.8532,10-19
+full,Supervised CNN (uses labels),65.15,3.447,10,6.414,0.9278,0.8106,10-19
+medium,AdaDetect,26.53,14.33,9,3.908,0.7928,0.6941,10-19
+medium,ConvAE hitting time,59.64,2.979,10,5.302,0.8592,0.7918,10-19
+medium,ConvAE kNN,56.02,3.565,10,4.903,0.8299,0.7803,10-19
+medium,DINOv2 bags (held-out loss),57.25,9.244,10,4.52,0.8804,0.806,10-19
+medium,DINOv2 bags + HT (held-out pAUC),68.72,5.816,10,4.85,0.9165,0.8459,10-19
+medium,DINOv2 bags + HT (pre-registered),69.29,5.808,10,4.461,0.9237,0.8522,10-19
+medium,DINOv2 hitting time,65.01,6.233,10,5.177,0.9093,0.8305,10-19
+medium,Supervised CNN (uses labels),61.46,8.905,10,5.2,0.9285,0.8102,10-19
+sparse,AdaDetect,10.9,12.76,5,5.554,0.7807,0.6084,10-19
+sparse,ConvAE hitting time,42.9,8.02,10,7.633,0.8288,0.7229,10-19
+sparse,ConvAE kNN,29.1,18.56,9,4.291,0.7924,0.6988,10-19
+sparse,DINOv2 bags (held-out loss),46.3,8.68,10,9.482,0.8802,0.7351,10-19
+sparse,DINOv2 bags + HT (held-out pAUC),42.7,11.87,10,6.098,0.8533,0.7315,10-19
+sparse,DINOv2 bags + HT (pre-registered),39.4,10.31,10,3.728,0.8614,0.7293,10-19
+sparse,DINOv2 hitting time,37.1,9.905,10,4.292,0.8243,0.713,10-19
+sparse,Supervised CNN (uses labels),18.9,19.24,6,7.767,0.9238,0.6478,10-19
+full,AdaDetect,60.44,3.833,20,5.24,0.8886,0.8084,pooled 0-19 (includes the selection seeds)
+full,ConvAE hitting time,62.32,0.9006,20,6.423,0.89,0.8045,pooled 0-19 (includes the selection seeds)
+full,ConvAE kNN,61.67,1.827,20,5.262,0.8664,0.8073,pooled 0-19 (includes the selection seeds)
+full,DINOv2 bags (held-out loss),63.19,9.702,20,5.55,0.9003,0.8148,pooled 0-19 (includes the selection seeds)
+full,DINOv2 bags + HT (held-out pAUC),76.38,1.571,20,5.401,0.9396,0.874,pooled 0-19 (includes the selection seeds)
+full,DINOv2 bags + HT (pre-registered),76.31,1.394,20,5.285,0.9349,0.8735,pooled 0-19 (includes the selection seeds)
+full,DINOv2 hitting time,71.92,1.398,20,6.095,0.9327,0.853,pooled 0-19 (includes the selection seeds)
+full,Supervised CNN (uses labels),65.38,3.945,20,6.28,0.9283,0.8135,pooled 0-19 (includes the selection seeds)
+medium,AdaDetect,22.23,16.94,15,3.537,0.7812,0.6755,pooled 0-19 (includes the selection seeds)
+medium,ConvAE hitting time,59.53,2.511,20,5.104,0.8623,0.7941,pooled 0-19 (includes the selection seeds)
+medium,ConvAE kNN,56.27,3.424,20,4.065,0.8334,0.7865,pooled 0-19 (includes the selection seeds)
+medium,DINOv2 bags (held-out loss),60.55,10.12,20,4.579,0.89,0.8195,pooled 0-19 (includes the selection seeds)
+medium,DINOv2 bags + HT (held-out pAUC),69.06,4.512,20,5.086,0.9187,0.8478,pooled 0-19 (includes the selection seeds)
+medium,DINOv2 bags + HT (pre-registered),69.13,4.896,20,4.583,0.9227,0.8518,pooled 0-19 (includes the selection seeds)
+medium,DINOv2 hitting time,64.82,5.512,20,5.443,0.9104,0.8308,pooled 0-19 (includes the selection seeds)
+medium,Supervised CNN (uses labels),64.04,7.255,20,5.753,0.9284,0.8144,pooled 0-19 (includes the selection seeds)
+sparse,AdaDetect,8.3,11.31,8,4.494,0.7666,0.5887,pooled 0-19 (includes the selection seeds)
+sparse,ConvAE hitting time,44.7,8.694,20,8.822,0.8329,0.7248,pooled 0-19 (includes the selection seeds)
+sparse,ConvAE kNN,31.95,16.12,18,4.708,0.8006,0.7031,pooled 0-19 (includes the selection seeds)
+sparse,DINOv2 bags (held-out loss),44.65,9.201,20,8.252,0.876,0.7327,pooled 0-19 (includes the selection seeds)
+sparse,DINOv2 bags + HT (held-out pAUC),43.5,9.242,20,5.698,0.8519,0.7345,pooled 0-19 (includes the selection seeds)
+sparse,DINOv2 bags + HT (pre-registered),41.85,9.837,20,6.07,0.8642,0.7284,pooled 0-19 (includes the selection seeds)
+sparse,DINOv2 hitting time,39.9,9.386,20,5.491,0.8245,0.7181,pooled 0-19 (includes the selection seeds)
+sparse,Supervised CNN (uses labels),16.2,20.54,9,5.684,0.9241,0.6503,pooled 0-19 (includes the selection seeds)

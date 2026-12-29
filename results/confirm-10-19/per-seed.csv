@@ -1,0 +1,481 @@
+setting,seed,method,discoveries,false_discoveries,fdr,tdr,auc,partial_auc_fdr
+full,0,AdaDetect,626,21,3.35463,60.5,0.894744,0.821275
+full,1,AdaDetect,649,37,5.70108,61.2,0.875313,0.808323
+full,2,AdaDetect,641,31,4.83619,61,0.896011,0.807954
+full,3,AdaDetect,606,21,3.46535,58.5,0.887656,0.812242
+full,4,AdaDetect,673,42,6.24071,63.1,0.89338,0.81271
+full,5,AdaDetect,670,38,5.67164,63.2,0.892665,0.814362
+full,6,AdaDetect,494,22,4.45344,47.2,0.868338,0.768579
+full,7,AdaDetect,653,33,5.0536,62,0.89671,0.813491
+full,8,AdaDetect,637,32,5.02355,60.5,0.893363,0.810333
+full,9,AdaDetect,650,33,5.07692,61.7,0.895637,0.813013
+full,10,AdaDetect,574,26,4.52962,54.8,0.878657,0.783446
+full,11,AdaDetect,680,42,6.17647,63.8,0.88774,0.813906
+full,12,AdaDetect,661,37,5.59758,62.4,0.892791,0.808387
+full,13,AdaDetect,645,36,5.5814,60.9,0.894555,0.815972
+full,14,AdaDetect,668,39,5.83832,62.9,0.889629,0.815812
+full,15,AdaDetect,660,37,5.60606,62.3,0.895646,0.819025
+full,16,AdaDetect,642,28,4.36137,61.4,0.904721,0.821909
+full,17,AdaDetect,687,46,6.69578,64.1,0.884698,0.813939
+full,18,AdaDetect,606,32,5.28053,57.4,0.872843,0.795504
+full,19,AdaDetect,639,40,6.25978,59.9,0.877844,0.798203
+full,0,ConvAE hitting time,661,38,5.74887,62.3,0.888878,0.807758
+full,1,ConvAE hitting time,663,45,6.78733,61.8,0.891723,0.802583
+full,2,ConvAE hitting time,689,50,7.25689,63.9,0.886232,0.801674
+full,3,ConvAE hitting time,675,46,6.81481,62.9,0.887507,0.801841
+full,4,ConvAE hitting time,642,34,5.29595,60.8,0.886599,0.802108
+full,5,ConvAE hitting time,682,49,7.18475,63.3,0.896201,0.807268
+full,6,ConvAE hitting time,650,38,5.84615,61.2,0.893083,0.804623
+full,7,ConvAE hitting time,665,42,6.31579,62.3,0.886737,0.80412
+full,8,ConvAE hitting time,680,46,6.76471,63.4,0.891561,0.806661
+full,9,ConvAE hitting time,652,39,5.9816,61.3,0.890634,0.805179
+full,10,ConvAE hitting time,668,44,6.58683,62.4,0.898198,0.802915
+full,11,ConvAE hitting time,667,42,6.29685,62.5,0.882845,0.805461
+full,12,ConvAE hitting time,685,53,7.73723,63.2,0.887802,0.80412
+full,13,ConvAE hitting time,670,43,6.41791,62.7,0.891777,0.807661
+full,14,ConvAE hitting time,662,42,6.34441,62,0.882493,0.802141
+full,15,ConvAE hitting time,672,45,6.69643,62.7,0.896341,0.806856
+full,16,ConvAE hitting time,640,35,5.46875,60.5,0.888492,0.804607
+full,17,ConvAE hitting time,672,42,6.25,63,0.894071,0.803434
+full,18,ConvAE hitting time,654,38,5.8104,61.6,0.890679,0.805369
+full,19,ConvAE hitting time,672,46,6.84524,62.6,0.887373,0.803803
+full,0,ConvAE kNN,660,33,5,62.7,0.869385,0.815143
+full,1,ConvAE kNN,663,39,5.88235,62.4,0.873058,0.806614
+full,2,ConvAE kNN,644,36,5.59006,60.8,0.862611,0.806149
+full,3,ConvAE kNN,639,31,4.85133,60.8,0.866579,0.804926
+full,4,ConvAE kNN,627,28,4.46571,59.9,0.86259,0.805916
+full,5,ConvAE kNN,723,48,6.639,67.5,0.870799,0.81897
+full,6,ConvAE kNN,609,22,3.61248,58.7,0.872855,0.800921
+full,7,ConvAE kNN,649,36,5.547,61.3,0.853308,0.805357
+full,8,ConvAE kNN,660,32,4.84848,62.8,0.870109,0.810383
+full,9,ConvAE kNN,645,33,5.11628,61.2,0.866319,0.808506
+full,10,ConvAE kNN,638,33,5.17241,60.5,0.870295,0.803874
+full,11,ConvAE kNN,644,28,4.34783,61.6,0.858977,0.81047
+full,12,ConvAE kNN,683,46,6.73499,63.7,0.865503,0.810604
+full,13,ConvAE kNN,640,39,6.09375,60.1,0.864553,0.799596
+full,14,ConvAE kNN,628,29,4.61783,59.9,0.862057,0.804085
+full,15,ConvAE kNN,644,32,4.96894,61.2,0.873292,0.810154
+full,16,ConvAE kNN,650,32,4.92308,61.8,0.863754,0.809347
+full,17,ConvAE kNN,649,34,5.23883,61.5,0.872067,0.802692
+full,18,ConvAE kNN,659,35,5.31108,62.4,0.867923,0.808101
+full,19,ConvAE kNN,668,42,6.28743,62.6,0.861422,0.803229
+full,0,DINOv2 bags (held-out loss),557,30,5.386,52.7,0.888605,0.771277
+full,1,DINOv2 bags (held-out loss),552,31,5.61594,52.1,0.885401,0.765936
+full,2,DINOv2 bags (held-out loss),583,37,6.34648,54.6,0.90304,0.776311
+full,3,DINOv2 bags (held-out loss),753,39,5.17928,71.4,0.932657,0.85016
+full,4,DINOv2 bags (held-out loss),527,24,4.55408,50.3,0.896303,0.774486
+full,5,DINOv2 bags (held-out loss),743,45,6.05653,69.8,0.884256,0.837188
+full,6,DINOv2 bags (held-out loss),766,43,5.61358,72.3,0.932274,0.852583
+full,7,DINOv2 bags (held-out loss),745,42,5.63758,70.3,0.914886,0.84527
+full,8,DINOv2 bags (held-out loss),728,31,4.25824,69.7,0.915316,0.843766
+full,9,DINOv2 bags (held-out loss),726,40,5.50964,68.6,0.897801,0.840694
+full,10,DINOv2 bags (held-out loss),769,47,6.11183,72.2,0.920184,0.846286
+full,11,DINOv2 bags (held-out loss),696,39,5.60345,65.7,0.873989,0.821833
+full,12,DINOv2 bags (held-out loss),515,28,5.43689,48.7,0.888896,0.76063
+full,13,DINOv2 bags (held-out loss),764,48,6.28272,71.6,0.915635,0.845897
+full,14,DINOv2 bags (held-out loss),708,41,5.79096,66.7,0.874529,0.824456
+full,15,DINOv2 bags (held-out loss),505,21,4.15842,48.4,0.862903,0.75365
+full,16,DINOv2 bags (held-out loss),498,22,4.41767,47.6,0.877388,0.761442
+full,17,DINOv2 bags (held-out loss),764,50,6.5445,71.4,0.927005,0.845508
+full,18,DINOv2 bags (held-out loss),750,45,6,70.5,0.919293,0.845739
+full,19,DINOv2 bags (held-out loss),740,48,6.48649,69.2,0.895535,0.832225
+full,0,DINOv2 bags + HT (held-out pAUC),851,60,7.05053,79.1,0.934236,0.872381
+full,1,DINOv2 bags + HT (held-out pAUC),823,47,5.71081,77.6,0.943817,0.878982
+full,2,DINOv2 bags + HT (held-out pAUC),816,46,5.63725,77,0.941554,0.871167
+full,3,DINOv2 bags + HT (held-out pAUC),798,39,4.88722,75.9,0.939288,0.87386
+full,4,DINOv2 bags + HT (held-out pAUC),796,44,5.52764,75.2,0.927224,0.867157
+full,5,DINOv2 bags + HT (held-out pAUC),811,39,4.80888,77.2,0.937704,0.877229
+full,6,DINOv2 bags + HT (held-out pAUC),795,39,4.90566,75.6,0.94019,0.878442
+full,7,DINOv2 bags + HT (held-out pAUC),784,42,5.35714,74.2,0.946744,0.869649
+full,8,DINOv2 bags + HT (held-out pAUC),802,40,4.98753,76.2,0.938537,0.873949
+full,9,DINOv2 bags + HT (held-out pAUC),779,37,4.74968,74.2,0.937685,0.874905
+full,10,DINOv2 bags + HT (held-out pAUC),811,43,5.3021,76.8,0.946255,0.88094
+full,11,DINOv2 bags + HT (held-out pAUC),806,41,5.08685,76.5,0.936075,0.87501
+full,12,DINOv2 bags + HT (held-out pAUC),849,59,6.94935,79,0.940281,0.877094
+full,13,DINOv2 bags + HT (held-out pAUC),772,35,4.53368,73.7,0.945032,0.869057
+full,14,DINOv2 bags + HT (held-out pAUC),784,40,5.10204,74.4,0.934551,0.863196
+full,15,DINOv2 bags + HT (held-out pAUC),812,42,5.17241,77,0.939996,0.880004
+full,16,DINOv2 bags + HT (held-out pAUC),788,31,3.93401,75.7,0.932129,0.872877
+full,17,DINOv2 bags + HT (held-out pAUC),833,49,5.88235,78.4,0.942734,0.879026
+full,18,DINOv2 bags + HT (held-out pAUC),830,52,6.26506,77.8,0.94243,0.876081
+full,19,DINOv2 bags + HT (held-out pAUC),811,50,6.16523,76.1,0.945743,0.869383
+full,0,DINOv2 bags + HT (pre-registered),820,45,5.4878,77.5,0.930918,0.875485
+full,1,DINOv2 bags + HT (pre-registered),827,49,5.92503,77.8,0.931377,0.875889
+full,2,DINOv2 bags + HT (pre-registered),807,40,4.95663,76.7,0.938419,0.878114
+full,3,DINOv2 bags + HT (pre-registered),796,42,5.27638,75.4,0.934459,0.870449
+full,4,DINOv2 bags + HT (pre-registered),812,44,5.41872,76.8,0.931979,0.875974
+full,5,DINOv2 bags + HT (pre-registered),803,35,4.35866,76.8,0.934766,0.876711
+full,6,DINOv2 bags + HT (pre-registered),791,42,5.30973,74.9,0.93565,0.869443
+full,7,DINOv2 bags + HT (pre-registered),791,40,5.05689,75.1,0.939393,0.870802
+full,8,DINOv2 bags + HT (pre-registered),792,38,4.79798,75.4,0.937288,0.875295
+full,9,DINOv2 bags + HT (pre-registered),768,36,4.6875,73.2,0.928009,0.86643
+full,10,DINOv2 bags + HT (pre-registered),792,40,5.05051,75.2,0.931515,0.87258
+full,11,DINOv2 bags + HT (pre-registered),805,43,5.34161,76.2,0.930445,0.876113
+full,12,DINOv2 bags + HT (pre-registered),843,52,6.16845,79.1,0.937209,0.874086
+full,13,DINOv2 bags + HT (pre-registered),802,39,4.86284,76.3,0.935233,0.876266
+full,14,DINOv2 bags + HT (pre-registered),792,40,5.05051,75.2,0.936713,0.870963
+full,15,DINOv2 bags + HT (pre-registered),822,46,5.59611,77.6,0.937669,0.876734
+full,16,DINOv2 bags + HT (pre-registered),790,40,5.06329,75,0.934333,0.867853
+full,17,DINOv2 bags + HT (pre-registered),826,49,5.9322,77.7,0.938436,0.876452
+full,18,DINOv2 bags + HT (pre-registered),810,44,5.4321,76.6,0.936979,0.870051
+full,19,DINOv2 bags + HT (pre-registered),827,49,5.92503,77.8,0.936244,0.874075
+full,0,DINOv2 hitting time,754,45,5.96817,70.9,0.929462,0.852506
+full,1,DINOv2 hitting time,761,46,6.04468,71.5,0.933985,0.8537
+full,2,DINOv2 hitting time,777,51,6.56371,72.6,0.933928,0.856464
+full,3,DINOv2 hitting time,772,50,6.47668,72.2,0.931322,0.849546
+full,4,DINOv2 hitting time,753,44,5.84329,70.9,0.926014,0.850981
+full,5,DINOv2 hitting time,775,46,5.93548,72.9,0.93327,0.856041
+full,6,DINOv2 hitting time,755,42,5.56291,71.3,0.934965,0.853166
+full,7,DINOv2 hitting time,748,45,6.01604,70.3,0.937388,0.850371
+full,8,DINOv2 hitting time,763,49,6.42202,71.4,0.933198,0.853456
+full,9,DINOv2 hitting time,751,40,5.32623,71.1,0.931399,0.851253
+full,10,DINOv2 hitting time,798,55,6.89223,74.3,0.9323,0.855186
+full,11,DINOv2 hitting time,753,43,5.71049,71,0.93051,0.854076
+full,12,DINOv2 hitting time,800,53,6.625,74.7,0.933934,0.855658
+full,13,DINOv2 hitting time,772,48,6.21762,72.4,0.937427,0.855562
+full,14,DINOv2 hitting time,755,45,5.96026,71,0.932382,0.850693
+full,15,DINOv2 hitting time,765,47,6.14379,71.8,0.93009,0.852846
+full,16,DINOv2 hitting time,728,37,5.08242,69.1,0.926602,0.850947
+full,17,DINOv2 hitting time,793,50,6.30517,74.3,0.93382,0.854593
+full,18,DINOv2 hitting time,773,49,6.33894,72.4,0.93498,0.851382
+full,19,DINOv2 hitting time,774,50,6.45995,72.4,0.937757,0.851369
+full,0,Supervised CNN (uses labels),676,37,5.47337,63.9,0.928022,0.818199
+full,1,Supervised CNN (uses labels),684,35,5.11696,64.9,0.929915,0.810126
+full,2,Supervised CNN (uses labels),762,63,8.26772,69.9,0.92792,0.813325
+full,3,Supervised CNN (uses labels),701,40,5.70613,66.1,0.930619,0.83248
+full,4,Supervised CNN (uses labels),745,48,6.44295,69.7,0.934836,0.838296
+full,5,Supervised CNN (uses labels),753,55,7.30412,69.8,0.927625,0.814443
+full,6,Supervised CNN (uses labels),712,40,5.61798,67.2,0.932181,0.827043
+full,7,Supervised CNN (uses labels),692,45,6.50289,64.7,0.92566,0.802303
+full,8,Supervised CNN (uses labels),700,44,6.28571,65.6,0.923212,0.81715
+full,9,Supervised CNN (uses labels),570,27,4.73684,54.3,0.928505,0.790071
+full,10,Supervised CNN (uses labels),731,50,6.83995,68.1,0.933675,0.824176
+full,11,Supervised CNN (uses labels),720,47,6.52778,67.3,0.931594,0.816732
+full,12,Supervised CNN (uses labels),730,51,6.9863,67.9,0.932146,0.811104
+full,13,Supervised CNN (uses labels),655,34,5.19084,62.1,0.932048,0.812135
+full,14,Supervised CNN (uses labels),698,43,6.16046,65.5,0.923868,0.813402
+full,15,Supervised CNN (uses labels),685,40,5.83942,64.5,0.930298,0.823045
+full,16,Supervised CNN (uses labels),678,34,5.01475,64.4,0.936855,0.833088
+full,17,Supervised CNN (uses labels),621,47,7.56844,57.4,0.903887,0.757173
+full,18,Supervised CNN (uses labels),740,49,6.62162,69.1,0.92988,0.807769
+full,19,Supervised CNN (uses labels),704,52,7.38636,65.2,0.923626,0.807768
+medium,0,AdaDetect,40,3,7.5,15.1639,0.785428,0.658473
+medium,1,AdaDetect,133,6,4.51128,50.8,0.839648,0.777003
+medium,2,AdaDetect,0,0,0,0,0.710854,0.549751
+medium,3,AdaDetect,0,0,0,0,0.747363,0.576644
+medium,4,AdaDetect,0,0,0,0,0.708421,0.559107
+medium,5,AdaDetect,72,7,9.72222,26.4228,0.74904,0.669402
+medium,6,AdaDetect,113,4,3.53982,40.824,0.815716,0.725856
+medium,7,AdaDetect,0,0,0,0,0.757066,0.631994
+medium,8,AdaDetect,31,0,0,12.7572,0.745641,0.689368
+medium,9,AdaDetect,94,6,6.38298,33.3333,0.836543,0.731644
+medium,10,AdaDetect,45,2,4.44444,16.996,0.783169,0.671755
+medium,11,AdaDetect,135,13,9.62963,48.4127,0.805604,0.721374
+medium,12,AdaDetect,102,4,3.92157,40,0.771461,0.722594
+medium,13,AdaDetect,53,1,1.88679,22.0339,0.769806,0.669185
+medium,14,AdaDetect,113,10,8.84956,39.1635,0.836069,0.702911
+medium,15,AdaDetect,95,3,3.15789,36.5079,0.807588,0.750288
+medium,16,AdaDetect,44,1,2.27273,17.9916,0.827442,0.692982
+medium,17,AdaDetect,61,3,4.91803,22.3938,0.777408,0.655185
+medium,18,AdaDetect,57,0,0,21.7557,0.737619,0.698608
+medium,19,AdaDetect,0,0,0,0,0.812084,0.656605
+medium,0,ConvAE hitting time,144,3,2.08333,57.7869,0.872358,0.800544
+medium,1,ConvAE hitting time,159,8,5.03145,60.4,0.879248,0.804084
+medium,2,ConvAE hitting time,158,6,3.79747,59.8425,0.861549,0.806627
+medium,3,ConvAE hitting time,146,6,4.10959,59.5745,0.890213,0.789912
+medium,4,ConvAE hitting time,164,5,3.04878,62.5984,0.871215,0.819864
+medium,5,ConvAE hitting time,157,8,5.09554,60.5691,0.895653,0.804313
+medium,6,ConvAE hitting time,169,4,2.36686,61.7978,0.857244,0.829125
+medium,7,ConvAE hitting time,162,19,11.7284,58.1301,0.840695,0.755614
+medium,8,ConvAE hitting time,144,9,6.25,55.5556,0.865302,0.764331
+medium,9,ConvAE hitting time,162,9,5.55556,57.9545,0.820654,0.790276
+medium,10,ConvAE hitting time,140,4,2.85714,53.7549,0.841049,0.776424
+medium,11,ConvAE hitting time,159,8,5.03145,59.9206,0.849318,0.790993
+medium,12,ConvAE hitting time,161,12,7.45342,60.8163,0.838431,0.783945
+medium,13,ConvAE hitting time,148,7,4.72973,59.7458,0.885272,0.797024
+medium,14,ConvAE hitting time,176,9,5.11364,63.4981,0.863936,0.801879
+medium,15,ConvAE hitting time,155,7,4.51613,58.7302,0.885737,0.813373
+medium,16,ConvAE hitting time,150,6,4,60.251,0.868658,0.799115
+medium,17,ConvAE hitting time,154,9,5.84416,55.9846,0.860299,0.772948
+medium,18,ConvAE hitting time,175,9,5.14286,63.3588,0.873645,0.809049
+medium,19,ConvAE hitting time,156,13,8.33333,60.3376,0.825448,0.773132
+medium,0,ConvAE kNN,130,3,2.30769,52.0492,0.873039,0.804224
+medium,1,ConvAE kNN,143,3,2.0979,56,0.842768,0.795385
+medium,2,ConvAE kNN,148,5,3.37838,56.2992,0.84428,0.789699
+medium,3,ConvAE kNN,142,5,3.52113,58.2979,0.835239,0.788207
+medium,4,ConvAE kNN,156,1,0.641026,61.0236,0.852922,0.818959
+medium,5,ConvAE kNN,144,3,2.08333,57.3171,0.844432,0.806603
+medium,6,ConvAE kNN,172,5,2.90698,62.5468,0.835809,0.818612
+medium,7,ConvAE kNN,136,8,5.88235,52.0325,0.82109,0.76397
+medium,8,ConvAE kNN,137,5,3.64964,54.321,0.833541,0.767328
+medium,9,ConvAE kNN,155,9,5.80645,55.303,0.785279,0.774137
+medium,10,ConvAE kNN,131,4,3.05344,50.1976,0.819406,0.761911
+medium,11,ConvAE kNN,156,8,5.12821,58.7302,0.817836,0.786327
+medium,12,ConvAE kNN,137,8,5.83942,52.6531,0.803033,0.76136
+medium,13,ConvAE kNN,150,10,6.66667,59.322,0.864696,0.790465
+medium,14,ConvAE kNN,164,5,3.04878,60.4563,0.859524,0.808556
+medium,15,ConvAE kNN,153,7,4.57516,57.9365,0.84763,0.795845
+medium,16,ConvAE kNN,144,7,4.86111,57.3222,0.843457,0.793017
+medium,17,ConvAE kNN,138,6,4.34783,50.9653,0.805836,0.749969
+medium,18,ConvAE kNN,153,6,3.92157,56.1069,0.8109,0.780807
+medium,19,ConvAE kNN,145,11,7.58621,56.5401,0.826619,0.775041
+medium,0,DINOv2 bags (held-out loss),103,2,1.94175,41.3934,0.882732,0.77849
+medium,1,DINOv2 bags (held-out loss),183,8,4.37158,70,0.91088,0.852536
+medium,2,DINOv2 bags (held-out loss),193,10,5.18135,72.0472,0.91561,0.853787
+medium,3,DINOv2 bags (held-out loss),176,12,6.81818,69.7872,0.92159,0.83927
+medium,4,DINOv2 bags (held-out loss),171,3,1.75439,66.1417,0.887747,0.871044
+medium,5,DINOv2 bags (held-out loss),175,6,3.42857,68.6992,0.932175,0.869306
+medium,6,DINOv2 bags (held-out loss),210,13,6.19048,73.7828,0.913673,0.857642
+medium,7,DINOv2 bags (held-out loss),137,8,5.83942,52.439,0.836918,0.767403
+medium,8,DINOv2 bags (held-out loss),172,9,5.23256,67.0782,0.902275,0.851279
+medium,9,DINOv2 bags (held-out loss),160,9,5.625,57.197,0.891692,0.789978
+medium,10,DINOv2 bags (held-out loss),154,10,6.49351,56.917,0.888792,0.790372
+medium,11,DINOv2 bags (held-out loss),118,8,6.77966,43.6508,0.863575,0.739774
+medium,12,DINOv2 bags (held-out loss),180,6,3.33333,71.0204,0.928275,0.865358
+medium,13,DINOv2 bags (held-out loss),165,7,4.24242,66.9492,0.899798,0.839382
+medium,14,DINOv2 bags (held-out loss),180,9,5,65.019,0.818437,0.833333
+medium,15,DINOv2 bags (held-out loss),143,5,3.4965,54.7619,0.893321,0.798503
+medium,16,DINOv2 bags (held-out loss),136,5,3.67647,54.8117,0.912711,0.807683
+medium,17,DINOv2 bags (held-out loss),166,6,3.61446,61.7761,0.873644,0.818671
+medium,18,DINOv2 bags (held-out loss),117,4,3.4188,43.1298,0.839198,0.765175
+medium,19,DINOv2 bags (held-out loss),136,7,5.14706,54.4304,0.886092,0.801273
+medium,0,DINOv2 bags + HT (held-out pAUC),169,6,3.5503,66.8033,0.939629,0.857405
+medium,1,DINOv2 bags + HT (held-out pAUC),181,8,4.41989,69.2,0.930856,0.860269
+medium,2,DINOv2 bags + HT (held-out pAUC),184,11,5.97826,68.1102,0.906848,0.840805
+medium,3,DINOv2 bags + HT (held-out pAUC),173,8,4.62428,70.2128,0.923139,0.848865
+medium,4,DINOv2 bags + HT (held-out pAUC),204,12,5.88235,75.5906,0.917027,0.873722
+medium,5,DINOv2 bags + HT (held-out pAUC),177,5,2.82486,69.9187,0.933615,0.864237
+medium,6,DINOv2 bags + HT (held-out pAUC),205,12,5.85366,72.2846,0.912829,0.858664
+medium,7,DINOv2 bags + HT (held-out pAUC),176,17,9.65909,64.6341,0.899238,0.787142
+medium,8,DINOv2 bags + HT (held-out pAUC),177,11,6.21469,68.3128,0.928664,0.841909
+medium,9,DINOv2 bags + HT (held-out pAUC),190,8,4.21053,68.9394,0.917509,0.863642
+medium,10,DINOv2 bags + HT (held-out pAUC),146,6,4.10959,55.336,0.892697,0.803857
+medium,11,DINOv2 bags + HT (held-out pAUC),184,12,6.52174,68.254,0.90913,0.839509
+medium,12,DINOv2 bags + HT (held-out pAUC),202,13,6.43564,77.1429,0.93443,0.86567
+medium,13,DINOv2 bags + HT (held-out pAUC),168,8,4.7619,67.7966,0.933327,0.843312
+medium,14,DINOv2 bags + HT (held-out pAUC),200,10,5,72.2433,0.895814,0.858493
+medium,15,DINOv2 bags + HT (held-out pAUC),190,7,3.68421,72.619,0.9331,0.865531
+medium,16,DINOv2 bags + HT (held-out pAUC),182,8,4.3956,72.8033,0.930722,0.857955
+medium,17,DINOv2 bags + HT (held-out pAUC),184,10,5.43478,67.1815,0.912463,0.830403
+medium,18,DINOv2 bags + HT (held-out pAUC),181,5,2.76243,67.1756,0.917097,0.864553
+medium,19,DINOv2 bags + HT (held-out pAUC),167,9,5.38922,66.6667,0.906571,0.829469
+medium,0,DINOv2 bags + HT (pre-registered),165,6,3.63636,65.1639,0.935731,0.845141
+medium,1,DINOv2 bags + HT (pre-registered),188,8,4.25532,72,0.933016,0.868096
+medium,2,DINOv2 bags + HT (pre-registered),177,6,3.38983,67.3228,0.911233,0.860138
+medium,3,DINOv2 bags + HT (pre-registered),160,6,3.75,65.5319,0.917375,0.840027
+medium,4,DINOv2 bags + HT (pre-registered),193,8,4.14508,72.8346,0.910969,0.864943
+medium,5,DINOv2 bags + HT (pre-registered),182,7,3.84615,71.1382,0.933399,0.875292
+medium,6,DINOv2 bags + HT (pre-registered),205,12,5.85366,72.2846,0.912829,0.858664
+medium,7,DINOv2 bags + HT (pre-registered),164,15,9.14634,60.5691,0.898022,0.785439
+medium,8,DINOv2 bags + HT (pre-registered),184,10,5.43478,71.6049,0.943652,0.852245
+medium,9,DINOv2 bags + HT (pre-registered),195,7,3.58974,71.2121,0.920535,0.863298
+medium,10,DINOv2 bags + HT (pre-registered),152,7,4.60526,57.3123,0.894401,0.804594
+medium,11,DINOv2 bags + HT (pre-registered),183,13,7.10383,67.4603,0.911058,0.836617
+medium,12,DINOv2 bags + HT (pre-registered),196,10,5.10204,75.9184,0.93439,0.868266
+medium,13,DINOv2 bags + HT (pre-registered),165,5,3.0303,67.7966,0.931585,0.853977
+medium,14,DINOv2 bags + HT (pre-registered),207,9,4.34783,75.2852,0.910494,0.870911
+medium,15,DINOv2 bags + HT (pre-registered),189,8,4.2328,71.8254,0.938964,0.866845
+medium,16,DINOv2 bags + HT (pre-registered),184,6,3.26087,74.477,0.943066,0.870244
+medium,17,DINOv2 bags + HT (pre-registered),169,6,3.5503,62.9344,0.918631,0.851354
+medium,18,DINOv2 bags + HT (pre-registered),191,7,3.66492,70.229,0.927577,0.865154
+medium,19,DINOv2 bags + HT (pre-registered),175,10,5.71429,69.6203,0.92665,0.83422
+medium,0,DINOv2 hitting time,153,9,5.88235,59.0164,0.925829,0.8258
+medium,1,DINOv2 hitting time,189,11,5.82011,71.2,0.92104,0.836314
+medium,2,DINOv2 hitting time,167,10,5.98802,61.811,0.885475,0.811453
+medium,3,DINOv2 hitting time,164,10,6.09756,65.5319,0.91719,0.82071
+medium,4,DINOv2 hitting time,191,12,6.28272,70.4724,0.89671,0.848475
+medium,5,DINOv2 hitting time,156,8,5.12821,60.1626,0.92971,0.849607
+medium,6,DINOv2 hitting time,195,6,3.07692,70.7865,0.916751,0.869192
+medium,7,DINOv2 hitting time,159,15,9.43396,58.5366,0.895829,0.772039
+medium,8,DINOv2 hitting time,158,8,5.06329,61.7284,0.92061,0.82908
+medium,9,DINOv2 hitting time,185,8,4.32432,67.0455,0.906362,0.847578
+medium,10,DINOv2 hitting time,134,5,3.73134,50.9881,0.890256,0.802192
+medium,11,DINOv2 hitting time,176,10,5.68182,65.873,0.896457,0.835453
+medium,12,DINOv2 hitting time,183,12,6.55738,69.7959,0.925666,0.836196
+medium,13,DINOv2 hitting time,144,4,2.77778,59.322,0.920519,0.820848
+medium,14,DINOv2 hitting time,197,11,5.58376,70.7224,0.880445,0.848563
+medium,15,DINOv2 hitting time,187,9,4.81283,70.6349,0.935612,0.847394
+medium,16,DINOv2 hitting time,174,8,4.5977,69.4561,0.933632,0.852163
+medium,17,DINOv2 hitting time,182,11,6.04396,66.0232,0.907048,0.81596
+medium,18,DINOv2 hitting time,181,9,4.97238,65.6489,0.906537,0.844909
+medium,19,DINOv2 hitting time,157,11,7.00637,61.6034,0.896777,0.801216
+medium,0,Supervised CNN (uses labels),161,6,3.72671,63.5246,0.936347,0.835182
+medium,1,Supervised CNN (uses labels),193,15,7.77202,71.2,0.921568,0.79851
+medium,2,Supervised CNN (uses labels),162,7,4.32099,61.0236,0.925949,0.815449
+medium,3,Supervised CNN (uses labels),159,7,4.40252,64.6809,0.916323,0.830957
+medium,4,Supervised CNN (uses labels),197,10,5.07614,73.622,0.94637,0.861523
+medium,5,Supervised CNN (uses labels),175,6,3.42857,68.6992,0.951948,0.851218
+medium,6,Supervised CNN (uses labels),201,15,7.46269,69.6629,0.933018,0.832024
+medium,7,Supervised CNN (uses labels),183,20,10.929,66.2602,0.917067,0.772878
+medium,8,Supervised CNN (uses labels),176,16,9.09091,65.8436,0.909465,0.789748
+medium,9,Supervised CNN (uses labels),175,12,6.85714,61.7424,0.925029,0.799272
+medium,10,Supervised CNN (uses labels),151,8,5.29801,56.5217,0.926453,0.807302
+medium,11,Supervised CNN (uses labels),203,17,8.37438,73.8095,0.932396,0.811871
+medium,12,Supervised CNN (uses labels),176,11,6.25,67.3469,0.932389,0.801429
+medium,13,Supervised CNN (uses labels),133,3,2.25564,55.0847,0.939362,0.806726
+medium,14,Supervised CNN (uses labels),174,7,4.02299,63.4981,0.922366,0.819782
+medium,15,Supervised CNN (uses labels),139,4,2.8777,53.5714,0.933772,0.842362
+medium,16,Supervised CNN (uses labels),158,5,3.16456,64.0167,0.946424,0.837905
+medium,17,Supervised CNN (uses labels),132,12,9.09091,46.332,0.883417,0.697698
+medium,18,Supervised CNN (uses labels),205,11,5.36585,74.0458,0.942363,0.855677
+medium,19,Supervised CNN (uses labels),151,8,5.29801,60.3376,0.926281,0.821261
+sparse,0,AdaDetect,0,0,0,0,0.668565,0.535067
+sparse,1,AdaDetect,26,7,26.9231,19,0.6703,0.588916
+sparse,2,AdaDetect,0,0,0,0,0.77633,0.578659
+sparse,3,AdaDetect,0,0,0,0,0.83994,0.527223
+sparse,4,AdaDetect,13,0,0,13,0.85471,0.674894
+sparse,5,AdaDetect,27,2,7.40741,25,0.814895,0.655034
+sparse,6,AdaDetect,0,0,0,0,0.497,0.497207
+sparse,7,AdaDetect,0,0,0,0,0.836,0.518123
+sparse,8,AdaDetect,0,0,0,0,0.779335,0.588162
+sparse,9,AdaDetect,0,0,0,0,0.787495,0.527173
+sparse,10,AdaDetect,23,3,13.0435,20,0.7308,0.613201
+sparse,11,AdaDetect,0,0,0,0,0.85349,0.652268
+sparse,12,AdaDetect,32,4,12.5,28,0.834595,0.642514
+sparse,13,AdaDetect,0,0,0,0,0.77381,0.539592
+sparse,14,AdaDetect,0,0,0,0,0.74113,0.591832
+sparse,15,AdaDetect,0,0,0,0,0.828465,0.585547
+sparse,16,AdaDetect,20,2,10,18,0.72132,0.603196
+sparse,17,AdaDetect,0,0,0,0,0.79903,0.553771
+sparse,18,AdaDetect,40,8,20,32,0.70714,0.641911
+sparse,19,AdaDetect,11,0,0,11,0.817,0.660162
+sparse,0,ConvAE hitting time,33,0,0,33,0.81685,0.739654
+sparse,1,ConvAE hitting time,61,8,13.1148,53,0.85816,0.742117
+sparse,2,ConvAE hitting time,40,2,5,38,0.75077,0.700436
+sparse,3,ConvAE hitting time,72,11,15.2778,61,0.88765,0.733318
+sparse,4,ConvAE hitting time,50,6,12,44,0.84516,0.718587
+sparse,5,ConvAE hitting time,40,3,7.5,37,0.85545,0.724419
+sparse,6,ConvAE hitting time,70,11,15.7143,59,0.87885,0.741363
+sparse,7,ConvAE hitting time,47,4,8.51064,43,0.83236,0.716425
+sparse,8,ConvAE hitting time,50,4,8,46,0.82521,0.718436
+sparse,9,ConvAE hitting time,60,9,15,51,0.81978,0.731056
+sparse,10,ConvAE hitting time,44,2,4.54545,42,0.8598,0.73714
+sparse,11,ConvAE hitting time,55,5,9.09091,50,0.82462,0.734022
+sparse,12,ConvAE hitting time,41,3,7.31707,38,0.76894,0.701844
+sparse,13,ConvAE hitting time,53,8,15.0943,45,0.80222,0.693246
+sparse,14,ConvAE hitting time,44,4,9.09091,40,0.79547,0.708883
+sparse,15,ConvAE hitting time,56,4,7.14286,52,0.86204,0.754436
+sparse,16,ConvAE hitting time,31,0,0,31,0.80963,0.717782
+sparse,17,ConvAE hitting time,46,2,4.34783,44,0.82469,0.713156
+sparse,18,ConvAE hitting time,66,11,16.6667,55,0.84237,0.745235
+sparse,19,ConvAE hitting time,33,1,3.0303,32,0.89802,0.723615
+sparse,0,ConvAE kNN,34,1,2.94118,33,0.78361,0.705965
+sparse,1,ConvAE kNN,48,2,4.16667,46,0.80751,0.734414
+sparse,2,ConvAE kNN,29,1,3.44828,28,0.71775,0.69943
+sparse,3,ConvAE kNN,53,6,11.3208,47,0.845775,0.706948
+sparse,4,ConvAE kNN,41,1,2.43902,40,0.822235,0.719826
+sparse,5,ConvAE kNN,35,0,0,35,0.82246,0.711838
+sparse,6,ConvAE kNN,50,6,12,44,0.85173,0.715003
+sparse,7,ConvAE kNN,40,5,12.5,35,0.80672,0.672506
+sparse,8,ConvAE kNN,0,0,0,0,0.81297,0.6758
+sparse,9,ConvAE kNN,41,1,2.43902,40,0.81752,0.731143
+sparse,10,ConvAE kNN,37,2,5.40541,35,0.78561,0.693205
+sparse,11,ConvAE kNN,49,4,8.16327,45,0.78571,0.723312
+sparse,12,ConvAE kNN,14,0,0,14,0.75924,0.684186
+sparse,13,ConvAE kNN,32,3,9.375,29,0.767825,0.637487
+sparse,14,ConvAE kNN,0,0,0,0,0.76266,0.713816
+sparse,15,ConvAE kNN,51,1,1.96078,50,0.82762,0.746594
+sparse,16,ConvAE kNN,12,0,0,12,0.791715,0.697613
+sparse,17,ConvAE kNN,12,1,8.33333,11,0.7776,0.602832
+sparse,18,ConvAE kNN,53,4,7.54717,49,0.804455,0.730605
+sparse,19,ConvAE kNN,47,1,2.12766,46,0.861135,0.7587
+sparse,0,DINOv2 bags (held-out loss),28,1,3.57143,27,0.83909,0.677659
+sparse,1,DINOv2 bags (held-out loss),62,8,12.9032,54,0.89896,0.740458
+sparse,2,DINOv2 bags (held-out loss),30,2,6.66667,28,0.84067,0.67952
+sparse,3,DINOv2 bags (held-out loss),40,2,5,38,0.88795,0.738598
+sparse,4,DINOv2 bags (held-out loss),50,1,2,49,0.8923,0.789581
+sparse,5,DINOv2 bags (held-out loss),60,7,11.6667,53,0.86139,0.739905
+sparse,6,DINOv2 bags (held-out loss),46,3,6.52174,43,0.89448,0.729899
+sparse,7,DINOv2 bags (held-out loss),56,3,5.35714,53,0.85119,0.757
+sparse,8,DINOv2 bags (held-out loss),42,2,4.7619,40,0.87831,0.749559
+sparse,9,DINOv2 bags (held-out loss),51,6,11.7647,45,0.87229,0.701391
+sparse,10,DINOv2 bags (held-out loss),46,2,4.34783,44,0.83947,0.745285
+sparse,11,DINOv2 bags (held-out loss),35,1,2.85714,34,0.92002,0.728642
+sparse,12,DINOv2 bags (held-out loss),55,4,7.27273,51,0.87366,0.756648
+sparse,13,DINOv2 bags (held-out loss),51,6,11.7647,45,0.8903,0.701844
+sparse,14,DINOv2 bags (held-out loss),56,4,7.14286,52,0.84404,0.767006
+sparse,15,DINOv2 bags (held-out loss),61,4,6.55738,57,0.89323,0.785006
+sparse,16,DINOv2 bags (held-out loss),63,10,15.873,53,0.86092,0.729497
+sparse,17,DINOv2 bags (held-out loss),50,11,22,39,0.8525,0.671123
+sparse,18,DINOv2 bags (held-out loss),35,2,5.71429,33,0.88463,0.708933
+sparse,19,DINOv2 bags (held-out loss),62,7,11.2903,55,0.94373,0.756899
+sparse,0,DINOv2 bags + HT (held-out pAUC),41,2,4.87805,39,0.81974,0.736763
+sparse,1,DINOv2 bags + HT (held-out pAUC),50,1,2,49,0.88272,0.745989
+sparse,2,DINOv2 bags + HT (held-out pAUC),34,1,2.94118,33,0.75904,0.694578
+sparse,3,DINOv2 bags + HT (held-out pAUC),40,2,5,38,0.86538,0.704961
+sparse,4,DINOv2 bags + HT (held-out pAUC),46,2,4.34783,44,0.86802,0.787696
+sparse,5,DINOv2 bags + HT (held-out pAUC),50,3,6,47,0.863275,0.740534
+sparse,6,DINOv2 bags + HT (held-out pAUC),55,4,7.27273,51,0.86718,0.752978
+sparse,7,DINOv2 bags + HT (held-out pAUC),44,2,4.54545,42,0.851945,0.719642
+sparse,8,DINOv2 bags + HT (held-out pAUC),51,2,3.92157,49,0.87843,0.754763
+sparse,9,DINOv2 bags + HT (held-out pAUC),58,7,12.069,51,0.848905,0.736712
+sparse,10,DINOv2 bags + HT (held-out pAUC),45,1,2.22222,44,0.807325,0.740207
+sparse,11,DINOv2 bags + HT (held-out pAUC),32,1,3.125,31,0.896645,0.691461
+sparse,12,DINOv2 bags + HT (held-out pAUC),31,0,0,31,0.83595,0.715419
+sparse,13,DINOv2 bags + HT (held-out pAUC),47,2,4.25532,45,0.898055,0.743349
+sparse,14,DINOv2 bags + HT (held-out pAUC),52,3,5.76923,49,0.83178,0.752302
+sparse,15,DINOv2 bags + HT (held-out pAUC),52,0,0,52,0.867425,0.777388
+sparse,16,DINOv2 bags + HT (held-out pAUC),53,6,11.3208,47,0.81811,0.728466
+sparse,17,DINOv2 bags + HT (held-out pAUC),20,0,0,20,0.811605,0.692193
+sparse,18,DINOv2 bags + HT (held-out pAUC),60,12,20,48,0.83032,0.705061
+sparse,19,DINOv2 bags + HT (held-out pAUC),70,10,14.2857,60,0.93537,0.769017
+sparse,0,DINOv2 bags + HT (pre-registered),52,5,9.61538,47,0.818085,0.727511
+sparse,1,DINOv2 bags + HT (pre-registered),47,2,4.25532,45,0.88741,0.740885
+sparse,2,DINOv2 bags + HT (pre-registered),25,2,8,23,0.833435,0.637385
+sparse,3,DINOv2 bags + HT (pre-registered),72,13,18.0556,59,0.898695,0.74624
+sparse,4,DINOv2 bags + HT (pre-registered),46,1,2.17391,45,0.87853,0.78669
+sparse,5,DINOv2 bags + HT (pre-registered),55,6,10.9091,49,0.874625,0.738045
+sparse,6,DINOv2 bags + HT (pre-registered),42,2,4.7619,40,0.87264,0.716802
+sparse,7,DINOv2 bags + HT (pre-registered),44,4,9.09091,40,0.85647,0.704006
+sparse,8,DINOv2 bags + HT (pre-registered),50,4,8,46,0.894545,0.738296
+sparse,9,DINOv2 bags + HT (pre-registered),54,5,9.25926,49,0.856635,0.740559
+sparse,10,DINOv2 bags + HT (pre-registered),44,2,4.54545,42,0.83847,0.720799
+sparse,11,DINOv2 bags + HT (pre-registered),34,0,0,34,0.89462,0.764366
+sparse,12,DINOv2 bags + HT (pre-registered),37,0,0,37,0.851485,0.72105
+sparse,13,DINOv2 bags + HT (pre-registered),47,2,4.25532,45,0.874405,0.741288
+sparse,14,DINOv2 bags + HT (pre-registered),44,2,4.54545,42,0.857755,0.72648
+sparse,15,DINOv2 bags + HT (pre-registered),50,1,2,49,0.876555,0.758735
+sparse,16,DINOv2 bags + HT (pre-registered),41,4,9.7561,37,0.829945,0.710768
+sparse,17,DINOv2 bags + HT (pre-registered),14,0,0,14,0.828165,0.674668
+sparse,18,DINOv2 bags + HT (pre-registered),48,4,8.33333,44,0.84568,0.70398
+sparse,19,DINOv2 bags + HT (pre-registered),52,2,3.84615,50,0.916675,0.770425
+sparse,0,DINOv2 hitting time,37,1,2.7027,36,0.77661,0.705212
+sparse,1,DINOv2 hitting time,57,7,12.2807,50,0.83104,0.736436
+sparse,2,DINOv2 hitting time,37,3,8.10811,34,0.81421,0.670318
+sparse,3,DINOv2 hitting time,61,7,11.4754,54,0.86202,0.743425
+sparse,4,DINOv2 hitting time,50,2,4,48,0.84372,0.752475
+sparse,5,DINOv2 hitting time,27,0,0,27,0.83492,0.728341
+sparse,6,DINOv2 hitting time,53,4,7.54717,49,0.80799,0.731358
+sparse,7,DINOv2 hitting time,52,6,11.5385,46,0.82832,0.719542
+sparse,8,DINOv2 hitting time,44,1,2.27273,43,0.86555,0.735128
+sparse,9,DINOv2 hitting time,43,3,6.97674,40,0.78297,0.709536
+sparse,10,DINOv2 hitting time,46,2,4.34783,44,0.79092,0.725927
+sparse,11,DINOv2 hitting time,31,0,0,31,0.85345,0.705765
+sparse,12,DINOv2 hitting time,23,0,0,23,0.79556,0.710542
+sparse,13,DINOv2 hitting time,43,2,4.65116,41,0.84583,0.72105
+sparse,14,DINOv2 hitting time,51,4,7.84314,47,0.84084,0.727838
+sparse,15,DINOv2 hitting time,44,1,2.27273,43,0.83667,0.741564
+sparse,16,DINOv2 hitting time,35,3,8.57143,32,0.77909,0.671626
+sparse,17,DINOv2 hitting time,20,0,0,20,0.80359,0.670318
+sparse,18,DINOv2 hitting time,54,7,12.963,47,0.80085,0.714061
+sparse,19,DINOv2 hitting time,44,1,2.27273,43,0.89607,0.740961
+sparse,0,Supervised CNN (uses labels),54,9,16.6667,45,0.926905,0.686332
+sparse,1,Supervised CNN (uses labels),0,0,0,0,0.92676,0.557944
+sparse,2,Supervised CNN (uses labels),0,0,0,0,0.89724,0.641408
+sparse,3,Supervised CNN (uses labels),66,9,13.6364,57,0.91659,0.766151
+sparse,4,Supervised CNN (uses labels),35,2,5.71429,33,0.93275,0.722156
+sparse,5,Supervised CNN (uses labels),0,0,0,0,0.94085,0.642715
+sparse,6,Supervised CNN (uses labels),0,0,0,0,0.94412,0.676503
+sparse,7,Supervised CNN (uses labels),0,0,0,0,0.92712,0.590475
+sparse,8,Supervised CNN (uses labels),0,0,0,0,0.91197,0.711497
+sparse,9,Supervised CNN (uses labels),0,0,0,0,0.92053,0.53381
+sparse,10,Supervised CNN (uses labels),50,4,8,46,0.93254,0.700335
+sparse,11,Supervised CNN (uses labels),12,2,16.6667,10,0.95063,0.669464
+sparse,12,Supervised CNN (uses labels),31,5,16.129,26,0.9201,0.622302
+sparse,13,Supervised CNN (uses labels),36,7,19.4444,29,0.93079,0.62376
+sparse,14,Supervised CNN (uses labels),35,4,11.4286,31,0.92157,0.668609
+sparse,15,Supervised CNN (uses labels),50,3,6,47,0.92741,0.740207
+sparse,16,Supervised CNN (uses labels),0,0,0,0,0.92,0.651615
+sparse,17,Supervised CNN (uses labels),0,0,0,0,0.89738,0.534715
+sparse,18,Supervised CNN (uses labels),0,0,0,0,0.92043,0.589821
+sparse,19,Supervised CNN (uses labels),0,0,0,0,0.916755,0.677031
