@@ -1,0 +1,29 @@
+phase,method,seeds,td,td_sd,seeds_without_discoveries,fdr,fdr_se,auc,partial_auc_fdr
+dev,transfer-mixed,10,10.3,9.661,4,7.174,3.579,0.7538,0.5817
+dev,retrained-mixed,10,33.2,9.295,0,10.59,1.672,0.8915,0.6795
+dev,retrained-mixed-seed1,10,33.2,9.367,0,10.83,1.65,0.8995,0.679
+dev,retrained-mixed-seed2,10,31.9,12.18,1,10.02,1.748,0.8707,0.6774
+dev,transfer-ref,10,0,0,10,0,0,0.473,0.5069
+dev,retrained-ref,10,27.4,12.83,1,11.21,1.537,0.8898,0.6648
+dev,retrained-ref-seed1,10,34.9,8.359,0,10.87,0.8772,0.9271,0.6957
+dev,retrained-ref-seed2,10,33.5,10.45,0,8.555,1.303,0.9259,0.6903
+dev,AdaDetect,10,5.7,9.604,7,3.433,2.712,0.7525,0.569
+dev,ConvAE hitting time,10,46.5,9.384,0,10.01,1.622,0.837,0.7266
+dev,DINOv2 bags (held-out loss),10,43,9.866,0,7.021,1.193,0.8717,0.7304
+dev,DINOv2 bags + HT (pre-registered),10,44.3,9.202,0,8.412,1.381,0.8671,0.7276
+dev,DINOv2 hitting time,10,42.7,8.394,0,6.69,1.366,0.8247,0.7232
+dev,Supervised CNN (uses labels),10,13.5,22.46,7,3.602,2.018,0.9245,0.6529
+final,transfer-mixed,30,9.033,10.38,16,5.493,1.472,0.7892,0.6026
+final,retrained-mixed,30,38.23,6.579,0,11.3,0.8585,0.8909,0.6863
+final,retrained-mixed-seed1,30,37.53,7.399,0,10.84,0.8725,0.901,0.6864
+final,retrained-mixed-seed2,30,37.6,7.618,0,11.08,0.8775,0.8725,0.6854
+final,transfer-ref,30,0,0,30,0,0,0.4789,0.5072
+final,retrained-ref,30,32.37,10.67,1,11.12,0.8626,0.8871,0.6719
+final,retrained-ref-seed1,30,40.97,9.197,0,10.54,0.5641,0.926,0.7045
+final,retrained-ref-seed2,30,37.17,9.27,0,9.639,0.7322,0.925,0.6967
+final,AdaDetect,30,6.3,12.19,22,2.206,0.9208,0.7905,0.6073
+final,ConvAE hitting time,30,44.57,11.55,1,9.429,0.95,0.8327,0.7252
+final,DINOv2 bags (held-out loss),30,47.4,8.046,0,7.968,1.014,0.8821,0.7457
+final,DINOv2 bags + HT (pre-registered),30,42.6,8.54,0,4.959,0.7449,0.8652,0.7345
+final,DINOv2 hitting time,30,40.03,9.046,0,6.501,0.956,0.8235,0.7142
+final,Supervised CNN (uses labels),30,35.83,18.03,4,9.16,1.33,0.9271,0.6977

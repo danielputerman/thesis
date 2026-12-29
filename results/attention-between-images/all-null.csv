@@ -1,0 +1,17 @@
+phase,method,seeds,seeds_with_discoveries,mean_discoveries
+dev,transfer-mixed,10,0,0
+dev,retrained-mixed,10,0,0
+dev,retrained-mixed-seed1,10,0,0
+dev,retrained-mixed-seed2,10,0,0
+dev,transfer-ref,10,0,0
+dev,retrained-ref,10,0,0
+dev,retrained-ref-seed1,10,0,0
+dev,retrained-ref-seed2,10,0,0
+final,transfer-mixed,30,0,0
+final,retrained-mixed,30,0,0
+final,retrained-mixed-seed1,30,0,0
+final,retrained-mixed-seed2,30,0,0
+final,transfer-ref,30,0,0
+final,retrained-ref,30,0,0
+final,retrained-ref-seed1,30,0,0
+final,retrained-ref-seed2,30,0,0

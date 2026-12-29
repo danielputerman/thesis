@@ -1,0 +1,561 @@
+phase,seed,method,discoveries,false_discoveries,fdr,tdr,auc,partial_auc_fdr
+dev,0,transfer-mixed,0,0,0,0,0.56335,0.515156
+dev,0,retrained-mixed,51,7,13.7255,44,0.90357,0.683642
+dev,0,retrained-mixed-seed1,51,7,13.7255,44,0.91575,0.683642
+dev,0,retrained-mixed-seed2,50,6,12,44,0.88807,0.68143
+dev,0,transfer-ref,0,0,0,0,0.47456,0.504145
+dev,0,retrained-ref,48,8,16.6667,40,0.90188,0.656693
+dev,0,retrained-ref-seed1,54,7,12.963,47,0.94096,0.693346
+dev,0,retrained-ref-seed2,60,9,15,51,0.94028,0.698223
+dev,1,transfer-mixed,11,0,0,11,0.72771,0.585045
+dev,1,retrained-mixed,42,3,7.14286,39,0.90508,0.710693
+dev,1,retrained-mixed-seed1,42,3,7.14286,39,0.91092,0.71024
+dev,1,retrained-mixed-seed2,41,3,7.31707,38,0.89502,0.706168
+dev,1,transfer-ref,0,0,0,0,0.501285,0.504598
+dev,1,retrained-ref,32,3,9.375,29,0.87519,0.698324
+dev,1,retrained-ref-seed1,44,4,9.09091,40,0.93274,0.73357
+dev,1,retrained-ref-seed2,36,2,5.55556,34,0.93166,0.726933
+dev,2,transfer-mixed,0,0,0,0,0.82264,0.547989
+dev,2,retrained-mixed,36,7,19.4444,29,0.8708,0.639799
+dev,2,retrained-mixed-seed1,36,7,19.4444,29,0.87202,0.638894
+dev,2,retrained-mixed-seed2,36,7,19.4444,29,0.83803,0.638894
+dev,2,transfer-ref,0,0,0,0,0.46083,0.508721
+dev,2,retrained-ref,16,2,12.5,14,0.85536,0.622603
+dev,2,retrained-ref-seed1,24,3,12.5,21,0.91056,0.643922
+dev,2,retrained-ref-seed2,20,2,10,18,0.9058,0.644525
+dev,3,transfer-mixed,0,0,0,0,0.72347,0.523603
+dev,3,retrained-mixed,41,6,14.6341,35,0.89273,0.674089
+dev,3,retrained-mixed-seed1,41,6,14.6341,35,0.9073,0.674089
+dev,3,retrained-mixed-seed2,41,6,14.6341,35,0.86471,0.673687
+dev,3,transfer-ref,0,0,0,0,0.411095,0.507866
+dev,3,retrained-ref,50,8,16,42,0.90292,0.661067
+dev,3,retrained-ref-seed1,50,7,14,43,0.93428,0.697771
+dev,3,retrained-ref-seed2,54,7,12.963,47,0.93264,0.692441
+dev,4,transfer-mixed,21,2,9.52381,19,0.78292,0.604503
+dev,4,retrained-mixed,10,0,0,10,0.88841,0.700184
+dev,4,retrained-mixed-seed1,10,0,0,10,0.90105,0.70114
+dev,4,retrained-mixed-seed2,0,0,0,0,0.85596,0.696464
+dev,4,transfer-ref,0,0,0,0,0.43095,0.502335
+dev,4,retrained-ref,0,0,0,0,0.893555,0.679821
+dev,4,retrained-ref-seed1,24,1,4.16667,23,0.91937,0.721704
+dev,4,retrained-ref-seed2,34,2,5.88235,32,0.92534,0.712101
+dev,5,transfer-mixed,17,0,0,17,0.56857,0.608575
+dev,5,retrained-mixed,46,6,13.0435,40,0.90489,0.682788
+dev,5,retrained-mixed-seed1,46,6,13.0435,40,0.9117,0.68143
+dev,5,retrained-mixed-seed2,45,5,11.1111,40,0.8929,0.679922
+dev,5,transfer-ref,0,0,0,0,0.46968,0.511084
+dev,5,retrained-ref,31,4,12.9032,27,0.93212,0.665441
+dev,5,retrained-ref-seed1,43,5,11.6279,38,0.94733,0.691436
+dev,5,retrained-ref-seed2,43,5,11.6279,38,0.94462,0.686358
+dev,6,transfer-mixed,0,0,0,0,0.87625,0.638341
+dev,6,retrained-mixed,34,4,11.7647,30,0.87746,0.653374
+dev,6,retrained-mixed-seed1,33,4,12.1212,29,0.89348,0.652922
+dev,6,retrained-mixed-seed2,32,4,12.5,28,0.86366,0.650659
+dev,6,transfer-ref,0,0,0,0,0.51377,0.509726
+dev,6,retrained-ref,40,6,15,34,0.88024,0.658754
+dev,6,retrained-ref-seed1,36,4,11.1111,32,0.92065,0.69938
+dev,6,retrained-ref-seed2,33,3,9.09091,30,0.91994,0.675598
+dev,7,transfer-mixed,18,6,33.3333,12,0.85807,0.56076
+dev,7,retrained-mixed,38,3,7.89474,35,0.90669,0.680525
+dev,7,retrained-mixed-seed1,40,4,10,36,0.90538,0.678263
+dev,7,retrained-mixed-seed2,41,5,12.1951,36,0.883835,0.680073
+dev,7,transfer-ref,0,0,0,0,0.48715,0.508771
+dev,7,retrained-ref,25,2,8,23,0.87966,0.653827
+dev,7,retrained-ref-seed1,34,4,11.7647,30,0.92924,0.677358
+dev,7,retrained-ref-seed2,21,2,9.52381,19,0.92719,0.666849
+dev,8,transfer-mixed,31,6,19.3548,25,0.85356,0.611441
+dev,8,retrained-mixed,38,4,10.5263,34,0.88688,0.68319
+dev,8,retrained-mixed-seed1,38,4,10.5263,34,0.89801,0.682285
+dev,8,retrained-mixed-seed2,35,2,5.71429,33,0.86439,0.68138
+dev,8,transfer-ref,0,0,0,0,0.474405,0.511184
+dev,8,retrained-ref,30,3,10,27,0.90467,0.666447
+dev,8,retrained-ref-seed1,42,5,11.9048,37,0.92182,0.699631
+dev,8,retrained-ref-seed2,32,1,3.125,31,0.924395,0.698827
+dev,9,transfer-mixed,21,2,9.52381,19,0.76173,0.622
+dev,9,retrained-mixed,39,3,7.69231,36,0.87842,0.687212
+dev,9,retrained-mixed-seed1,39,3,7.69231,36,0.878895,0.687212
+dev,9,retrained-mixed-seed2,38,2,5.26316,36,0.86048,0.68495
+dev,9,transfer-ref,0,0,0,0,0.506615,0.500877
+dev,9,retrained-ref,43,5,11.6279,38,0.87282,0.685101
+dev,9,retrained-ref-seed1,42,4,9.52381,38,0.91418,0.698877
+dev,9,retrained-ref-seed2,36,1,2.77778,35,0.90759,0.70114
+dev,0,AdaDetect,0,0,0,0,0.668565,0.535067
+dev,1,AdaDetect,26,7,26.9231,19,0.6703,0.588916
+dev,2,AdaDetect,0,0,0,0,0.77633,0.578659
+dev,3,AdaDetect,0,0,0,0,0.83994,0.527223
+dev,4,AdaDetect,13,0,0,13,0.85471,0.674894
+dev,5,AdaDetect,27,2,7.40741,25,0.814895,0.655034
+dev,6,AdaDetect,0,0,0,0,0.497,0.497207
+dev,7,AdaDetect,0,0,0,0,0.836,0.518123
+dev,8,AdaDetect,0,0,0,0,0.779335,0.588162
+dev,9,AdaDetect,0,0,0,0,0.787495,0.527173
+dev,0,ConvAE hitting time,33,0,0,33,0.81685,0.739654
+dev,1,ConvAE hitting time,61,8,13.1148,53,0.85816,0.742117
+dev,2,ConvAE hitting time,40,2,5,38,0.75077,0.700436
+dev,3,ConvAE hitting time,72,11,15.2778,61,0.88765,0.733318
+dev,4,ConvAE hitting time,50,6,12,44,0.84516,0.718587
+dev,5,ConvAE hitting time,40,3,7.5,37,0.85545,0.724419
+dev,6,ConvAE hitting time,70,11,15.7143,59,0.87885,0.741363
+dev,7,ConvAE hitting time,47,4,8.51064,43,0.83236,0.716425
+dev,8,ConvAE hitting time,50,4,8,46,0.82521,0.718436
+dev,9,ConvAE hitting time,60,9,15,51,0.81978,0.731056
+dev,0,DINOv2 bags (held-out loss),28,1,3.57143,27,0.83909,0.677659
+dev,1,DINOv2 bags (held-out loss),62,8,12.9032,54,0.89896,0.740458
+dev,2,DINOv2 bags (held-out loss),30,2,6.66667,28,0.84067,0.67952
+dev,3,DINOv2 bags (held-out loss),40,2,5,38,0.88795,0.738598
+dev,4,DINOv2 bags (held-out loss),50,1,2,49,0.8923,0.789581
+dev,5,DINOv2 bags (held-out loss),60,7,11.6667,53,0.86139,0.739905
+dev,6,DINOv2 bags (held-out loss),46,3,6.52174,43,0.89448,0.729899
+dev,7,DINOv2 bags (held-out loss),56,3,5.35714,53,0.85119,0.757
+dev,8,DINOv2 bags (held-out loss),42,2,4.7619,40,0.87831,0.749559
+dev,9,DINOv2 bags (held-out loss),51,6,11.7647,45,0.87229,0.701391
+dev,0,DINOv2 bags + HT (pre-registered),52,5,9.61538,47,0.818085,0.727511
+dev,1,DINOv2 bags + HT (pre-registered),47,2,4.25532,45,0.88741,0.740885
+dev,2,DINOv2 bags + HT (pre-registered),25,2,8,23,0.833435,0.637385
+dev,3,DINOv2 bags + HT (pre-registered),72,13,18.0556,59,0.898695,0.74624
+dev,4,DINOv2 bags + HT (pre-registered),46,1,2.17391,45,0.87853,0.78669
+dev,5,DINOv2 bags + HT (pre-registered),55,6,10.9091,49,0.874625,0.738045
+dev,6,DINOv2 bags + HT (pre-registered),42,2,4.7619,40,0.87264,0.716802
+dev,7,DINOv2 bags + HT (pre-registered),44,4,9.09091,40,0.85647,0.704006
+dev,8,DINOv2 bags + HT (pre-registered),50,4,8,46,0.894545,0.738296
+dev,9,DINOv2 bags + HT (pre-registered),54,5,9.25926,49,0.856635,0.740559
+dev,0,DINOv2 hitting time,37,1,2.7027,36,0.77661,0.705212
+dev,1,DINOv2 hitting time,57,7,12.2807,50,0.83104,0.736436
+dev,2,DINOv2 hitting time,37,3,8.10811,34,0.81421,0.670318
+dev,3,DINOv2 hitting time,61,7,11.4754,54,0.86202,0.743425
+dev,4,DINOv2 hitting time,50,2,4,48,0.84372,0.752475
+dev,5,DINOv2 hitting time,27,0,0,27,0.83492,0.728341
+dev,6,DINOv2 hitting time,53,4,7.54717,49,0.80799,0.731358
+dev,7,DINOv2 hitting time,52,6,11.5385,46,0.82832,0.719542
+dev,8,DINOv2 hitting time,44,1,2.27273,43,0.86555,0.735128
+dev,9,DINOv2 hitting time,43,3,6.97674,40,0.78297,0.709536
+dev,0,Supervised CNN (uses labels),54,9,16.6667,45,0.926905,0.686332
+dev,1,Supervised CNN (uses labels),0,0,0,0,0.92676,0.557944
+dev,2,Supervised CNN (uses labels),0,0,0,0,0.89724,0.641408
+dev,3,Supervised CNN (uses labels),66,9,13.6364,57,0.91659,0.766151
+dev,4,Supervised CNN (uses labels),35,2,5.71429,33,0.93275,0.722156
+dev,5,Supervised CNN (uses labels),0,0,0,0,0.94085,0.642715
+dev,6,Supervised CNN (uses labels),0,0,0,0,0.94412,0.676503
+dev,7,Supervised CNN (uses labels),0,0,0,0,0.92712,0.590475
+dev,8,Supervised CNN (uses labels),0,0,0,0,0.91197,0.711497
+dev,9,Supervised CNN (uses labels),0,0,0,0,0.92053,0.53381
+final,10,transfer-mixed,20,1,5,19,0.73916,0.620441
+final,10,retrained-mixed,27,1,3.7037,26,0.8826,0.651715
+final,10,retrained-mixed-seed1,27,1,3.7037,26,0.89147,0.65262
+final,10,retrained-mixed-seed2,26,1,3.84615,25,0.871505,0.65257
+final,10,transfer-ref,0,0,0,0,0.502055,0.500978
+final,10,retrained-ref,26,2,7.69231,24,0.89435,0.642263
+final,10,retrained-ref-seed1,35,3,8.57143,32,0.92792,0.667804
+final,10,retrained-ref-seed2,36,4,11.1111,32,0.9185,0.655134
+final,11,transfer-mixed,23,4,17.3913,19,0.79542,0.619134
+final,11,retrained-mixed,50,7,14,43,0.919,0.690128
+final,11,retrained-mixed-seed1,42,4,9.52381,38,0.92413,0.689274
+final,11,retrained-mixed-seed2,51,8,15.6863,43,0.907415,0.688268
+final,11,transfer-ref,0,0,0,0,0.511855,0.508268
+final,11,retrained-ref,42,6,14.2857,36,0.92298,0.677358
+final,11,retrained-ref-seed1,48,5,10.4167,43,0.94467,0.716575
+final,11,retrained-ref-seed2,36,2,5.55556,34,0.94646,0.706972
+final,12,transfer-mixed,0,0,0,0,0.78909,0.626173
+final,12,retrained-mixed,31,3,9.67742,28,0.87967,0.653827
+final,12,retrained-mixed-seed1,31,3,9.67742,28,0.9033,0.653827
+final,12,retrained-mixed-seed2,31,3,9.67742,28,0.84568,0.652972
+final,12,transfer-ref,0,0,0,0,0.468725,0.505101
+final,12,retrained-ref,27,2,7.40741,25,0.86897,0.655134
+final,12,retrained-ref-seed1,38,4,10.5263,34,0.9282,0.686961
+final,12,retrained-ref-seed2,37,4,10.8108,33,0.92388,0.67957
+final,13,transfer-mixed,20,3,15,17,0.75761,0.593592
+final,13,retrained-mixed,35,4,11.4286,31,0.87557,0.65433
+final,13,retrained-mixed-seed1,35,4,11.4286,31,0.887015,0.655235
+final,13,retrained-mixed-seed2,35,4,11.4286,31,0.865465,0.653324
+final,13,transfer-ref,0,0,0,0,0.445365,0.497709
+final,13,retrained-ref,30,6,20,24,0.88486,0.637587
+final,13,retrained-ref-seed1,33,4,12.1212,29,0.923,0.667754
+final,13,retrained-ref-seed2,30,3,10,27,0.92201,0.658101
+final,14,transfer-mixed,0,0,0,0,0.73556,0.619687
+final,14,retrained-mixed,44,5,11.3636,39,0.87025,0.689073
+final,14,retrained-mixed-seed1,44,5,11.3636,39,0.893405,0.690883
+final,14,retrained-mixed-seed2,44,5,11.3636,39,0.85527,0.692743
+final,14,transfer-ref,0,0,0,0,0.482425,0.503743
+final,14,retrained-ref,40,4,10,36,0.877985,0.678765
+final,14,retrained-ref-seed1,42,4,9.52381,38,0.91875,0.714112
+final,14,retrained-ref-seed2,43,5,11.6279,38,0.91849,0.707626
+final,15,transfer-mixed,0,0,0,0,0.85648,0.623358
+final,15,retrained-mixed,44,5,11.3636,39,0.91925,0.692894
+final,15,retrained-mixed-seed1,42,4,9.52381,38,0.92034,0.694251
+final,15,retrained-mixed-seed2,41,4,9.7561,37,0.90674,0.691989
+final,15,transfer-ref,0,0,0,0,0.49101,0.511536
+final,15,retrained-ref,35,3,8.57143,32,0.91236,0.68133
+final,15,retrained-ref-seed1,58,9,15.5172,49,0.93218,0.71924
+final,15,retrained-ref-seed2,54,6,11.1111,48,0.93898,0.711698
+final,16,transfer-mixed,0,0,0,0,0.7224,0.513397
+final,16,retrained-mixed,38,4,10.5263,34,0.88135,0.680726
+final,16,retrained-mixed-seed1,37,4,10.8108,33,0.8971,0.680324
+final,16,retrained-mixed-seed2,37,4,10.8108,33,0.86529,0.678966
+final,16,transfer-ref,0,0,0,0,0.5524,0.499117
+final,16,retrained-ref,45,6,13.3333,39,0.86761,0.66881
+final,16,retrained-ref-seed1,51,7,13.7255,44,0.92835,0.688117
+final,16,retrained-ref-seed2,40,3,7.5,37,0.92333,0.682486
+final,17,transfer-mixed,0,0,0,0,0.82925,0.611592
+final,17,retrained-mixed,43,7,16.2791,36,0.85841,0.639497
+final,17,retrained-mixed-seed1,43,7,16.2791,36,0.86756,0.640402
+final,17,retrained-mixed-seed2,44,8,18.1818,36,0.841555,0.640352
+final,17,transfer-ref,0,0,0,0,0.443225,0.513346
+final,17,retrained-ref,51,9,17.6471,42,0.86857,0.651966
+final,17,retrained-ref-seed1,57,9,15.7895,48,0.91032,0.674944
+final,17,retrained-ref-seed2,56,9,16.0714,47,0.90978,0.668056
+final,18,transfer-mixed,0,0,0,0,0.63575,0.547737
+final,18,retrained-mixed,64,15,23.4375,49,0.87604,0.676855
+final,18,retrained-mixed-seed1,65,15,23.0769,50,0.8934,0.676855
+final,18,retrained-mixed-seed2,63,14,22.2222,49,0.857335,0.677307
+final,18,transfer-ref,0,0,0,0,0.52166,0.508821
+final,18,retrained-ref,52,7,13.4615,45,0.86049,0.669061
+final,18,retrained-ref-seed1,62,7,11.2903,55,0.910615,0.708128
+final,18,retrained-ref-seed2,55,7,12.7273,48,0.91531,0.688218
+final,19,transfer-mixed,0,0,0,0,0.9013,0.597464
+final,19,retrained-mixed,52,6,11.5385,46,0.90683,0.718989
+final,19,retrained-mixed-seed1,52,6,11.5385,46,0.91709,0.718084
+final,19,retrained-mixed-seed2,52,6,11.5385,46,0.86525,0.716726
+final,19,transfer-ref,0,0,0,0,0.485215,0.511034
+final,19,retrained-ref,51,6,11.7647,45,0.90969,0.678816
+final,19,retrained-ref-seed1,60,6,10,54,0.93642,0.71019
+final,19,retrained-ref-seed2,51,5,9.80392,46,0.93717,0.694352
+final,20,transfer-mixed,0,0,0,0,0.80712,0.589369
+final,20,retrained-mixed,42,2,4.7619,40,0.86999,0.700939
+final,20,retrained-mixed-seed1,42,2,4.7619,40,0.89492,0.702296
+final,20,retrained-mixed-seed2,41,2,4.87805,39,0.85091,0.700939
+final,20,transfer-ref,0,0,0,0,0.4633,0.505955
+final,20,retrained-ref,35,4,11.4286,31,0.86755,0.676302
+final,20,retrained-ref-seed1,42,5,11.9048,37,0.92131,0.701793
+final,20,retrained-ref-seed2,42,5,11.9048,37,0.91879,0.68314
+final,21,transfer-mixed,0,0,0,0,0.81804,0.555279
+final,21,retrained-mixed,43,6,13.9535,37,0.88706,0.672631
+final,21,retrained-mixed-seed1,43,6,13.9535,37,0.897515,0.673888
+final,21,retrained-mixed-seed2,43,6,13.9535,37,0.86807,0.672179
+final,21,transfer-ref,0,0,0,0,0.49773,0.504246
+final,21,retrained-ref,51,6,11.7647,45,0.8492,0.68143
+final,21,retrained-ref-seed1,58,7,12.069,51,0.90614,0.709536
+final,21,retrained-ref-seed2,51,6,11.7647,45,0.90602,0.704559
+final,22,transfer-mixed,26,2,7.69231,24,0.77598,0.657145
+final,22,retrained-mixed,42,7,16.6667,35,0.86128,0.641508
+final,22,retrained-mixed-seed1,42,7,16.6667,35,0.87291,0.642413
+final,22,retrained-mixed-seed2,40,7,17.5,33,0.85492,0.641056
+final,22,transfer-ref,0,0,0,0,0.531165,0.516162
+final,22,retrained-ref,40,8,20,32,0.88859,0.62733
+final,22,retrained-ref-seed1,45,6,13.3333,39,0.91994,0.662425
+final,22,retrained-ref-seed2,43,7,16.2791,36,0.91505,0.661771
+final,23,transfer-mixed,22,7,31.8182,15,0.7249,0.568754
+final,23,retrained-mixed,36,3,8.33333,33,0.90853,0.677156
+final,23,retrained-mixed-seed1,35,3,8.57143,32,0.90708,0.675799
+final,23,retrained-mixed-seed2,35,2,5.71429,33,0.89342,0.674844
+final,23,transfer-ref,0,0,0,0,0.486065,0.505603
+final,23,retrained-ref,46,7,15.2174,39,0.90622,0.668156
+final,23,retrained-ref-seed1,51,6,11.7647,45,0.9326,0.71014
+final,23,retrained-ref-seed2,49,7,14.2857,42,0.93233,0.693196
+final,24,transfer-mixed,0,0,0,0,0.86068,0.645581
+final,24,retrained-mixed,43,3,6.97674,40,0.90428,0.705615
+final,24,retrained-mixed-seed1,43,3,6.97674,40,0.90599,0.704709
+final,24,retrained-mixed-seed2,42,3,7.14286,39,0.874395,0.702447
+final,24,transfer-ref,0,0,0,0,0.45546,0.499218
+final,24,retrained-ref,0,0,0,0,0.90701,0.690128
+final,24,retrained-ref-seed1,18,0,0,18,0.93275,0.729346
+final,24,retrained-ref-seed2,12,0,0,12,0.934105,0.72643
+final,25,transfer-mixed,0,0,0,0,0.72484,0.500927
+final,25,retrained-mixed,45,5,11.1111,40,0.8808,0.704307
+final,25,retrained-mixed-seed1,45,5,11.1111,40,0.88997,0.70476
+final,25,retrained-mixed-seed2,45,5,11.1111,40,0.85782,0.703453
+final,25,transfer-ref,0,0,0,0,0.407515,0.509827
+final,25,retrained-ref,45,5,11.1111,40,0.88352,0.675497
+final,25,retrained-ref-seed1,61,7,11.4754,54,0.92588,0.716525
+final,25,retrained-ref-seed2,58,7,12.069,51,0.9236,0.721402
+final,26,transfer-mixed,17,1,5.88235,16,0.80339,0.619034
+final,26,retrained-mixed,32,3,9.375,29,0.89995,0.656089
+final,26,retrained-mixed-seed1,21,1,4.7619,20,0.90623,0.657497
+final,26,retrained-mixed-seed2,21,1,4.7619,20,0.88733,0.655184
+final,26,transfer-ref,0,0,0,0,0.43205,0.500425
+final,26,retrained-ref,30,4,13.3333,26,0.89288,0.65619
+final,26,retrained-ref-seed1,34,3,8.82353,31,0.93091,0.677156
+final,26,retrained-ref-seed2,32,3,9.375,29,0.92646,0.664335
+final,27,transfer-mixed,11,1,9.09091,10,0.76326,0.623156
+final,27,retrained-mixed,60,12,20,48,0.90288,0.701894
+final,27,retrained-mixed-seed1,60,12,20,48,0.90888,0.702346
+final,27,retrained-mixed-seed2,59,11,18.6441,48,0.88145,0.701441
+final,27,transfer-ref,0,0,0,0,0.49102,0.514754
+final,27,retrained-ref,30,3,10,27,0.88469,0.670872
+final,27,retrained-ref-seed1,46,6,13.0435,40,0.92604,0.700737
+final,27,retrained-ref-seed2,43,5,11.6279,38,0.93018,0.686458
+final,28,transfer-mixed,0,0,0,0,0.71173,0.595754
+final,28,retrained-mixed,50,8,16,42,0.89882,0.679117
+final,28,retrained-mixed-seed1,50,8,16,42,0.90488,0.676855
+final,28,retrained-mixed-seed2,50,8,16,42,0.8788,0.676402
+final,28,transfer-ref,0,0,0,0,0.47861,0.516162
+final,28,retrained-ref,36,5,13.8889,31,0.88734,0.662626
+final,28,retrained-ref-seed1,41,5,12.1951,36,0.93749,0.688369
+final,28,retrained-ref-seed2,43,6,13.9535,37,0.93057,0.687615
+final,29,transfer-mixed,27,3,11.1111,24,0.87193,0.648045
+final,29,retrained-mixed,50,9,18,41,0.90474,0.682637
+final,29,retrained-mixed-seed1,49,8,16.3265,41,0.91295,0.683542
+final,29,retrained-mixed-seed2,50,9,18,41,0.88975,0.683542
+final,29,transfer-ref,0,0,0,0,0.438095,0.501028
+final,29,retrained-ref,55,9,16.3636,46,0.91792,0.666648
+final,29,retrained-ref-seed1,57,8,14.0351,49,0.94044,0.700184
+final,29,retrained-ref-seed2,58,8,13.7931,50,0.93825,0.701793
+final,30,transfer-mixed,24,3,12.5,21,0.79826,0.606363
+final,30,retrained-mixed,38,4,10.5263,34,0.84803,0.689525
+final,30,retrained-mixed-seed1,38,4,10.5263,34,0.87405,0.68862
+final,30,retrained-mixed-seed2,40,4,10,36,0.85387,0.68857
+final,30,transfer-ref,0,0,0,0,0.502565,0.508771
+final,30,retrained-ref,53,7,13.2075,46,0.88077,0.69581
+final,30,retrained-ref-seed1,55,6,10.9091,49,0.908345,0.725073
+final,30,retrained-ref-seed2,48,4,8.33333,44,0.90854,0.722207
+final,31,transfer-mixed,31,5,16.129,26,0.82265,0.638492
+final,31,retrained-mixed,57,7,12.2807,50,0.91802,0.731056
+final,31,retrained-mixed-seed1,57,7,12.2807,50,0.9252,0.730603
+final,31,retrained-mixed-seed2,57,7,12.2807,50,0.89716,0.726983
+final,31,transfer-ref,0,0,0,0,0.47778,0.511436
+final,31,retrained-ref,26,1,3.84615,25,0.912695,0.687715
+final,31,retrained-ref-seed1,60,6,10,54,0.94695,0.726078
+final,31,retrained-ref-seed2,43,5,11.6279,38,0.94424,0.709134
+final,32,transfer-mixed,0,0,0,0,0.70841,0.597564
+final,32,retrained-mixed,40,4,10,36,0.86741,0.673034
+final,32,retrained-mixed-seed1,40,4,10,36,0.88076,0.672983
+final,32,retrained-mixed-seed2,40,4,10,36,0.85517,0.672983
+final,32,transfer-ref,0,0,0,0,0.48669,0.507866
+final,32,retrained-ref,22,1,4.54545,21,0.86611,0.649402
+final,32,retrained-ref-seed1,37,4,10.8108,33,0.9088,0.685855
+final,32,retrained-ref-seed2,21,2,9.52381,19,0.90911,0.669816
+final,33,transfer-mixed,0,0,0,0,0.80389,0.601989
+final,33,retrained-mixed,41,3,7.31707,38,0.89301,0.707374
+final,33,retrained-mixed-seed1,40,2,5,38,0.90217,0.706922
+final,33,retrained-mixed-seed2,41,3,7.31707,38,0.86972,0.707324
+final,33,transfer-ref,0,0,0,0,0.48881,0.506006
+final,33,retrained-ref,42,5,11.9048,37,0.86628,0.672832
+final,33,retrained-ref-seed1,45,4,8.88889,41,0.90988,0.703855
+final,33,retrained-ref-seed2,40,3,7.5,37,0.915745,0.69762
+final,34,transfer-mixed,17,1,5.88235,16,0.78165,0.609581
+final,34,retrained-mixed,32,2,6.25,30,0.88581,0.69038
+final,34,retrained-mixed-seed1,29,2,6.89655,27,0.901165,0.689475
+final,34,retrained-mixed-seed2,29,2,6.89655,27,0.85751,0.68676
+final,34,transfer-ref,0,0,0,0,0.46444,0.503693
+final,34,retrained-ref,13,1,7.69231,12,0.886905,0.680324
+final,34,retrained-ref-seed1,32,2,6.25,30,0.92194,0.714564
+final,34,retrained-ref-seed2,24,0,0,24,0.92137,0.708883
+final,35,transfer-mixed,16,0,0,16,0.73498,0.621447
+final,35,retrained-mixed,40,6,15,34,0.88288,0.658553
+final,35,retrained-mixed-seed1,39,6,15.3846,33,0.88864,0.657196
+final,35,retrained-mixed-seed2,38,5,13.1579,33,0.85944,0.654933
+final,35,transfer-ref,0,0,0,0,0.45408,0.510631
+final,35,retrained-ref,34,5,14.7059,29,0.85995,0.656492
+final,35,retrained-ref-seed1,31,2,6.45161,29,0.90538,0.68324
+final,35,retrained-ref-seed2,31,2,6.45161,29,0.904655,0.671223
+final,36,transfer-mixed,0,0,0,0,0.80894,0.564933
+final,36,retrained-mixed,47,4,8.51064,43,0.91562,0.700084
+final,36,retrained-mixed-seed1,47,4,8.51064,43,0.9167,0.700536
+final,36,retrained-mixed-seed2,49,4,8.16327,45,0.90232,0.698274
+final,36,transfer-ref,0,0,0,0,0.495295,0.511486
+final,36,retrained-ref,43,5,11.6279,38,0.90489,0.691989
+final,36,retrained-ref-seed1,41,4,9.7561,37,0.927355,0.716777
+final,36,retrained-ref-seed2,33,2,6.06061,31,0.92891,0.721654
+final,37,transfer-mixed,0,0,0,0,0.87599,0.609682
+final,37,retrained-mixed,34,1,2.94118,33,0.89517,0.711899
+final,37,retrained-mixed-seed1,33,1,3.0303,32,0.9044,0.710542
+final,37,retrained-mixed-seed2,31,1,3.22581,30,0.87261,0.710994
+final,37,transfer-ref,0,0,0,0,0.43427,0.507011
+final,37,retrained-ref,22,1,4.54545,21,0.8629,0.697972
+final,37,retrained-ref-seed1,40,3,7.5,37,0.92574,0.74086
+final,37,retrained-ref-seed2,43,3,6.97674,40,0.9225,0.733972
+final,38,transfer-mixed,31,2,6.45161,29,0.85676,0.657145
+final,38,retrained-mixed,56,5,8.92857,51,0.90974,0.749458
+final,38,retrained-mixed-seed1,56,5,8.92857,51,0.9144,0.749911
+final,38,retrained-mixed-seed2,58,6,10.3448,52,0.892015,0.752173
+final,38,transfer-ref,0,0,0,0,0.501095,0.514302
+final,38,retrained-ref,41,2,4.87805,39,0.896325,0.715218
+final,38,retrained-ref-seed1,51,4,7.84314,47,0.93641,0.757704
+final,38,retrained-ref-seed2,50,2,4,48,0.93337,0.751017
+final,39,transfer-mixed,24,5,20.8333,19,0.85956,0.595804
+final,39,retrained-mixed,46,4,8.69565,42,0.92383,0.708782
+final,39,retrained-mixed-seed1,46,4,8.69565,42,0.92674,0.70833
+final,39,retrained-mixed-seed2,46,4,8.69565,42,0.89641,0.705615
+final,39,transfer-ref,0,0,0,0,0.477105,0.502838
+final,39,retrained-ref,42,4,9.52381,38,0.922355,0.693849
+final,39,retrained-ref-seed1,52,6,11.5385,46,0.9538,0.731257
+final,39,retrained-ref-seed2,41,3,7.31707,38,0.95114,0.731709
+final,10,AdaDetect,23,3,13.0435,20,0.7308,0.613201
+final,11,AdaDetect,0,0,0,0,0.85349,0.652268
+final,12,AdaDetect,32,4,12.5,28,0.834595,0.642514
+final,13,AdaDetect,0,0,0,0,0.77381,0.539592
+final,14,AdaDetect,0,0,0,0,0.74113,0.591832
+final,15,AdaDetect,0,0,0,0,0.828465,0.585547
+final,16,AdaDetect,20,2,10,18,0.72132,0.603196
+final,17,AdaDetect,0,0,0,0,0.79903,0.553771
+final,18,AdaDetect,40,8,20,32,0.70714,0.641911
+final,19,AdaDetect,11,0,0,11,0.817,0.660162
+final,10,ConvAE hitting time,44,2,4.54545,42,0.8598,0.73714
+final,11,ConvAE hitting time,55,5,9.09091,50,0.82462,0.734022
+final,12,ConvAE hitting time,41,3,7.31707,38,0.76894,0.701844
+final,13,ConvAE hitting time,53,8,15.0943,45,0.80222,0.693246
+final,14,ConvAE hitting time,44,4,9.09091,40,0.79547,0.708883
+final,15,ConvAE hitting time,56,4,7.14286,52,0.86204,0.754436
+final,16,ConvAE hitting time,31,0,0,31,0.80963,0.717782
+final,17,ConvAE hitting time,46,2,4.34783,44,0.82469,0.713156
+final,18,ConvAE hitting time,66,11,16.6667,55,0.84237,0.745235
+final,19,ConvAE hitting time,33,1,3.0303,32,0.89802,0.723615
+final,10,DINOv2 bags (held-out loss),46,2,4.34783,44,0.83947,0.745285
+final,11,DINOv2 bags (held-out loss),35,1,2.85714,34,0.92002,0.728642
+final,12,DINOv2 bags (held-out loss),55,4,7.27273,51,0.87366,0.756648
+final,13,DINOv2 bags (held-out loss),51,6,11.7647,45,0.8903,0.701844
+final,14,DINOv2 bags (held-out loss),56,4,7.14286,52,0.84404,0.767006
+final,15,DINOv2 bags (held-out loss),61,4,6.55738,57,0.89323,0.785006
+final,16,DINOv2 bags (held-out loss),63,10,15.873,53,0.86092,0.729497
+final,17,DINOv2 bags (held-out loss),50,11,22,39,0.8525,0.671123
+final,18,DINOv2 bags (held-out loss),35,2,5.71429,33,0.88463,0.708933
+final,19,DINOv2 bags (held-out loss),62,7,11.2903,55,0.94373,0.756899
+final,10,DINOv2 bags + HT (pre-registered),44,2,4.54545,42,0.83847,0.720799
+final,11,DINOv2 bags + HT (pre-registered),34,0,0,34,0.89462,0.764366
+final,12,DINOv2 bags + HT (pre-registered),37,0,0,37,0.851485,0.72105
+final,13,DINOv2 bags + HT (pre-registered),47,2,4.25532,45,0.874405,0.741288
+final,14,DINOv2 bags + HT (pre-registered),44,2,4.54545,42,0.857755,0.72648
+final,15,DINOv2 bags + HT (pre-registered),50,1,2,49,0.876555,0.758735
+final,16,DINOv2 bags + HT (pre-registered),41,4,9.7561,37,0.829945,0.710768
+final,17,DINOv2 bags + HT (pre-registered),14,0,0,14,0.828165,0.674668
+final,18,DINOv2 bags + HT (pre-registered),48,4,8.33333,44,0.84568,0.70398
+final,19,DINOv2 bags + HT (pre-registered),52,2,3.84615,50,0.916675,0.770425
+final,10,DINOv2 hitting time,46,2,4.34783,44,0.79092,0.725927
+final,11,DINOv2 hitting time,31,0,0,31,0.85345,0.705765
+final,12,DINOv2 hitting time,23,0,0,23,0.79556,0.710542
+final,13,DINOv2 hitting time,43,2,4.65116,41,0.84583,0.72105
+final,14,DINOv2 hitting time,51,4,7.84314,47,0.84084,0.727838
+final,15,DINOv2 hitting time,44,1,2.27273,43,0.83667,0.741564
+final,16,DINOv2 hitting time,35,3,8.57143,32,0.77909,0.671626
+final,17,DINOv2 hitting time,20,0,0,20,0.80359,0.670318
+final,18,DINOv2 hitting time,54,7,12.963,47,0.80085,0.714061
+final,19,DINOv2 hitting time,44,1,2.27273,43,0.89607,0.740961
+final,10,Supervised CNN (uses labels),50,4,8,46,0.93254,0.700335
+final,11,Supervised CNN (uses labels),12,2,16.6667,10,0.95063,0.669464
+final,12,Supervised CNN (uses labels),31,5,16.129,26,0.9201,0.622302
+final,13,Supervised CNN (uses labels),36,7,19.4444,29,0.93079,0.62376
+final,14,Supervised CNN (uses labels),35,4,11.4286,31,0.92157,0.668609
+final,15,Supervised CNN (uses labels),50,3,6,47,0.92741,0.740207
+final,16,Supervised CNN (uses labels),0,0,0,0,0.92,0.651615
+final,17,Supervised CNN (uses labels),0,0,0,0,0.89738,0.534715
+final,18,Supervised CNN (uses labels),0,0,0,0,0.92043,0.589821
+final,19,Supervised CNN (uses labels),0,0,0,0,0.916755,0.677031
+final,20,ConvAE hitting time,37,1,2.7027,36,0.82047,0.729447
+final,20,DINOv2 hitting time,33,1,3.0303,32,0.80259,0.691134
+final,20,DINOv2 bags + HT (pre-registered),40,2,5,38,0.8324,0.738774
+final,20,DINOv2 bags (held-out loss),45,1,2.22222,44,0.83695,0.768464
+final,20,AdaDetect,0,0,0,0,0.838515,0.633011
+final,20,Supervised CNN (uses labels),40,2,5,38,0.93152,0.708933
+final,21,ConvAE hitting time,58,8,13.7931,50,0.83694,0.720547
+final,21,DINOv2 hitting time,53,8,15.0943,45,0.81489,0.703603
+final,21,DINOv2 bags + HT (pre-registered),40,3,7.5,37,0.85408,0.704156
+final,21,DINOv2 bags (held-out loss),54,4,7.40741,50,0.88448,0.74262
+final,21,AdaDetect,0,0,0,0,0.8082,0.534162
+final,21,Supervised CNN (uses labels),52,4,7.69231,48,0.936,0.716223
+final,22,ConvAE hitting time,43,3,6.97674,40,0.81272,0.695156
+final,22,DINOv2 hitting time,40,4,10,36,0.729315,0.682989
+final,22,DINOv2 bags + HT (pre-registered),43,4,9.30233,39,0.78336,0.701894
+final,22,DINOv2 bags (held-out loss),41,1,2.43902,40,0.82481,0.718737
+final,22,AdaDetect,0,0,0,0,0.8051,0.611793
+final,22,Supervised CNN (uses labels),40,2,5,38,0.90899,0.692592
+final,23,ConvAE hitting time,63,10,15.873,53,0.86219,0.728441
+final,23,DINOv2 hitting time,44,5,11.3636,39,0.82171,0.69581
+final,23,DINOv2 bags + HT (pre-registered),42,2,4.7619,40,0.862375,0.72736
+final,23,DINOv2 bags (held-out loss),75,17,22.6667,58,0.8915,0.740408
+final,23,AdaDetect,51,3,5.88235,48,0.821,0.763888
+final,23,Supervised CNN (uses labels),50,4,8,46,0.93126,0.728994
+final,24,ConvAE hitting time,61,6,9.83607,55,0.87215,0.744933
+final,24,DINOv2 hitting time,54,5,9.25926,49,0.85851,0.745637
+final,24,DINOv2 bags + HT (pre-registered),53,2,3.77358,51,0.89675,0.781888
+final,24,DINOv2 bags (held-out loss),53,1,1.88679,52,0.90149,0.802855
+final,24,AdaDetect,0,0,0,0,0.833505,0.553419
+final,24,Supervised CNN (uses labels),63,7,11.1111,56,0.94306,0.757603
+final,25,ConvAE hitting time,61,9,14.7541,52,0.81874,0.738749
+final,25,DINOv2 hitting time,53,2,3.77358,51,0.81876,0.743676
+final,25,DINOv2 bags + HT (pre-registered),54,3,5.55556,51,0.888125,0.749709
+final,25,DINOv2 bags (held-out loss),58,5,8.62069,53,0.89481,0.769017
+final,25,AdaDetect,0,0,0,0,0.818275,0.61124
+final,25,Supervised CNN (uses labels),60,8,13.3333,52,0.94475,0.727184
+final,26,ConvAE hitting time,55,6,10.9091,49,0.8493,0.723413
+final,26,DINOv2 hitting time,50,7,14,43,0.84889,0.68676
+final,26,DINOv2 bags + HT (pre-registered),43,4,9.30233,39,0.889835,0.710039
+final,26,DINOv2 bags (held-out loss),37,2,5.40541,35,0.90022,0.731156
+final,26,AdaDetect,0,0,0,0,0.83289,0.605709
+final,26,Supervised CNN (uses labels),36,0,0,36,0.92697,0.706218
+final,27,ConvAE hitting time,53,5,9.43396,48,0.82646,0.73357
+final,27,DINOv2 hitting time,51,3,5.88235,48,0.85697,0.764492
+final,27,DINOv2 bags + HT (pre-registered),53,3,5.66038,50,0.87245,0.744279
+final,27,DINOv2 bags (held-out loss),54,5,9.25926,49,0.89405,0.736184
+final,27,AdaDetect,0,0,0,0,0.74179,0.497207
+final,27,Supervised CNN (uses labels),42,4,9.52381,38,0.93394,0.69762
+final,28,ConvAE hitting time,0,0,0,0,0.80356,0.689777
+final,28,DINOv2 hitting time,20,0,0,20,0.819515,0.647894
+final,28,DINOv2 bags + HT (pre-registered),43,2,4.65116,41,0.890625,0.718411
+final,28,DINOv2 bags (held-out loss),31,0,0,31,0.90293,0.752676
+final,28,AdaDetect,0,0,0,0,0.807835,0.638793
+final,28,Supervised CNN (uses labels),29,1,3.44828,28,0.92656,0.691436
+final,29,ConvAE hitting time,60,7,11.6667,53,0.8217,0.752575
+final,29,DINOv2 hitting time,64,10,15.625,54,0.81227,0.747899
+final,29,DINOv2 bags + HT (pre-registered),62,10,16.129,52,0.836295,0.725726
+final,29,DINOv2 bags (held-out loss),73,11,15.0685,62,0.86997,0.77319
+final,29,AdaDetect,0,0,0,0,0.76726,0.568251
+final,29,Supervised CNN (uses labels),54,6,11.1111,48,0.94394,0.738899
+final,30,ConvAE hitting time,71,14,19.7183,57,0.83989,0.765246
+final,30,DINOv2 hitting time,41,1,2.43902,40,0.825075,0.737844
+final,30,DINOv2 bags + HT (pre-registered),46,1,2.17391,45,0.859285,0.746693
+final,30,DINOv2 bags (held-out loss),53,3,5.66038,50,0.87433,0.757603
+final,30,AdaDetect,0,0,0,0,0.84185,0.720497
+final,30,Supervised CNN (uses labels),55,5,9.09091,50,0.92443,0.752274
+final,31,ConvAE hitting time,33,2,6.06061,31,0.81522,0.725022
+final,31,DINOv2 hitting time,43,2,4.65116,41,0.82193,0.726933
+final,31,DINOv2 bags + HT (pre-registered),40,1,2.5,39,0.88118,0.745838
+final,31,DINOv2 bags (held-out loss),51,2,3.92157,49,0.91489,0.792346
+final,31,AdaDetect,0,0,0,0,0.82794,0.653726
+final,31,Supervised CNN (uses labels),65,9,13.8462,56,0.94701,0.744883
+final,32,ConvAE hitting time,39,3,7.69231,36,0.8305,0.684497
+final,32,DINOv2 hitting time,42,2,4.7619,40,0.75074,0.693045
+final,32,DINOv2 bags + HT (pre-registered),30,0,0,30,0.83275,0.740659
+final,32,DINOv2 bags (held-out loss),54,7,12.963,47,0.8763,0.703855
+final,32,AdaDetect,0,0,0,0,0.7633,0.554726
+final,32,Supervised CNN (uses labels),38,4,10.5263,34,0.90215,0.684296
+final,33,ConvAE hitting time,58,7,12.069,51,0.80746,0.722961
+final,33,DINOv2 hitting time,60,12,20,48,0.78817,0.689676
+final,33,DINOv2 bags + HT (pre-registered),41,1,2.43902,40,0.853115,0.723439
+final,33,DINOv2 bags (held-out loss),61,5,8.19672,56,0.87708,0.76957
+final,33,AdaDetect,0,0,0,0,0.773,0.50133
+final,33,Supervised CNN (uses labels),67,14,20.8955,53,0.9245,0.708682
+final,34,ConvAE hitting time,54,6,11.1111,48,0.85532,0.722659
+final,34,DINOv2 hitting time,47,2,4.25532,45,0.84906,0.741112
+final,34,DINOv2 bags + HT (pre-registered),50,1,2,49,0.87526,0.775578
+final,34,DINOv2 bags (held-out loss),42,1,2.38095,41,0.86247,0.744782
+final,34,AdaDetect,12,0,0,12,0.82308,0.687313
+final,34,Supervised CNN (uses labels),45,3,6.66667,42,0.910665,0.726405
+final,35,ConvAE hitting time,55,7,12.7273,48,0.82279,0.68852
+final,35,DINOv2 hitting time,25,0,0,25,0.81809,0.701291
+final,35,DINOv2 bags + HT (pre-registered),34,0,0,34,0.85707,0.708078
+final,35,DINOv2 bags (held-out loss),51,6,11.7647,45,0.85289,0.723866
+final,35,AdaDetect,0,0,0,0,0.79105,0.59133
+final,35,Supervised CNN (uses labels),52,5,9.61538,47,0.92261,0.718838
+final,36,ConvAE hitting time,56,6,10.7143,50,0.83914,0.714011
+final,36,DINOv2 hitting time,42,3,7.14286,39,0.83295,0.688922
+final,36,DINOv2 bags + HT (pre-registered),63,9,14.2857,54,0.883765,0.720497
+final,36,DINOv2 bags (held-out loss),47,4,8.51064,43,0.90268,0.729598
+final,36,AdaDetect,0,0,0,0,0.819965,0.589369
+final,36,Supervised CNN (uses labels),38,1,2.63158,37,0.92543,0.755793
+final,37,ConvAE hitting time,51,5,9.80392,46,0.82818,0.717983
+final,37,DINOv2 hitting time,53,3,5.66038,50,0.87289,0.739804
+final,37,DINOv2 bags + HT (pre-registered),55,5,9.09091,50,0.89928,0.746416
+final,37,DINOv2 bags (held-out loss),48,2,4.16667,46,0.91417,0.73186
+final,37,AdaDetect,0,0,0,0,0.82347,0.65976
+final,37,Supervised CNN (uses labels),26,0,0,26,0.92774,0.712201
+final,38,ConvAE hitting time,44,1,2.27273,43,0.87035,0.768061
+final,38,DINOv2 hitting time,45,3,6.66667,42,0.87764,0.74443
+final,38,DINOv2 bags + HT (pre-registered),54,3,5.55556,51,0.907385,0.749911
+final,38,DINOv2 bags (held-out loss),50,2,4,48,0.88321,0.757151
+final,38,AdaDetect,0,0,0,0,0.503,0.500017
+final,38,Supervised CNN (uses labels),80,18,22.5,62,0.93512,0.755994
+final,39,ConvAE hitting time,76,14,18.4211,62,0.86079,0.760017
+final,39,DINOv2 hitting time,47,4,8.51064,43,0.84154,0.721955
+final,39,DINOv2 bags + HT (pre-registered),55,1,1.81818,54,0.88764,0.783145
+final,39,DINOv2 bags (held-out loss),65,5,7.69231,60,0.90231,0.775101
+final,39,AdaDetect,21,1,4.7619,20,0.86749,0.660615
+final,39,Supervised CNN (uses labels),70,19,27.1429,51,0.92947,0.726933
